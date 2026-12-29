@@ -4829,7 +4829,22 @@
               }
             }
           ]
-        }
+        },
+        "iosJob": 162829845682,
+        "iosExit": 0,
+        "iosSeconds": 1881,
+        "iosSimulatorBundleBytes": 3374450,
+        "maestro": [
+          "denied location",
+          "apply",
+          "120 min",
+          "relaunch",
+          "120 min",
+          "reapply",
+          "clear",
+          "apply visible",
+          "reapply absent"
+        ]
       },
       "devices": {
         "ios": {
