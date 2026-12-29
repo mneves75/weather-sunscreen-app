@@ -102,8 +102,13 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
     stats.assets.push([files.get(requestId), encodedDataLength]);
   });
   await page.addInitScript(scenario => {
-    window.probe = { events: [], longTasks: [], lcp: 0 };
+    window.probe = { events: [], longTasks: [], lcp: 0, lastPress: null };
     const bounds = rect => [rect.x, rect.y, rect.width, rect.height].map(n => Math.round(n * 10) / 10);
+    document.addEventListener('pointerdown', event => {
+      const control = event.target.closest('[role="button"],[role="tab"],[role="link"],[role="switch"]');
+      window.probe.lastPress = control && { role: control.role, rect: bounds(control.getBoundingClientRect()),
+        x: event.clientX, y: event.clientY };
+    }, true);
     for (const type of ['layout-shift', 'longtask', 'largest-contentful-paint']) {
       new PerformanceObserver(list => {
         for (const entry of list.getEntries()) {
@@ -163,7 +168,7 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
     stats.body.slice(0, 38).replaceAll('\n', ' '), stats.errors[0]?.slice(0, 88) ?? '');
   if (stats.http !== 200 || stats.overflow > 0 || !stats.body || stats.hits || stats.errors.length || stats.transparent.length)
     report.failures.push([width, path, scenario, 'load']);
-  if (path === '/' && ['normal', 'early'].includes(scenario) && (!stats.body.includes('20°C') || stats.weatherCalls !== 1))
+  if (path === '/' && ['normal', 'early', 'retention'].includes(scenario) && (!stats.body.includes('20°C') || stats.weatherCalls !== 1))
     report.failures.push([width, path, scenario, 'reading']);
   if (path === '/' && ['denied','offline','missing'].includes(scenario)) {
     const expected = { denied: 'Allow Location', offline: 'Weather unavailable', missing: 'No current UV reading' };
@@ -173,6 +178,13 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
   }
   if (path === '/' && scenario === 'stress' && (!stats.body.includes('-19°C') || !stats.body.includes('Low')))
     report.failures.push([width, path, scenario, 'classification']);
+  const screen = path.split('/').filter(part => part && !part.startsWith('(')).at(-1) ?? 'home';
+  const heading = { home: 'Today', weather: 'Details', settings: 'Settings', uv: 'UV Index', messages: 'Messages',
+    forecast: '10-day forecast', detail: 'Message', modal: 'About this forecast', 'glass-gallery': 'Today' }[screen];
+  if (heading && stats.controls.some(({ rect }) => rect[2] < 48 || rect[3] < 48))
+    report.failures.push([width, path, scenario, 'small hit target']);
+  if (heading && !stats.visibleHeaders.includes(heading)) report.failures.push([width, path, scenario, 'wrong screen', heading]);
+  if (scenario === 'inbox' && !stats.body.includes('4 unread of 4')) report.failures.push([width, path, scenario, 'alerts']);
   if (stats.body.includes('returned an object') || stats.body.includes('NaN')) report.failures.push([width, path, scenario, 'invalid text']);
   report.cold.push(structuredClone(stats));
   return { context, page, client, stats };
@@ -186,8 +198,13 @@ async function act(page, name, click, after = 1100) {
   const latency = Math.round(performance.now() - start);
   if (after) await page.waitForTimeout(after);
   const info = await page.evaluate(before => ({ width: innerWidth, path: location.pathname,
-    events: window.probe.events.slice(before), body: document.body.innerText.slice(0, 200) }), before);
+    events: window.probe.events.slice(before), press: window.probe.lastPress, body: document.body.innerText.slice(0, 200) }), before);
+  if (!info.press) report.failures.push([info.width, name, 'missing hit target']);
   report.interactions.push({ name, latency, ...info });
+}
+
+function tab(page, name) {
+  return page.getByRole('tab', { name, exact: true }).click();
 }
 
 async function navigate(profile) {
@@ -202,27 +219,30 @@ async function navigate(profile) {
     await act(page, 'Apply', () => button('Apply Sunscreen'));
     await act(page, 'Reapply', () => button('Reapply Now'));
     await act(page, 'Clear', () => button('Clear'));
-    await act(page, 'Settings', () => exact('Settings'));
+    await act(page, 'Settings', () => tab(page, 'Settings'));
     await act(page, 'Fahrenheit', () => exact('°F'));
-    await act(page, 'Home', () => exact('Home'));
+    await act(page, 'Dark', () => button('Dark'));
+    await page.screenshot({ path: output + '/settings-' + profile[0] + '-dark.png' });
+    await act(page, 'Light', () => button('Light'));
+    await act(page, 'Home', () => tab(page, 'Home'));
     await page.getByText('68°F', { exact: true }).first().waitFor();
-    await act(page, 'Settings', () => exact('Settings'));
+    await act(page, 'Settings', () => tab(page, 'Settings'));
     await act(page, 'Portuguese', () => exact('Português'));
-    await act(page, 'Início', () => exact("Início"));
+    await act(page, 'Início', () => tab(page, 'Início'));
     await page.getByText('68°F', { exact: true }).first().waitFor();
-    await act(page, 'Messages', () => exact("Mensagens"));
+    await act(page, 'Messages', () => tab(page, 'Mensagens'));
     if (stats.errors.length) throw new Error(stats.errors.join(', '));
   } catch (error) { report.failures.push(['interaction', profile[0], String(error).slice(0, 340)]); }
   finally { await context.close(); }
 }
 
 async function memory(profile) {
-  const { context, page, client } = await open('/', profile, 'normal', false);
+  const { context, page, client } = await open('/', profile, 'retention', false);
   await client.send('Performance.enable');
   try {
     for (let i = 0; i <= 20; ++i) {
-      if (i) for (const tab of ['Settings', 'Home']) {
-        await act(page, 'loop ' + tab, () => page.getByText(tab, { exact: true }).first().click(), 0);
+      if (i) for (const destination of ['Settings', 'Home']) {
+        await act(page, 'loop ' + destination, () => tab(page, destination), 0);
       }
       if ([0, 1, 5, 10, 15, 20].includes(i)) {
         await client.send('HeapProfiler.collectGarbage');
@@ -231,6 +251,8 @@ async function memory(profile) {
         report.memory.push({ width: profile[0], cycles: i, bytes: heap.usedSize, ...dom });
       }
     }
+  } catch (error) {
+    report.failures.push(['retention', profile[0], String(error).slice(0, 340)]);
   } finally { await context.close(); }
 }
 

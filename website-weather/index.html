@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#094a46">
   <meta name="description" content="Check the UV index, plan around the local forecast and set a reminder to reapply sunscreen.">
   <title>Weather Sunscreen · Local weather and UV index</title>
@@ -11,10 +11,11 @@
     :root { color-scheme: light dark; font-family: system-ui, sans-serif; color: #143633; background: #f1f6f6; }
     * { box-sizing: border-box; }
     body, h1, h2, p { margin: 0; }
+    body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
     main, footer, header { width: min(1140px, 92%); margin-inline: auto; }
     header, nav, .brand, footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
     header { padding-block: 16px; }
-    a { color: inherit; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 48px; }
+    a { touch-action: manipulation; color: inherit; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 48px; }
     a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
     .brand { font-weight: 720; text-decoration: none; gap: 10px; }
     .brand img { border-radius: 10px; }

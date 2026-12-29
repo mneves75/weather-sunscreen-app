@@ -54,7 +54,7 @@ function useTimer() {
   }, [ready, preferences.notificationsEnabled, deadline, title, body]);
 
   async function commit(next: SunscreenState) {
-    if (!ready || writing.current) return;
+    if (!ready || writing.current) return false;
     writing.current = true;
     setBusy(true);
     try {
@@ -62,8 +62,10 @@ function useTimer() {
       setTimer(next);
       setNow(Date.now());
       setFailed(false);
+      return true;
     } catch {
       setFailed(true);
+      return false;
     } finally {
       writing.current = false;
       setBusy(false);

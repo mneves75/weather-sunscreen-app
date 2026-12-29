@@ -6,20 +6,20 @@ import RefreshCw from 'lucide-react-native/icons/refresh-cw';
 import Sun from 'lucide-react-native/icons/sun';
 import { type LucideIcon } from 'lucide-react-native';
 import React, { type PropsWithChildren, type ReactNode } from 'react';
-import { Linking, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Linking, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useWeather } from '@/src/context/WeatherContext';
 import { useColors, useTheme } from '@/src/theme/theme';
 
-export function Copy({ children, tone = 'body', invert = false }: PropsWithChildren<{
-  tone?: 'body' | 'label' | 'title' | 'headline' | 'value' | 'small' | 'accent'; invert?: boolean;
+export function Copy({ children, tone = 'body', invert = false, numeric = false }: PropsWithChildren<{
+  tone?: 'body' | 'label' | 'title' | 'headline' | 'value' | 'small' | 'accent'; invert?: boolean; numeric?: boolean;
 }>) {
   const colors = useColors();
   const color = invert ? '#fff' : tone === 'label' || tone === 'small' ? colors.onSurfaceVariant :
     tone === 'accent' ? colors.primary : colors.onSurface;
   return <Text accessibilityRole={tone === 'headline' || tone === 'title' ? 'header' : undefined}
-    style={[s.copy, s[tone], { color }]}>{children}</Text>;
+    style={[s.copy, s[tone], numeric && s.numeric, { color }]}>{children}</Text>;
 }
 
 export function Action({ label, onPress, icon: Icon, primary, compact, disabled, selected }: {
@@ -38,6 +38,17 @@ export function Action({ label, onPress, icon: Icon, primary, compact, disabled,
   </Pressable>;
 }
 
+export function Toggle({ label, value, change, disabled }: {
+  label: string; value: boolean; change: (on: boolean) => void; disabled?: boolean;
+}) {
+  const colors = useColors();
+  return <View style={s.switchRow}>
+    <Copy>{label}</Copy>
+    <Switch accessibilityLabel={label} value={value} disabled={disabled} onValueChange={change}
+      trackColor={{ true: colors.primary }} hitSlop={14} style={s.switch} />
+  </View>;
+}
+
 export function Card({ children, style }: PropsWithChildren<{ style?: ViewStyle }>) {
   const { colors, highContrast } = useTheme();
   return <View style={[s.card, { backgroundColor: colors.surface,
@@ -52,52 +63,80 @@ export function Row({ title, value, to, icon: Icon }: {
   const content = <>
     {Icon && <Icon color={colors.primary} size={21} />}
     <View style={s.flex}><Copy>{title}</Copy></View>
-    {value && <Copy tone="accent">{value}</Copy>}
+    {value && <Copy tone="accent" numeric={!to}>{value}</Copy>}
     {to && <ChevronRight color={colors.primary} size={19} />}
   </>;
   return to ? <Pressable accessibilityRole="link" accessibilityLabel={title} onPress={() => router.push(to)}
     style={({ pressed }) => [s.row, pressed && s.pressed]}>{content}</Pressable> : <View style={s.row}>{content}</View>;
 }
 
-export function Screen({ title, children, back, weather, extra, list, fallback }: PropsWithChildren<{
-  title: string; back?: boolean; weather?: boolean; fallback?: ReactNode; extra?: ReactNode; list?: boolean;
-}>) {
+type PageProps = PropsWithChildren<{
+  title: string; back?: boolean; extra?: ReactNode; list?: boolean;
+}>;
+
+function Page({ title, children, back, extra, list, refreshControl }: PageProps & {
+  refreshControl?: React.ReactElement<React.ComponentProps<typeof RefreshControl>>;
+}) {
   const router = useRouter();
   const { t } = useTranslation();
-  const { position, loading, source, refresh, weatherData } = useWeather();
   const colors = useColors();
-  const available = !!position.place;
   const goBack = () => router.canGoBack() ? router.back() : router.replace('/');
-  const refreshNow = () => void refresh();
-  const retry = available ? refreshNow : position.locate;
-  const permission = position.phase === 'denied' && Platform.OS !== 'web';
-  const header = <View style={s.header}>
-    {back && <Action label={t('common.back')} onPress={goBack} icon={ArrowLeft} compact />}
-    <View style={s.flex}><Copy tone="headline">{title}</Copy></View>
-    {extra}
-    {weather && <Action label={t('home.refreshWeather')} icon={RefreshCw} compact disabled={loading} onPress={retry} />}
-  </View>;
-  const blocked = weather && !weatherData && !loading;
-  const body = blocked ?
-    <><Card style={s.welcome}>
-      <Sun size={48} color={colors.primary} />
-      <Copy tone="title">{t(available ? 'ui.offline' : position.phase === 'unavailable' ? 'location.errorMessage' : 'ui.locate')}</Copy>
-      {!available && <Copy>{t('ui.privacy')}</Copy>}
-      <Action primary label={t(available ? 'common.retry' : 'location.allowLocation')} onPress={retry} icon={available ? RefreshCw : LocateFixed} />
-      {permission && <Action label={t('location.openSettings')} onPress={() => void Linking.openSettings()} />}
-    </Card>{fallback}</> : children;
-  const status = weather && (source === 'stale' || position.saved) && <View style={s.status}>
-    {source === 'stale' && <Copy>{t('ui.stale')}</Copy>}
-    {position.saved && <Row title={t('ui.saved')} value={position.place?.city} />}
-    <Action label={t(position.saved ? 'ui.useLocation' : 'common.retry')} onPress={position.saved ? position.locate : refreshNow} icon={LocateFixed} />
-  </View>;
+  const content = <>
+    <View style={s.header}>
+      {back && <Action label={t('common.back')} onPress={goBack} icon={ArrowLeft} compact />}
+      <View style={s.flex}><Copy tone="headline">{title}</Copy></View>
+      {extra}
+    </View>
+    {children}
+  </>;
   return <SafeAreaView edges={['left', 'top', 'right']} style={[s.flex, { backgroundColor: colors.background }]}>
-    {list && !blocked ? <View style={[s.page, s.flex]}>{header}{status}{body}</View> :
-      <ScrollView contentContainerStyle={s.page} keyboardShouldPersistTaps="handled"
-        refreshControl={weather && available ? <RefreshControl refreshing={loading && !!weatherData} onRefresh={refreshNow} /> : undefined}>
-        {header}{status}{body}
+    {list ? <View style={[s.page, s.flex]}>{content}</View> :
+      <ScrollView contentContainerStyle={s.page} keyboardShouldPersistTaps="handled" refreshControl={refreshControl}>
+        {content}
       </ScrollView>}
   </SafeAreaView>;
+}
+
+type ScreenProps = PageProps & { weather?: boolean; fallback?: ReactNode };
+
+export function Screen(props: ScreenProps) {
+  return props.weather ? <WeatherPage {...props} /> : <Page {...props} />;
+}
+
+function WeatherPage({ extra, children, list, fallback, title, back }: ScreenProps) {
+  const { t } = useTranslation();
+  const colors = useColors();
+  const { position, loading, source, refresh, weatherData } = useWeather();
+  const available = !!position.place;
+  const refreshNow = () => void refresh();
+  const retry = available ? refreshNow : position.locate;
+  const blocked = !weatherData && !loading;
+  const stale = source === 'stale';
+  const permission = position.phase === 'denied' && Platform.OS !== 'web';
+  const controls = <>{extra}<Action label={t('home.refreshWeather')} icon={RefreshCw}
+    compact disabled={loading} onPress={retry} /></>;
+  return <Page title={title} back={back} extra={controls} list={list && !blocked}
+    refreshControl={available ? <RefreshControl refreshing={loading && !!weatherData} onRefresh={refreshNow} /> : undefined}>
+    {stale && <Copy>{t('ui.stale')}</Copy>}
+    {available && <View style={s.status}>
+      <View style={s.flex}>
+        <Copy tone="small">{t(position.saved ? 'ui.saved' : 'ui.current')}</Copy>
+        {!!position.place?.city && <Copy tone="accent">{position.place.city}</Copy>}
+      </View>
+      <Action label={t('ui.useLocation')} onPress={position.locate} icon={LocateFixed}
+        disabled={position.phase === 'requesting'} />
+    </View>}
+    {blocked ? <>
+      <Card style={s.welcome}>
+        <Sun size={48} color={colors.primary} />
+        <Copy tone="title">{t(available ? 'ui.offline' : position.phase === 'unavailable' ? 'location.errorMessage' : 'ui.locate')}</Copy>
+        {!available && <Copy>{t('ui.privacy')}</Copy>}
+        <Action primary label={t(available ? 'common.retry' : 'location.allowLocation')} onPress={retry} icon={available ? RefreshCw : LocateFixed} />
+        {permission && <Action label={t('location.openSettings')} onPress={() => void Linking.openSettings()} />}
+      </Card>
+      {fallback}
+    </> : children}
+  </Page>;
 }
 
 export const s = StyleSheet.create({
@@ -109,7 +148,10 @@ export const s = StyleSheet.create({
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   wrap: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
   column: { gap: 12 },
-  status: { gap: 6 },
+  switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 48 },
+  switch: Platform.select({ web: { width: 48, height: 24 }, default: {} }),
+  status: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
+  numeric: { minWidth: '46%', textAlign: 'right' },
   copy: { flexShrink: 1, fontVariant: ['tabular-nums'] },
   body: { fontSize: 16, lineHeight: 23 },
   label: { fontSize: 14, fontWeight: '500', lineHeight: 20 },
@@ -118,7 +160,7 @@ export const s = StyleSheet.create({
   title: { fontSize: 20, fontWeight: '600', lineHeight: 26, letterSpacing: -0.45 },
   headline: { fontSize: 29, fontWeight: '700', lineHeight: 35, letterSpacing: -0.9 },
   value: { fontSize: 32, fontWeight: '600', lineHeight: 40, letterSpacing: -1 },
-  action: { flexDirection: 'row', gap: 8, minHeight: 48, paddingHorizontal: 16, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  action: { flexDirection: 'row', gap: 8, minHeight: 48, minWidth: 48, paddingHorizontal: 16, flexShrink: 1, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   button: { fontSize: 15, lineHeight: 21, fontWeight: '600', flexShrink: 1, textAlign: 'center' },
   compact: { width: 48, paddingHorizontal: 0 },
   pressed: { opacity: 0.68 },

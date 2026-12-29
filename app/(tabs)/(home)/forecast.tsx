@@ -31,7 +31,12 @@ export default function ForecastScreen() {
     <FlashList data={forecast?.days ?? []} keyExtractor={dayKey}
       renderItem={renderDay} refreshing={loading && !!forecast}
       onRefresh={() => void refresh()}
-      ListEmptyComponent={<Card><Copy>{t(loading ? 'common.loading' : 'forecast.noData')}</Copy></Card>} />
+      ListEmptyComponent={loading ? <View accessibilityLabel={t('common.loading')} accessibilityState={{ busy: true }}>
+        {[0, 1, 2, 3].map(index => <Card key={index} style={styles.item}>
+          <ForecastRow />
+          <Copy tone="label">—</Copy>
+        </Card>)}
+      </View> : <Card><Copy>{t('forecast.noData')}</Copy></Card>} />
   </Screen>;
 }
 

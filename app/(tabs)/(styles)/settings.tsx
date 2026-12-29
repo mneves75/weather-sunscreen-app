@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import Info from 'lucide-react-native/icons/info';
 import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
-import { Switch, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Action, Card, Copy, Row, Screen, s } from '@/src/components/ui/Layout';
+import { Action, Card, Copy, Row, Screen, Toggle, s } from '@/src/components/ui/Layout';
 import { useSettings } from '@/src/context/SettingsContext';
 import { useTheme } from '@/src/theme/theme';
 import { enableNotifications, supportsNotifications } from '@/src/services/NotificationService';
@@ -17,13 +17,6 @@ function Choice<T extends string>({ title, values, selected, change }: {
     <View style={s.wrap}>
       {values.map(([value, label]) => <Action key={value} label={label} selected={selected === value} onPress={() => change(value)} />)}
     </View>
-  </View>;
-}
-
-function Toggle({ label, value, change }: { label: string; value: boolean; change: (on: boolean) => void }) {
-  return <View style={s.between}>
-    <Copy>{label}</Copy>
-    <Switch accessibilityLabel={label} value={value} onValueChange={change} />
   </View>;
 }
 

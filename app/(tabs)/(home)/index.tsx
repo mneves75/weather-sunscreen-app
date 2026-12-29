@@ -18,18 +18,20 @@ export default function HomeScreen() {
   const { uvIndex, uvLevelLabel, spfRecommendation } = useUVIndex();
   const router = useRouter();
   const { width } = useWindowDimensions();
+  const wide = width >= 720;
+  const column = wide ? styles.column : s.column;
   return <Screen title={t('ui.today')} weather fallback={<SunscreenTracker />} extra={<Action label={t('ui.about')} onPress={() => router.push('/modal')} compact icon={Info} />}>
     <Conditions />
-    <View style={width >= 720 ? styles.wide : s.column}>
-      <View style={styles.column}>
+    <View style={wide ? styles.wide : s.column}>
+      <View style={column}>
         <Card style={styles.sun}>
           <View style={s.between}>
             <Copy tone="title">{t('uv.title')}</Copy>
-            <Copy tone="accent">{spfRecommendation ? t('uv.spfBanner', { value: spfRecommendation }) : '—'}</Copy>
+            <Copy tone="accent" numeric>{spfRecommendation ? t('uv.spfBanner', { value: spfRecommendation }) : '—'}</Copy>
           </View>
           <View style={s.row}>
-            <Copy tone="value">{uvIndex?.value ?? '—'}</Copy>
-            <Copy>{uvIndex ? uvLevelLabel : t(loading ? 'common.loading' : 'ui.missingUV')}</Copy>
+            <View style={styles.value}><Copy tone="value">{uvIndex?.value ?? '—'}</Copy></View>
+            <View style={s.flex}><Copy>{uvIndex ? uvLevelLabel : t(loading ? 'common.loading' : 'ui.missingUV')}</Copy></View>
           </View>
           {uvIndex ? <UVIndexBar value={uvIndex.value} variant="compact" /> : <View style={styles.blank} />}
           <Row icon={Sun} title={t('home.uvAndSpf')} to="/uv" />
@@ -39,7 +41,7 @@ export default function HomeScreen() {
           <Row title={t('ui.forecast')} to="/forecast" icon={CalendarDays} />
         </Card>
       </View>
-      <View style={styles.column}>
+      <View style={column}>
         <SunscreenTracker />
         <Card>
           <Copy tone="title">{t('home.nextDays')}</Copy>
@@ -53,7 +55,8 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   wide: { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
-  column: { flexGrow: 1, flexBasis: 'auto', flexShrink: 1, minWidth: 0, gap: 14 },
+  column: { flex: 1, flexBasis: 0, minWidth: 0, gap: 14 },
+  value: { minWidth: 42 },
   blank: { height: 12 },
   sun: { minHeight: 204 },
 });
