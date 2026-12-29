@@ -8,29 +8,39 @@ mkdirSync(work, { recursive: true });
 const tla = process.env.TLA_BIN ? resolve(process.env.TLA_BIN) : 'tla';
 const baseline = JSON.parse(readFileSync('tests.json', 'utf8')).checks.formal.models;
 const checks = [];
-function check(name, tool, args) {
-  const { status, stdout, stderr, error } = spawnSync(tool, args, { cwd: work, encoding: 'utf8' });
+const controls = [];
+function check(name, tool, args, violation) {
+  const cwd = violation ? work + '/controls' : work;
+  const { status, stdout, stderr, error } = spawnSync(tool, args, { cwd, encoding: 'utf8' });
   const log = [stdout, stderr, error].filter(Boolean).join('\n');
   const result = { name, checker: tool === tla ? 'tla' : 'everystate', status,
     states: Number(log.match(/(\d+) distinct states found/i)?.[1] ?? log.match(/"distinct"\s*:\s*(\d+)/)?.[1]) || null };
-  checks.push(result);
-  console.log(name, result.checker, status, result.states);
-  writeFileSync(work + '/' + name + '.' + result.checker + '.log', log);
-  if (status !== 0 || !result.states || result.states < 2) {
+  if (violation) controls.push({ ...result, violation });
+  else checks.push(result);
+  console.log(name, result.checker, status, result.states, violation ?? '');
+  writeFileSync(cwd + '/' + name + '.' + result.checker + '.log', log);
+  const expected = violation ? status === 12 && log.includes(violation) : status === 0;
+  if (!expected || !result.states || result.states < 2) {
     process.exitCode = 1;
     console.error(log.slice(-600));
   }
 }
 
+function verify(name, source, predicates, violation) {
+  const cwd = violation ? work + '/controls' : work;
+  const file = name + '.tla';
+  const cfg = name + '.cfg';
+  writeFileSync(cwd + '/' + file, source);
+  writeFileSync(cwd + '/' + cfg, ['INIT Init', 'NEXT Next', ...predicates.map(p => 'INVARIANT ' + p), ''].join('\n'));
+  check(name, tla, [file, '-config', cfg, '-noTE'], violation);
+  check(name, 'everystate', ['-workers', '1', '-Xmx512m', '-config', cfg, '-json', file], violation);
+}
+
 for (const file of readdirSync('verification').filter(file => file.endsWith('.tla'))) {
   const name = file.slice(0, -4);
-  const properties = baseline.filter(row => row.model === name).map(row => 'INVARIANT ' + row.property);
+  const properties = baseline.filter(row => row.model === name).map(row => row.property);
   if (!properties.length) throw new Error('Missing predicates for ' + name);
-  const cfg = name + '.cfg';
-  writeFileSync(work + '/' + file, readFileSync('verification/' + file));
-  writeFileSync(work + '/' + cfg, ['INIT Init', 'NEXT Next', ...properties, ''].join('\n'));
-  check(name, tla, [file, '-config', cfg, '-noTE']);
-  check(name, 'everystate', ['-workers', '1', '-Xmx512m', '-config', cfg, '-json', file]);
+  verify(name, readFileSync('verification/' + file, 'utf8'), properties);
 }
 if (checks.length !== 2 * new Set(baseline.map(item => item.model)).size) throw new Error('Missing model');
 
@@ -71,3 +81,18 @@ for (const result of checks.filter(row => row.checker === 'everystate')) {
   }
 }
 writeFileSync(work + '/checks.json', JSON.stringify(checks, null, 2) + '\n');
+
+// Each disposable mutation must produce the intended counterexample in both tools.
+mkdirSync(work + '/controls', { recursive: true });
+for (const [name, property, from, to] of [
+  ['Watch', 'NoOverlap', 'accepting /\\ id = latest THEN', 'accepting THEN'],
+  ['Startup', 'CoreBeforeData', 'queued /\\ inbox = "ready"', 'queued'],
+  ['Presentation', 'VisibleAfterEntrance', 'UNCHANGED <<settingsReady, snapshot, visible>>',
+    "visible' = FALSE /\\ UNCHANGED <<settingsReady, snapshot>>"],
+  ['Reminder', 'CompletionSchedules', "fired' = TRUE", "fired' = FALSE"],
+]) {
+  const source = readFileSync('verification/' + name + '.tla', 'utf8');
+  if (source.split(from).length !== 2) throw new Error('Review control for ' + name);
+  verify(name, source.replace(from, to), [property], property);
+}
+writeFileSync(work + '/controls/checks.json', JSON.stringify(controls, null, 2) + '\n');

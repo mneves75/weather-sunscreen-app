@@ -1,18 +1,18 @@
 ---- MODULE Presentation ----
 EXTENDS Naturals
-VARIABLES loaded, shown, forecast, animationDone
-Init == loaded = FALSE /\ shown = FALSE /\ forecast = FALSE /\ animationDone = FALSE
-WeatherAndUv == /\ ~loaded
-    /\ loaded' = TRUE
-    /\ UNCHANGED <<shown, forecast, animationDone>>
-Enter == /\ loaded /\ ~animationDone
-    /\ shown' = TRUE
-    /\ animationDone' = TRUE
-    /\ UNCHANGED <<loaded, forecast>>
-ForecastOnly == /\ loaded /\ ~forecast
-    /\ forecast' = TRUE
-    /\ UNCHANGED <<shown>>
-    /\ UNCHANGED <<loaded, animationDone>>
-Next == WeatherAndUv \/ Enter \/ ForecastOnly \/ UNCHANGED <<loaded, shown, forecast, animationDone>>
-VisibleAfterEntrance == (loaded /\ animationDone) => shown
+\* Content appears when settings are restored. Forecast changes never reset card visibility.
+VARIABLES settingsReady, snapshot, forecast, visible
+vars == <<settingsReady, snapshot, forecast, visible>>
+Init == /\ settingsReady = FALSE /\ snapshot = "loading"
+        /\ forecast = FALSE /\ visible = FALSE
+Restore == /\ ~settingsReady /\ settingsReady' = TRUE
+           /\ visible' = (snapshot = "weather")
+           /\ UNCHANGED <<snapshot, forecast>>
+Receive == /\ snapshot = "loading" /\ snapshot' \in {"offline", "weather"}
+           /\ visible' = (settingsReady /\ snapshot' = "weather")
+           /\ UNCHANGED <<settingsReady, forecast>>
+ForecastOnly == /\ snapshot = "weather" /\ ~forecast /\ forecast' = TRUE
+                /\ UNCHANGED <<settingsReady, snapshot, visible>>
+Next == Restore \/ Receive \/ ForecastOnly \/ UNCHANGED vars
+VisibleAfterEntrance == visible = (settingsReady /\ snapshot = "weather")
 ====

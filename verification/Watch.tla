@@ -1,23 +1,28 @@
 ---- MODULE Watch ----
 EXTENDS Naturals
-VARIABLES mounted, waiting, live, starts
-Init == mounted = TRUE /\ waiting = 0 /\ live = 0 /\ starts = 0
-BeginWatch == /\ mounted /\ live = 0 /\ waiting = 0 /\ starts < 2
-    /\ waiting' = waiting + 1
-    /\ starts' = starts + 1
-    /\ UNCHANGED <<mounted, live>>
-Unmount == /\ mounted
-    /\ mounted' = FALSE
-    /\ live' = (IF live > 0 THEN live - 1 ELSE 0)
-    /\ UNCHANGED <<waiting, starts>>
-ResolveWatch == /\ waiting > 0
-    /\ waiting' = waiting - 1
-    /\ live' = (IF mounted THEN live + 1 ELSE 0)
-    /\ UNCHANGED <<mounted, starts>>
-RejectWatch == /\ waiting > 0
-    /\ waiting' = waiting - 1
-    /\ UNCHANGED <<mounted, live, starts>>
-Next == BeginWatch \/ Unmount \/ ResolveWatch \/ RejectWatch \/ UNCHANGED <<mounted, waiting, live, starts>>
-NoOrphan == ~mounted => live = 0
+\* Each new acquisition invalidates its predecessor, even while a native start is pending.
+VARIABLES mounted, accepting, pending, latest, live
+vars == <<mounted, accepting, pending, latest, live>>
+Init == /\ mounted = TRUE /\ accepting = FALSE /\ pending = {}
+        /\ latest = 0 /\ live = 0
+BeginWatch == /\ mounted /\ latest < 2
+              /\ latest' = latest + 1 /\ pending' = pending \cup {latest + 1}
+              /\ accepting' = TRUE /\ live' = 0
+              /\ UNCHANGED mounted
+Pause == /\ mounted /\ accepting
+         /\ accepting' = FALSE /\ live' = 0
+         /\ UNCHANGED <<mounted, pending, latest>>
+Unmount == /\ mounted /\ mounted' = FALSE /\ accepting' = FALSE /\ live' = 0
+           /\ UNCHANGED <<pending, latest>>
+ResolveWatch(id) == /\ id \in pending
+                    /\ pending' = pending \ {id}
+                    /\ live' = IF accepting /\ id = latest THEN live + 1 ELSE live
+                    /\ UNCHANGED <<mounted, accepting, latest>>
+RejectWatch(id) == /\ id \in pending /\ pending' = pending \ {id}
+                   /\ UNCHANGED <<mounted, accepting, latest, live>>
+Next == BeginWatch \/ Pause \/ Unmount
+        \/ (\E id \in pending : ResolveWatch(id) \/ RejectWatch(id))
+        \/ UNCHANGED vars
+NoOrphan == (~mounted \/ ~accepting) => live = 0
 NoOverlap == live <= 1
 ====

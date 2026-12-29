@@ -17,6 +17,42 @@ The [before-state](verification.md) has 19 counterexamples. Marcus approved the 
 
 The 720-case reminder grid crosses UV 0, 2, 3, 5, 6, 7, 8, 10, 11 and 12 with six humidity values, six cloud-cover values and both swimming modes. The observed range fell to 30–120 minutes, with a maximum of 40 in swimming mode. All 720 saved deadlines round-tripped. These checks test prompt policy. They cannot establish sunscreen efficacy.
 
+## What each state machine represents
+
+[The runner](../scripts/check-models.mjs) compares the distinct state count and checker exit codes for each specification. It also extracts two TypeScript function bodies by syntax tree. The baseline traces remain in [verification.md](verification.md). Retaining the predicate names makes the revisions comparable, but the app has removed the old message service and entrance animation.
+
+| Model | Transitions exercised | Evidence outside the model |
+| --- | --- | --- |
+| [AutoLocate](../verification/AutoLocate.tla) | Idle → one request → fix or failure. A failure ends this attempt | [Position hook](../src/hooks/useLocation.ts) also handles manual retry, timeout and foreground changes |
+| [Watch](../verification/Watch.tla) | Begin up to two native starts, supersede, pause, resolve in either order, reject or unmount | An obsolete handle must be removed when it arrives. Check accepted listeners separately from pending native work |
+| [FixOrder](../verification/FixOrder.tla) | Receive fixes A and B. Resolve their place names in either order | A revision in the position hook prevents a late label from overwriting B |
+| [Refresh](../verification/Refresh.tla) | Begin A, change place, begin B, ignore obsolete completion | [Weather provider](../src/context/WeatherContext.tsx) also checks request identity |
+| [Fetch](../verification/Fetch.tla) | Cold request → join → shared immutable result | [Weather service](../src/services/WeatherService.ts) tests check cancellation and stale age with actual promises |
+| [Timer](../verification/Timer.tla) | HTTP start → headers → body or failure. Both phases can time out | [HTTP client](../src/services/OpenMeteoClient.ts) must clean up the timer and abort listener on each attempt |
+| [Sources](../verification/Sources.tla) | Observed, stale or missing → personalized advice only for an observation | [UV hook](../src/hooks/useUVIndex.ts) and missing-data browser run distinguish zero from an absent value |
+| [Startup](../verification/Startup.tla) | Settings, inbox and weather can arrive independently. Consent and live weather queue evaluation. A failed inbox read must recover before evaluation | [Inbox](../src/context/MessagesContext.tsx) serializes edits. This check concerns alert evaluation. It imposes no startup delay on weather requests |
+| [Alerts](../verification/Alerts.tla) | Observe UV and precipitation → evaluate available fields | [Rules](../src/services/AlertRuleEngine.ts) also depend on opt-ins, cooldown, language and retained messages |
+| [Preferences](../verification/Preferences.tla) | Edit → queued → persisted and visible, or rejected | [Settings](../src/context/SettingsContext.tsx) serializes multiple edits. Theme storage follows a separate path |
+| [Units](../verification/Units.tla) | Switch from 20 °C to 68 °F and back | [Unit formatting](../src/hooks/useWeatherUnits.ts) and browser checks cover additional labels and locales |
+| [Presentation](../verification/Presentation.tla) | Restore settings before or after the observation. A later forecast preserves the visible card | The browser checks visible content, actual target rectangles and frame timing |
+| [Reminder](../verification/Reminder.tla) | Apply → persist → cancel owned alarm → schedule, replace or clear → expire | [Timer](../src/context/SunscreenContext.tsx) and [native notifications](../src/services/NotificationService.ts) also handle permission changes, failures and upgrades |
+
+These are finite safety checks. A queued operation may still take arbitrarily long. Real OS scheduling, persistence across crashes, every navigation path and every interleaving of independent models remain outside the proof. The extracted calculations check the displayed UV category for tenths from 0 to 12, and interval bounds for 120 input combinations. Cloud cover expands the separate timer replay to 720 cases.
+
+## Layout changes and their causes
+
+The five passes ran in this order.
+
+1. **Break UI.** Delayed, denied and missing readings, long place names, unavailable icons and negative temperatures exposed empty cards and ambiguous fallbacks. Keep the local timer accessible, identify saved places, show explicit missing readings and render only the icons in use.
+2. **Fix layout shifts.** Reserve chart, UV label, detail row and timer space during loading and after Apply or Clear. Use tabular figures for changing values. Keep choice rows stable across translations. These changes address the observed 109 px timer displacement and 334 px displacement near the skin selector.
+3. **Mobile native.** Use platform switches, safe areas, accessible navigation and 48 dp controls. Show the saved timer and provide haptic feedback only after persistence succeeds.
+4. **Review animations.** Remove the 900 ms JavaScript animation loop. An arriving forecast can no longer reset the entrance state and hide an already loaded card.
+5. **Emil design engineering.** Preserve keyboard focus indicators, constrain hover feedback to suitable pointers and respect reduced motion. Keep inactive switches distinguishable from the background.
+
+### Where a language model helps
+
+Classifications, unit conversions, retries, eligibility, opt-in, expiry and saved-state ordering have precise rules and measurable failures. Weather alerts use reviewed English and Portuguese strings. Replacing them with generated copy would add a network dependency and could change numbers or imply a safe exposure time. The previous AI and translation clients had no required consumer. Drafting new translations or exploring explanations offline could benefit from a model, with human review before release. Neither needs an app user's coordinates or history.
+
 ## Expiry negative control
 
 In a disposable copy of [Reminder.tla](../verification/Reminder.tla), change the assignment in `Expire` from `fired' = TRUE` to `fired' = FALSE`. Use the same three invariants as the model runner. The mutation discards the alert at expiry without marking it fired.
