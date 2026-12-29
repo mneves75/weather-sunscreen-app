@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: Use and restore a reminder without location
+---
+- launchApp:
+    permissions:
+      all: deny
+- assertVisible: "Today"
+- assertVisible: "Allow Location"
+- scrollUntilVisible:
+    element: "Apply Sunscreen"
+    direction: DOWN
+- tapOn: "Apply Sunscreen"
+- assertVisible: "Reapply Now"
+- assertVisible: "120 min"
+- stopApp
+- launchApp:
+    permissions:
+      all: deny
+- scrollUntilVisible:
+    element: "Reapply Now"
+    direction: DOWN
+- assertVisible: "120 min"
+- tapOn: "Reapply Now"
+- tapOn: "Clear"
+- assertVisible: "Apply Sunscreen"
+- assertNotVisible: "Reapply Now"
