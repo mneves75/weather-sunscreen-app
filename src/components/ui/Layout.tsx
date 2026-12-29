@@ -6,7 +6,7 @@ import RefreshCw from 'lucide-react-native/icons/refresh-cw';
 import Sun from 'lucide-react-native/icons/sun';
 import { type LucideIcon } from 'lucide-react-native';
 import React, { type PropsWithChildren, type ReactNode } from 'react';
-import { Linking, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, View, type ViewStyle } from 'react-native';
+import { Linking, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useWeather } from '@/src/context/WeatherContext';
@@ -117,6 +117,8 @@ export function Screen(props: ScreenProps) {
 function WeatherPage({ extra, children, list, fallback, title, back }: ScreenProps) {
   const { t } = useTranslation();
   const colors = useColors();
+  const { width, fontScale } = useWindowDimensions();
+  const stackLocation = fontScale > 1.35 || width < 360;
   const { position, loading, source, refresh, weatherData } = useWeather();
   const available = !!position.place;
   const refreshNow = () => void refresh();
@@ -129,12 +131,12 @@ function WeatherPage({ extra, children, list, fallback, title, back }: ScreenPro
   return <Page title={title} back={back} extra={controls} list={list && !blocked}
     refreshControl={available ? <RefreshControl refreshing={loading && !!weatherData} onRefresh={refreshNow} /> : undefined}>
     {stale && <Copy>{t('ui.stale')}</Copy>}
-    {available && <View style={s.status}>
-      <View style={s.flex}>
+    {available && <View style={stackLocation ? s.column : s.status}>
+      <View style={!stackLocation && s.flex}>
         <Copy tone="small">{t(position.saved ? 'ui.saved' : 'ui.current')}</Copy>
         {!!position.place?.city && <Copy tone="accent">{position.place.city}</Copy>}
       </View>
-      <Action label={t('ui.useLocation')} onPress={position.locate} icon={LocateFixed} style={s.locate}
+      <Action label={t('ui.useLocation')} onPress={position.locate} icon={LocateFixed} style={stackLocation ? undefined : s.locate}
         disabled={position.phase === 'requesting'} />
     </View>}
     {blocked ? <>
