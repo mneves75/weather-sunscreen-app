@@ -109,9 +109,13 @@ it('distinguishes no UV from zero including partial hourly and daily products', 
     expect(data?.weather.uvIndex?.value).toBe(uv === 0 ? 0 : undefined);
     expect(data?.days[0].uvIndex?.max).toBe(uv === 0 ? 0 : undefined);
   }
-  fetchMock.mockResolvedValueOnce(response({ ...payload, current: { ...payload.current, pressure_msl: null, visibility: null } }));
+  fetchMock.mockResolvedValueOnce(response({
+    ...payload, current: { ...payload.current, pressure_msl: null, visibility: null },
+    daily: { ...payload.daily!, wind_speed_10m_max: [null], wind_direction_10m_dominant: [0] },
+  }));
   const partial = await service.load(a, true);
   expect(partial.data?.weather.current).toMatchObject({ temperature: 20, pressure: undefined, visibility: undefined });
+  expect(partial.data?.days[0].wind).toStrictEqual({ speed: undefined, direction: 0 });
   fetchMock.mockResolvedValueOnce(response({ ...payload, current: { ...payload.current, temperature_2m: NaN } }));
   service.clearCache();
   expect((await service.load(b)).source).toBe('offline');

@@ -16,7 +16,7 @@ const Day = memo(function Day({ day }: { day: ForecastDay }) {
     <View style={styles.facts}>
       <Copy tone="label">UV {day.uvIndex?.max ?? '—'}</Copy>
       <Copy tone="label">{t('weather.humidity')} {day.humidity == null ? '—' : day.humidity + '%'}</Copy>
-      <Copy tone="label">{Number.isFinite(day.wind.speed) ? formatWindSpeed(day.wind.speed) : '—'}</Copy>
+      <Copy tone="label">{day.wind.speed == null ? '—' : formatWindSpeed(day.wind.speed)}</Copy>
     </View>
   </Card>;
 });

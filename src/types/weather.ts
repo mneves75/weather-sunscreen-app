@@ -85,8 +85,8 @@ export interface ForecastDay {
     level: UVLevel;
   };
   wind: {
-    speed: number;
-    direction: number;
+    speed?: number;
+    direction?: number;
     gusts?: number;
   };
   humidity?: number;
@@ -137,8 +137,8 @@ export interface OpenMeteoDailyData {
   temperature_2m_min: number[];
   uv_index_max: (number | null)[];
   precipitation_probability_max: number[];
-  wind_speed_10m_max: number[];
-  wind_direction_10m_dominant: number[];
+  wind_speed_10m_max: (number | null)[];
+  wind_direction_10m_dominant: (number | null)[];
   sunrise: string[];
   sunset: string[];
   daylight_duration?: number[];

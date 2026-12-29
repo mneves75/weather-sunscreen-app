@@ -126,8 +126,8 @@ function forecastDays(daily: OpenMeteoDailyData | undefined, days: Map<string, H
       precipitation: { probability: Number.isFinite(probability) ? Math.round(probability) : undefined },
       uvIndex: validUV(uv) ? { max: Math.round(uv), level: calculateUVLevel(uv) } : undefined,
       wind: {
-        speed: Math.round(daily.wind_speed_10m_max?.[i]),
-        direction: Math.round(daily.wind_direction_10m_dominant?.[i]),
+        speed: rounded(daily.wind_speed_10m_max?.[i]),
+        direction: rounded(daily.wind_direction_10m_dominant?.[i]),
       },
       humidity: hours?.count ? Math.round(hours.humidity / hours.count) : undefined,
     });
@@ -135,7 +135,7 @@ function forecastDays(daily: OpenMeteoDailyData | undefined, days: Map<string, H
   return result;
 }
 
-function rounded(value: number | null) {
+function rounded(value: number | null | undefined) {
   return value != null && Number.isFinite(value) ? Math.round(value) : undefined;
 }
 
