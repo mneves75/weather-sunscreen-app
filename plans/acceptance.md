@@ -49,11 +49,24 @@ The five passes ran in this order.
 4. **Review animations.** Remove the 900 ms JavaScript animation loop. An arriving forecast can no longer reset the entrance state and hide an already loaded card.
 5. **Emil design engineering.** Preserve keyboard focus indicators, constrain hover feedback to suitable pointers and respect reduced motion. Keep inactive switches distinguishable from the background.
 
+An additional iPhone run at the Accessibility Large text size exposed a Portuguese label split inside “localização”. The location action moves below the city on narrow screens and at larger font scales. Larger settings choices each get a full row. Text retains the system scale.
+
 ### Where a language model helps
 
 Classifications, unit conversions, retries, eligibility, opt-in, expiry and saved-state ordering have precise rules and measurable failures. Weather alerts use reviewed English and Portuguese strings. Replacing them with generated copy would add a network dependency and could change numbers or imply a safe exposure time. The previous AI and translation clients had no required consumer. Drafting new translations or exploring explanations offline could benefit from a model, with human review before release. Neither needs an app user's coordinates or history.
 
-## Expiry negative control
+## How to check that the models catch failures
+
+The runner changes disposable copies of four specifications, then requires both checkers to exit 12 on the intended predicate. These traces describe the injected mistakes. The [original 19 violations](verification.md) are separate. The normal specifications must pass without the mutations.
+
+| Failed predicate | Shortest observed sequence from the initial state | Effect of the mutation |
+| --- | --- | --- |
+| `Watch.NoOverlap` | Begin watch 1 → begin watch 2 → resolve 1 → resolve 2 | Accepting the late handle leaves two live subscriptions |
+| `Startup.CoreBeforeData` | Restore settings with consent → receive weather → queue evaluation → evaluate | Evaluation occurs while the inbox is still being restored |
+| `Presentation.VisibleAfterEntrance` | Restore settings → receive weather → update just the forecast | The observation remains loaded but the card becomes invisible |
+| `Reminder.CompletionSchedules` | Apply → persist → apply → persist → cancel own → finish → cancel own → finish → expire | Neither a pending alert nor a delivery remains |
+
+### Expiry negative control
 
 In a disposable copy of [Reminder.tla](../verification/Reminder.tla), change the assignment in `Expire` from `fired' = TRUE` to `fired' = FALSE`. Use the same three invariants as the model runner. The mutation discards the alert at expiry without marking it fired.
 
@@ -63,7 +76,13 @@ In a disposable copy of [Reminder.tla](../verification/Reminder.tla), change the
 4. Cancel the owned ID and finish scheduling the replacement.
 5. Expire the alert. The mutated model now has zero alerts pending and none fired.
 
-TLA-ts and Everystate each exited 12 on `CompletionSchedules` at state 10 after generating 119 states and finding 53 distinct states. This is a deliberately seeded failure. The independent React provider test advances all 120 foreground ticks and verifies that no cancellation is issued by the expiry tick. Actual OS delivery still requires a device check.
+TLA-ts and Everystate each exited 12 on `CompletionSchedules` at state 10 after generating 119 states and finding 53 distinct states. The independent React provider test advances all 120 foreground ticks and verifies that no cancellation is issued by the expiry tick.
+
+### What the operating systems did
+
+The Release app at `7138d6f` restored the reminder after a restart. In a disposable iOS simulator, the test moved both saved timestamps together while the app was stopped, preserving the 120-minute interval and leaving 55 seconds. The restarted app displayed one minute. At expiry the [system banner appeared over the foreground app](ios-reminder.png). The accessibility dump omitted the system overlay, so the screenshot is the evidence. Clear persisted across a cold launch with location permission revoked. This did not exercise physical hardware or delivery while the app is suspended.
+
+On Android the timer survived a restart without a position. The operating system showed zero scheduled alarms before opt-in, one after opt-in, one with a new deadline after reapplying, then zero after Clear. This checks ownership and replacement. Alarm counts do not establish delivery.
 
 ## Regression coverage and limits
 

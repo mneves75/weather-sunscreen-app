@@ -21,6 +21,8 @@ The browser replay requires local Chrome. Use TLA-ts 0.0.36 and everystate 0.4.1
 
 ## CI profiles
 
+For a longer local retention check after exporting the web app, run `node scripts/browser-replay.mjs dist .scratch/retention retention`. It verifies 200 Settings and Home round trips at each width. Compare the JavaScript heap after forced collection, document nodes and event listeners at cycles 20 and 200. The harness rejects a tap that fails to reach its destination.
+
 The default [workflow](.github/workflows/verify.yml) checks the frozen npm install, strict types, Jest, the production web export and 17 Chrome visits. For a same-repository PR, add `[measure-web]` to the PR description before the next push for all exported paths, the product page, delayed responses, offline cases, language and unit changes and two 20-cycle memory runs. The synthetic browser report and screenshots expire after three days in Actions.
 
 Add `[measure-native]` before a push to enable clean iOS and Android jobs. The Android job assembles an ARM64 release APK. The iOS job makes an unsigned Release simulator build and launches [Maestro](.maestro/reminder.yaml) on a disposable runner. These jobs require neither store credentials nor a live deployment. Remove both markers after the measurement run.

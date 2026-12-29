@@ -10,6 +10,7 @@ const root = resolve(process.argv[2] ?? 'dist');
 const output = resolve(process.argv[3] ?? '.scratch/browser');
 const site = resolve('website-weather');
 const mode = process.argv[4] ?? 'all';
+if (!['all', 'flows', 'smoke', 'retention'].includes(mode)) throw Error('Unsupported profile ' + mode);
 const fast = mode === 'smoke';
 const profiles = [[390, 844], [1440, 900]];
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
@@ -247,12 +248,16 @@ async function navigate(profile) {
 async function memory(profile) {
   const { context, page, client } = await open('/', profile, 'retention', false);
   await client.send('Performance.enable');
+  const samples = [0, 1, 5, 10, 15, 20];
+  if (mode === 'retention') samples.push(40, 60, 80, 100, 150, 200);
   try {
-    for (let i = 0; i <= 20; ++i) {
+    for (let i = 0; i <= samples.at(-1); ++i) {
       if (i) for (const destination of ['Settings', 'Home']) {
         await act(page, 'loop ' + destination, () => tab(page, destination), 0);
+        const expected = destination === 'Home' ? '/' : '/settings';
+        if (report.interactions.at(-1).path !== expected) throw Error('Navigation missed ' + destination);
       }
-      if ([0, 1, 5, 10, 15, 20].includes(i)) {
+      if (samples.includes(i)) {
         await client.send('HeapProfiler.collectGarbage');
         const heap = await client.send('Runtime.getHeapUsage');
         const dom = await client.send('Memory.getDOMCounters');
@@ -277,9 +282,9 @@ try {
       await context.close();
     }
   }
-  await Promise.all([visit(), visit(), visit()]);
+  if (mode !== 'retention') await Promise.all([visit(), visit(), visit()]);
   if (!fast) {
-    for (const size of profiles) await navigate(size);
+    if (mode !== 'retention') for (const size of profiles) await navigate(size);
     for (const size of profiles) await memory(size);
   }
 } finally {
