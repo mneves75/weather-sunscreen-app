@@ -8,8 +8,7 @@ import { useTranslation } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { UserPreferences } from '@/src/types';
 import { logger } from '@/src/services/LoggerService';
-
-const SETTINGS_STORAGE_KEY = '@WeatherSunscreen:settings';
+import { readSettings, SETTINGS_STORAGE_KEY } from './settingsStorage';
 
 const DEFAULT_PREFERENCES: UserPreferences = {
   skinType: 'medium',
@@ -51,9 +50,8 @@ export function SettingsProvider({ children }: SettingsProviderProps) {
   useEffect(() => {
     async function loadPreferences() {
       try {
-        const stored = await AsyncStorage.getItem(SETTINGS_STORAGE_KEY);
-        if (stored) {
-          const parsed = JSON.parse(stored) as UserPreferences;
+        const parsed = await readSettings();
+        if (parsed) {
           saved.current = { ...DEFAULT_PREFERENCES, ...parsed };
           setPreferences(saved.current);
           logger.info('Loaded user preferences', 'SETTINGS');

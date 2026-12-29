@@ -14,7 +14,11 @@ jest.mock('expo-notifications', () => ({
   getPermissionsAsync: async () => ({ status: 'granted' }),
   getAllScheduledNotificationsAsync: async () => [
     { identifier: 'other', content: { title: 'Weather alert' } },
-    { identifier: 'legacy', content: { title: 'sunscreen.reapplyNotification.title' } },
+    { identifier: 'collision', content: { title: 'sunscreen.reapplyNotification.title', body: 'Independent' } },
+    { identifier: 'legacy', content: {
+      title: 'sunscreen.reapplyNotification.title',
+      body: 'sunscreen.reapplyNotification.body',
+    } },
   ],
   cancelScheduledNotificationAsync: jest.fn(),
   cancelAllScheduledNotificationsAsync: jest.fn(),
@@ -108,6 +112,7 @@ it('keeps unrelated notifications when undo follows a slow reminder', async () =
   await act(async () => finish('sunscreen-reapply'));
   expect(Notifications.cancelAllScheduledNotificationsAsync).not.toHaveBeenCalled();
   expect(Notifications.cancelScheduledNotificationAsync).not.toHaveBeenCalledWith('other');
+  expect(Notifications.cancelScheduledNotificationAsync).not.toHaveBeenCalledWith('collision');
   expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('legacy');
   expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('sunscreen-reapply');
   expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);

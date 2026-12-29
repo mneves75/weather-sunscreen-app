@@ -155,10 +155,15 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     try {
       await Notifications.cancelScheduledNotificationAsync(REMINDER_ID);
       // Older releases let Expo assign random identifiers.
-      const legacyTitles = ['en', 'pt-BR'].map(lng => t('sunscreen.reapplyNotification.title', { lng }));
+      const legacyReminders = ['en', 'pt-BR'].map(lng => ({
+        title: t('sunscreen.reapplyNotification.title', { lng }),
+        body: t('sunscreen.reapplyNotification.body', { lng }),
+      }));
       const scheduled = await Notifications.getAllScheduledNotificationsAsync();
       for (const request of scheduled) {
-        if (request.identifier !== REMINDER_ID && legacyTitles.includes(request.content.title ?? '')) {
+        const legacy = legacyReminders.some(({ title, body }) =>
+          request.content.title === title && request.content.body === body);
+        if (request.identifier !== REMINDER_ID && legacy) {
           await Notifications.cancelScheduledNotificationAsync(request.identifier);
         }
       }
