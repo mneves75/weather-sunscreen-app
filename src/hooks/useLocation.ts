@@ -125,14 +125,17 @@ export function usePosition() {
           Location.getForegroundPermissionsAsync());
         if (disposed || id !== operation) return;
         if (!permission.granted && permission.status !== 'granted') return publish(permission.status === 'undetermined' ? 'undetermined' : 'denied');
-        const enabled = await Location.hasServicesEnabledAsync();
+        const providers = await Location.getProviderStatusAsync();
         if (disposed || id !== operation) return;
-        if (!enabled) return publish('unavailable');
+        if (!providers.locationServicesEnabled) return publish('unavailable');
+        // A balanced request can wait indefinitely on GPS-only Android devices.
+        const gpsOnly = providers.gpsAvailable && providers.networkAvailable === false;
+        const options = gpsOnly ? { ...foregroundOptions, accuracy: Location.Accuracy.High } : foregroundOptions;
         const timeout = new Promise<never>((_, reject) => {
           deadline = setTimeout(() => reject(new Error('Location timed out')), 12_000);
         });
         const fix = await Promise.race([
-          Location.getCurrentPositionAsync(foregroundOptions), timeout,
+          Location.getCurrentPositionAsync(options), timeout,
         ]);
         if (disposed || id !== operation) return;
         if (!valid(fix.coords)) return publish('unavailable');

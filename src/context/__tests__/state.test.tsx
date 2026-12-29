@@ -11,8 +11,8 @@ import { useWeather } from '../WeatherContext';
 
 jest.mock('../WeatherContext', () => ({ useWeather: jest.fn() }));
 jest.mock('expo-location', () => ({
-  Accuracy: { Balanced: 3 }, getForegroundPermissionsAsync: jest.fn(), getCurrentPositionAsync: jest.fn(),
-  hasServicesEnabledAsync: jest.fn(), watchPositionAsync: jest.fn(), reverseGeocodeAsync: jest.fn(),
+  Accuracy: { Balanced: 3, High: 4 }, getForegroundPermissionsAsync: jest.fn(), getCurrentPositionAsync: jest.fn(),
+  getProviderStatusAsync: jest.fn(), watchPositionAsync: jest.fn(), reverseGeocodeAsync: jest.fn(),
 }));
 jest.mock('expo-notifications', () => ({
   setNotificationHandler: jest.fn(), getAllScheduledNotificationsAsync: jest.fn(async () => []), setBadgeCountAsync: jest.fn(async () => true),
@@ -146,18 +146,22 @@ it('keeps the original coordinates and city for a stationary fix after restorati
   const coords = { latitude: 1, longitude: 20 };
   await AsyncStorage.setItem('@WeatherSunscreen:lastLocation', JSON.stringify({ coords, details: { city: 'A' } }));
   jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue({ granted: true } as Location.PermissionResponse);
-  jest.mocked(Location.hasServicesEnabledAsync).mockResolvedValue(true);
+  jest.mocked(Location.getProviderStatusAsync).mockResolvedValue({
+    locationServicesEnabled: true, backgroundModeEnabled: false, gpsAvailable: true, networkAvailable: false,
+  });
   jest.mocked(Location.getCurrentPositionAsync).mockResolvedValue({ coords: { ...coords, latitude: 1.0001 } } as Location.LocationObject);
   jest.mocked(Location.watchPositionAsync).mockResolvedValueOnce({ remove: jest.fn() });
   const { result } = await renderHook(usePosition);
   expect(result.current).toMatchObject({ saved: false, phase: 'ready', place: { city: 'A', coordinates: coords } });
+  expect(Location.getCurrentPositionAsync).toHaveBeenCalledWith({ accuracy: Location.Accuracy.High, mayShowUserSettingsDialog: false });
+  expect(Location.watchPositionAsync).toHaveBeenCalledWith(expect.objectContaining({ accuracy: Location.Accuracy.Balanced }), expect.any(Function));
   expect(Location.reverseGeocodeAsync).not.toHaveBeenCalled();
 });
 
 it('removes a watcher that arrived after unmount and rejects stale geocodes', async () => {
   const fix = (latitude: number) => ({ coords: { latitude, longitude: 20 } }) as Location.LocationObject;
   jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue({ granted: true } as Location.PermissionResponse);
-  jest.mocked(Location.hasServicesEnabledAsync).mockResolvedValue(true);
+  jest.mocked(Location.getProviderStatusAsync).mockResolvedValue({ locationServicesEnabled: true, backgroundModeEnabled: false });
   jest.mocked(Location.getCurrentPositionAsync).mockResolvedValue(fix(1));
   let finish!: (value: Location.LocationSubscription) => void;
   let first!: (value: Location.LocationGeocodedAddress[]) => void;
@@ -178,7 +182,7 @@ it('removes a watcher that arrived after unmount and rejects stale geocodes', as
 
 it('does not automatically reenter GPS acquisition after a failed attempt', async () => {
   jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue({ granted: true } as Location.PermissionResponse);
-  jest.mocked(Location.hasServicesEnabledAsync).mockResolvedValue(true);
+  jest.mocked(Location.getProviderStatusAsync).mockResolvedValue({ locationServicesEnabled: true, backgroundModeEnabled: false });
   jest.mocked(Location.getCurrentPositionAsync).mockRejectedValue(new Error('GPS unavailable'));
   const { result, rerender } = await renderHook(usePosition);
   await rerender(undefined);
