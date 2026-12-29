@@ -139,6 +139,12 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
   Object.assign(stats, await page.evaluate(() => ({
     ...window.probe, fcp: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0),
     overflow: document.documentElement.scrollWidth - innerWidth, body: document.body.innerText.slice(0, 1600),
+    visibleHeaders: [...document.querySelectorAll('[role="heading"]')].filter(node => {
+      const box = node.getBoundingClientRect();
+      if (!box.width || !box.height || box.top > innerHeight || box.bottom < 0) return false;
+      const target = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return node.contains(target) || target?.contains(node);
+    }).map(node => node.innerText.slice(0, 80)),
     controls: [...document.querySelectorAll('[role="button"],[role="link"],[role="switch"],[role="tab"]')].flatMap(node => {
       const r = node.getBoundingClientRect();
       if (!r.width || !r.height || node.closest('[aria-hidden="true"]')) return [];

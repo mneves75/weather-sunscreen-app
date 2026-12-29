@@ -29,4 +29,15 @@ jobs:
       - run: npm run typecheck
       - run: npm run test:ci
       - run: npm run export:web
-      - run: npm run smoke:web
+      - name: Verify rendered pages in Chrome
+        env:
+          PROFILE: ${{ contains(github.event.pull_request.body, '[measure-web]') && 'all' || 'smoke' }}
+        run: node scripts/browser-replay.mjs dist .scratch/browser "$PROFILE"
+      - name: Preserve synthetic replay evidence
+        if: always() && hashFiles('.scratch/browser/report.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-observations
+          path: .scratch/browser/
+          retention-days: 3
+          if-no-files-found: error
