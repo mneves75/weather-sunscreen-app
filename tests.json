@@ -1,0 +1,947 @@
+{
+  "source": {
+    "commit": "896b3c821d63412968c103f551492ef026c79c70",
+    "date": "2026-12-29",
+    "branch": "t3/app-performance-overhaul",
+    "node": "26.15.0",
+    "npm": "11.21.3",
+    "xcode": "27.3",
+    "version": "1.2.1"
+  },
+  "phase": "diagnostics",
+  "approval": "pending before code changes",
+  "release": "blocked",
+  "changes": {"app":false,"manifest":false,"ci":false,"production":false},
+  "checks": {
+    "install": {
+      "standardCiExit": 1,
+      "reason": "Lock graph differs under npm peer resolution",
+      "baselineCommand": "npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund",
+      "baselineExit": 0,
+      "installed": 1249,
+      "wallSeconds": 11.31
+    },
+    "dependencies": {
+      "declared": 57,
+      "outdated": 54,
+      "expoCompatibilityWarnings": 28,
+      "versionsFormat": "package, installed, wanted, latest at observation",
+      "outdatedVersions": [
+        ["@ai-sdk/anthropic","2.0.23","2.0.118","4.0.127"],
+        ["@craftzdog/react-native-buffer","6.1.0","6.1.3","6.1.3"],
+        ["@expo/vector-icons","15.0.2","15.1.1","15.1.1"],
+        ["@react-native-async-storage/async-storage","2.2.0","2.2.1","3.2.1"],
+        ["@react-native-community/cli","20.0.2","20.2.0","21.1.2"],
+        ["@react-native/metro-config","0.82.0","0.82.1","0.89.1"],
+        ["@react-navigation/native","7.1.17","7.5.5","7.5.5"],
+        ["@shopify/flash-list","2.0.2","2.0.2","2.3.3"],
+        ["@testing-library/react-native","13.3.3","13.3.3","14.1.1"],
+        ["@types/react","19.1.16","19.1.17","19.3.4"],
+        ["ai","5.0.59","5.0.303","7.1.17"],
+        ["eas-build-cache-provider","16.4.2","16.30.0","28.5.0"],
+        ["expo","54.0.12","54.0.38","59.0.6"],
+        ["expo-blur","15.0.7","15.0.8","58.0.7"],
+        ["expo-camera","17.0.8","17.0.10","58.0.15"],
+        ["expo-constants","18.0.9","18.0.14","58.0.16"],
+        ["expo-dev-client","6.0.13","6.0.21","58.0.23"],
+        ["expo-device","8.0.9","8.0.10","58.0.5"],
+        ["expo-font","14.0.8","14.0.12","58.0.12"],
+        ["expo-glass-effect","0.1.4","0.1.10","58.0.6"],
+        ["expo-haptics","15.0.7","15.0.8","58.0.8"],
+        ["expo-image-manipulator","14.0.7","14.0.8","58.0.16"],
+        ["expo-image-picker","17.0.8","17.0.11","58.0.10"],
+        ["expo-linear-gradient","15.0.7","15.0.8","58.0.4"],
+        ["expo-linking","8.0.8","8.0.12","59.0.1"],
+        ["expo-localization","17.0.7","17.0.9","58.0.5"],
+        ["expo-location","19.0.7","19.0.8","58.0.24"],
+        ["expo-notifications","0.32.12","0.32.17","58.1.12"],
+        ["expo-router","6.0.10","6.0.24","59.0.6"],
+        ["expo-secure-store","15.0.7","15.0.8","58.0.4"],
+        ["expo-splash-screen","31.0.10","31.0.13","59.0.5"],
+        ["expo-sqlite","16.0.8","16.0.10","59.0.3"],
+        ["expo-status-bar","3.0.8","3.0.9","58.0.6"],
+        ["expo-symbols","1.0.7","1.0.8","58.0.5"],
+        ["expo-system-ui","6.0.7","6.0.9","58.0.7"],
+        ["expo-web-browser","15.0.8","15.0.11","58.1.0"],
+        ["i18next","25.5.2","25.10.10","27.2.16"],
+        ["jest","29.7.0","29.7.0","30.5.2"],
+        ["jest-expo","54.0.12","54.0.18","59.0.3"],
+        ["react","19.1.0","19.1.0","19.3.1"],
+        ["react-dom","19.1.0","19.1.0","19.3.1"],
+        ["react-i18next","16.0.0","16.6.6","18.0.4"],
+        ["react-native","0.81.4","0.81.4","0.89.1"],
+        ["react-native-gesture-handler","2.28.0","2.28.0","3.5.1"],
+        ["react-native-reanimated","4.1.2","4.8.1","4.8.1"],
+        ["react-native-safe-area-context","5.6.1","5.6.2","5.11.1"],
+        ["react-native-screens","4.16.0","4.16.0","4.31.0"],
+        ["react-native-svg","15.12.1","15.12.1","15.16.2"],
+        ["react-native-web","0.21.1","0.21.4","0.22.0"],
+        ["react-native-worklets","0.5.1","0.5.2","0.15.0"],
+        ["react-test-renderer","19.1.0","19.1.0","19.3.1"],
+        ["sharp","0.34.4","0.34.5","0.35.6"],
+        ["typescript","5.9.3","5.9.3","7.1.2"],
+        ["zod","3.25.76","3.25.76","4.6.7"]
+      ]
+    },
+    "typecheck": {
+      "command": "./node_modules/.bin/tsc --noEmit --pretty false",
+      "exit": 2,
+      "errors": 27,
+      "diagnostics": [
+        "src/components/ui/Button.tsx(235,12) TS2604",
+        "src/components/ui/Button.tsx(235,12) TS2786",
+        "src/components/ui/Card.tsx(120,5) TS2322",
+        "src/components/ui/Card.tsx(181,8) TS2769",
+        "src/components/ui/Icon.tsx(163,11) TS2769",
+        "src/components/ui/Skeleton.tsx(106,9) TS2769",
+        "src/components/ui/SkeletonLoader.tsx(24,7) TS2322",
+        "src/components/weather/ForecastList.tsx(55,7) TS2322",
+        "src/components/weather/SunscreenTracker.tsx(249,71) TS2551",
+        "src/components/weather/SunscreenTracker.tsx(252,76) TS2551",
+        "src/components/weather/SunscreenTracker.tsx(253,76) TS2551",
+        "src/components/weather/TemperatureDisplay.tsx(69,7) TS2353",
+        "src/components/weather/UVIndexBar.tsx(117,13) TS2769",
+        "src/components/weather/UVIndexBar.tsx(123,13) TS2769",
+        "src/components/weather/WeatherGradient.tsx(69,7) TS2322",
+        "src/context/SunscreenContext.tsx(67,7) TS2322",
+        "src/services/AIService.ts(244,9) TS2353",
+        "src/theme/tokens.ts(61,3) TS2561",
+        "src/theme/tokens.ts(164,3) TS2561",
+        "src/utils/__tests__/weather.test.ts(217,41) TS2345",
+        "src/utils/__tests__/weather.test.ts(222,41) TS2345",
+        "src/utils/__tests__/weather.test.ts(225,42) TS2345",
+        "src/utils/__tests__/weather.test.ts(230,41) TS2345",
+        "src/utils/__tests__/weather.test.ts(233,42) TS2345",
+        "src/utils/__tests__/weather.test.ts(238,41) TS2345",
+        "src/utils/__tests__/weather.test.ts(243,41) TS2345",
+        "src/utils/__tests__/weather.test.ts(258,45) TS2345"
+      ]
+    },
+    "jest": {
+      "command": "npm test -- --runInBand --ci",
+      "exit": 0,
+      "passed": 59,
+      "failed": 0,
+      "skipped": 0,
+      "suites": 6,
+      "jestSeconds": 3.58,
+      "wallSeconds": 5.14,
+      "peakRssBytes": 637304832,
+      "excluded": "components/__tests__/StyledText-test.js",
+      "warmBenchmark": {
+        "command": "./node_modules/.bin/jest --ci --json with --runInBand or --maxWorkers=2",
+        "runs": [
+          {"mode":"serial","status":0,"ms":1513,"total":59,"passed":59,"skipped":0,"suites":6,"fails":0},
+          {"mode":"pair","status":0,"ms":1079,"total":59,"passed":59,"skipped":0,"suites":6,"fails":0},
+          {"mode":"pair","status":0,"ms":1099,"total":59,"passed":59,"skipped":0,"suites":6,"fails":0},
+          {"mode":"serial","status":0,"ms":1156,"total":59,"passed":59,"skipped":0,"suites":6,"fails":0},
+          {"mode":"serial","status":0,"ms":1219,"total":59,"passed":59,"skipped":0,"suites":6,"fails":0},
+          {"mode":"pair","status":0,"ms":1132,"total":59,"passed":59,"skipped":0,"suites":6,"fails":0}
+        ],
+        "serialMedianMs": 1219,
+        "twoWorkersMedianMs": 1099
+      }
+    },
+    "complexity": {
+      "command": "cccc --no-cache --min 0 --exclude '**/__tests__/**' app src components",
+      "version": "1.8.0",
+      "exit": 0,
+      "file_count": 134,
+      "function_count": 862,
+      "parse_error_count": 0,
+      "parse_error_file_count": 0,
+      "cognitive": {"sum":1642,"max":52,"median":1,"p90":5,"p95":8},
+      "cyclomatic": {"sum":2474,"max":42,"median":2,"p90":6,"p95":9},
+      "productionPhysicalLines": 23952,
+      "functionsAboveFive": 79,
+      "scope": "Tracked JS/TS in app, components and src excluding test directories. Regex exceptions use a TypeScript AST scan for regex literals and the innermost function containing each.",
+      "regexColumns": ["path","functionLine","cognitive","function","literalLine"],
+      "regexExceptions": [
+        ["src/services/AlertRuleEngine.ts",561,0,"interpolateTemplate",562],
+        ["src/theme/glassHelpers.ts",156,3,"getGlassTintColor",171],
+        ["src/theme/motion.ts",56,4,"getStateLayer",80],
+        ["src/utils/colorBlend.ts",40,2,"parseRgbaColor",41],
+        ["src/utils/colorBlend.ts",172,3,"withAlpha",181],
+        ["src/utils/daylight.ts",62,1,"formatTimeShort",75]
+      ],
+      "eligibleByScoreOrLiteral": 85
+    },
+    "exports": {
+      "web": {
+        "exit": 0,
+        "staticGenerationErrors": ["Language read failed because window was undefined","Language write failed because window was undefined"],
+        "paths": 33,
+        "modules": 2120,
+        "entryBytes": 4293501,
+        "gzip6Bytes": 1055578,
+        "brotli5Bytes": 941357,
+        "fontBodiesBytes": 704120,
+        "sourceMapMappedBytes": 3618242,
+        "sourceMapAttributionBytes": {"reactNativeReanimated":642503,"zod":353595,"aiAndAiSdk":248554}
+      },
+      "ios": {"exit":0,"modules":2374,"hermesBytes":6968633},
+      "android": {"exit":0,"modules":2370,"hermesBytes":6967180},
+      "scope": "Production bundle exports only, no native executable or device RSS."
+    },
+    "formal": {
+      "tlaTs": "0.0.24",
+      "everystate": "0.4.14",
+      "kind": "Finite safety checks with stuttering, no proof of liveness or native scheduling",
+      "specs": "plans/verification.md",
+      "typescript": {
+        "target": "src/utils/uv.ts#calculateUVLevel",
+        "method": "Production body extracted via TypeScript AST. Type alias replaced by string. Direct app import failed before search.",
+        "property": "noExtremeBelowTen",
+        "counterexampleTenths": 21,
+        "exit": 12,
+        "integerControl": {"input":"integers 0 through 12","exit":0,"distinctStates":13},
+        "identicalBranches": ["src/utils/uv.ts:28","src/services/OpenMeteoMapper.ts:90","src/services/WeatherService.ts:284"]
+      },
+      "models": [
+        {
+          "model": "Refresh",
+          "property": "LatestOnIdle",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 10,
+          "trace": ["StartRefresh","MoveToB","SkipWhileBusy","FinishRefresh"],
+          "source": "src/context/WeatherContext.tsx:60–103,172–244",
+          "checkers": {"tlaTs":{"exit":12,"states":10},"everystate":{"exit":12,"states":10},"matchingActionTrace":true}
+        },
+        {
+          "model": "Refresh",
+          "property": "ValidPlace",
+          "status": "bounded-pass",
+          "exit": 0,
+          "distinctStates": 11,
+          "trace": [],
+          "source": "src/context/WeatherContext.tsx:60–103,172–244",
+          "checkers": {"tlaTs":{"exit":0,"states":11},"everystate":{"exit":0,"states":11},"matchingActionTrace":true}
+        },
+        {
+          "model": "Fetch",
+          "property": "SingleUvFlight",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 3,
+          "trace": ["RefreshAll","CurrentCompletes"],
+          "source": "src/services/WeatherService.ts:89–101,137–158 and src/context/WeatherContext.tsx:182–186",
+          "checkers": {"tlaTs":{"exit":12,"states":3},"everystate":{"exit":12,"states":3},"matchingActionTrace":true}
+        },
+        {
+          "model": "Fetch",
+          "property": "SuccessfulEventuallyCached",
+          "status": "bounded-pass",
+          "exit": 0,
+          "distinctStates": 7,
+          "trace": [],
+          "source": "src/services/WeatherService.ts:89–101,137–158 and src/context/WeatherContext.tsx:182–186",
+          "checkers": {"tlaTs":{"exit":0,"states":7},"everystate":{"exit":0,"states":7},"matchingActionTrace":true}
+        },
+        {
+          "model": "Watch",
+          "property": "NoOrphan",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 11,
+          "trace": ["BeginWatch","Unmount","ResolveWatch"],
+          "source": "src/hooks/useLocation.ts:505–582",
+          "checkers": {"tlaTs":{"exit":12,"states":11},"everystate":{"exit":12,"states":11},"matchingActionTrace":true}
+        },
+        {
+          "model": "Watch",
+          "property": "NoOverlap",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 15,
+          "trace": ["BeginWatch","BeginWatch","ResolveWatch","ResolveWatch"],
+          "source": "src/hooks/useLocation.ts:505–582",
+          "checkers": {"tlaTs":{"exit":12,"states":15},"everystate":{"exit":12,"states":15},"matchingActionTrace":true}
+        },
+        {
+          "model": "Timer",
+          "property": "NoSettledTimer",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 4,
+          "trace": ["Begin","ConnectionFails"],
+          "source": "src/services/OpenMeteoClient.ts:50–95",
+          "checkers": {"tlaTs":{"exit":12,"states":4},"everystate":{"exit":12,"states":4},"matchingActionTrace":true}
+        },
+        {
+          "model": "Timer",
+          "property": "DeadlineCoversBody",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 3,
+          "trace": ["Begin","Headers"],
+          "source": "src/services/OpenMeteoClient.ts:50–95",
+          "checkers": {"tlaTs":{"exit":12,"states":3},"everystate":{"exit":12,"states":3},"matchingActionTrace":true}
+        },
+        {
+          "model": "Reminder",
+          "property": "OneReminder",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 12,
+          "trace": ["Apply","EffectCancels","SaveThenCancel","ScheduleFromEffect","ScheduleAfterSave"],
+          "source": "src/context/SunscreenContext.tsx:144–182,204–254",
+          "checkers": {"tlaTs":{"exit":12,"states":12},"everystate":{"exit":12,"states":12},"matchingActionTrace":true}
+        },
+        {
+          "model": "Reminder",
+          "property": "OtherUnaffected",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 3,
+          "trace": ["Apply","EffectCancels"],
+          "source": "src/context/SunscreenContext.tsx:144–182,204–254",
+          "checkers": {"tlaTs":{"exit":12,"states":3},"everystate":{"exit":12,"states":3},"matchingActionTrace":true}
+        },
+        {
+          "model": "Reminder",
+          "property": "CompletionSchedules",
+          "status": "bounded-pass",
+          "exit": 0,
+          "distinctStates": 13,
+          "trace": [],
+          "source": "src/context/SunscreenContext.tsx:144–182,204–254",
+          "checkers": {"tlaTs":{"exit":0,"states":13},"everystate":{"exit":0,"states":13},"matchingActionTrace":true}
+        },
+        {
+          "model": "Presentation",
+          "property": "VisibleAfterEntrance",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 5,
+          "trace": ["WeatherAndUv","Enter","ForecastOnly"],
+          "source": "app/(tabs)/index.tsx:65–67,200–230,353–496 and src/theme/animations.ts:189–210",
+          "checkers": {"tlaTs":{"exit":12,"states":5},"everystate":{"exit":12,"states":5},"matchingActionTrace":true}
+        },
+        {
+          "model": "Preferences",
+          "property": "AppliedMeansSaved",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 4,
+          "trace": ["DeferUpdater","ReactCommits"],
+          "source": "src/context/SettingsContext.tsx:76–95",
+          "checkers": {"tlaTs":{"exit":12,"states":4},"everystate":{"exit":12,"states":4},"matchingActionTrace":true}
+        },
+        {
+          "model": "Alerts",
+          "property": "UvAvailableToRules",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 5,
+          "trace": ["ReceiveForecast","ReceiveWeather","EvaluateWeather"],
+          "source": "src/context/WeatherContext.tsx:246–259 and src/services/AlertRuleEngine.ts:117–143,197–204,453–496",
+          "checkers": {"tlaTs":{"exit":12,"states":5},"everystate":{"exit":12,"states":5},"matchingActionTrace":true}
+        },
+        {
+          "model": "Alerts",
+          "property": "RainAvailableToRules",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 5,
+          "trace": ["ReceiveForecast","ReceiveWeather","EvaluateWeather"],
+          "source": "src/context/WeatherContext.tsx:246–259 and src/services/AlertRuleEngine.ts:117–143,197–204,453–496",
+          "checkers": {"tlaTs":{"exit":12,"states":5},"everystate":{"exit":12,"states":5},"matchingActionTrace":true}
+        },
+        {
+          "model": "Sources",
+          "property": "NoSyntheticAdvice",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 6,
+          "trace": ["OfflineFallback","Personalize"],
+          "source": "src/services/WeatherService.ts:137–174,420–454, src/services/OpenMeteoMapper.ts:139–193 and src/hooks/useUVIndex.ts:27–39",
+          "checkers": {"tlaTs":{"exit":12,"states":6},"everystate":{"exit":12,"states":6},"matchingActionTrace":true},
+          "interpretation": "Proposed product safeguard. Safe offline fallback remains required."
+        },
+        {
+          "model": "Sources",
+          "property": "MissingIsNotAReading",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 7,
+          "trace": ["MissingRow","Personalize"],
+          "source": "src/services/WeatherService.ts:137–174,420–454, src/services/OpenMeteoMapper.ts:139–193 and src/hooks/useUVIndex.ts:27–39",
+          "checkers": {"tlaTs":{"exit":12,"states":7},"everystate":{"exit":12,"states":7},"matchingActionTrace":true},
+          "interpretation": "Proposed product safeguard. Safe offline fallback remains required."
+        },
+        {
+          "model": "Startup",
+          "property": "CoreBeforeData",
+          "status": "bounded-pass",
+          "exit": 0,
+          "distinctStates": 6,
+          "trace": [],
+          "source": "src/context/MessagesContext.tsx:78–147",
+          "checkers": {"tlaTs":{"exit":0,"states":6},"everystate":{"exit":0,"states":6},"matchingActionTrace":true}
+        },
+        {
+          "model": "Startup",
+          "property": "FailureNotReady",
+          "status": "bounded-pass",
+          "exit": 0,
+          "distinctStates": 6,
+          "trace": [],
+          "source": "src/context/MessagesContext.tsx:78–147",
+          "checkers": {"tlaTs":{"exit":0,"states":6},"everystate":{"exit":0,"states":6},"matchingActionTrace":true}
+        },
+        {
+          "model": "FixOrder",
+          "property": "LatestFixWins",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 8,
+          "trace": ["WatchA","WatchB","GeocodedB","GeocodedA"],
+          "source": "src/hooks/useLocation.ts:162–204,535–549",
+          "checkers": {"tlaTs":{"exit":12,"states":8},"everystate":{"exit":12,"states":8},"matchingActionTrace":true}
+        },
+        {
+          "model": "Units",
+          "property": "ConvertedLabel",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 2,
+          "trace": ["ChooseFahrenheit"],
+          "source": "app/(tabs)/index.tsx:363–375, app/(tabs)/(home)/weather.tsx:306–310 and src/components/weather/TemperatureDisplay.tsx:89–110",
+          "checkers": {"tlaTs":{"exit":12,"states":2},"everystate":{"exit":12,"states":2},"matchingActionTrace":true}
+        },
+        {
+          "model": "AutoLocate",
+          "property": "NoImmediateReentry",
+          "status": "counterexample",
+          "exit": 12,
+          "distinctStates": 5,
+          "trace": ["Request","GpsFails","Request"],
+          "source": "src/hooks/useLocation.ts:385–397,483–487,585–598",
+          "checkers": {"tlaTs":{"exit":12,"states":5},"everystate":{"exit":12,"states":5},"matchingActionTrace":true}
+        }
+      ],
+      "modelCounterexamples": 17,
+      "modelPasses": 5,
+      "tlaSelection": "npm rejected 0.0.36 under the configured seven-day minimum release age. Version 0.0.24 lacks --trace. Trace replay used everystate conform.",
+      "deadlineTypescript": {
+        "target": "src/services/SunscreenTrackerService.ts#calculateReapplicationTime",
+        "method": "Numerical statements with base 120 inlined and scalar inputs. Service also executed on the grid.",
+        "property": "withinTwoHours",
+        "sample": "UV, humidity, clouds and swimming as in checks.replays.sunscreen",
+        "initialMinutes": 120,
+        "inputs": [0,0,0,false],
+        "finalMinutes": 180,
+        "exit": 12,
+        "control": {"uv":[8,10,11,12],"distinctStates":6,"exit":0}
+      },
+      "history": "The first 21 model checks yielded 15 failures. Removing the unjustified single-start assumption exposed NoOverlap. Adding OtherUnaffected brought the current checks to 22. The two TypeScript checks are separate.",
+      "conformance": {
+        "command": "everystate conform -config Behavior.cfg -trace trace.json -behavior -json Model.tla",
+        "scope": "Partial observations mapped to model fields. Action names and unobserved steps are inferred. Repeated once with each named invariant. Exit 20 is the intentionally impossible sequence.",
+        "cases": {
+          "uvFlight": {
+            "model": "Fetch",
+            "property": "SingleUvFlight",
+            "observations": [{"state":{"uvPending":0}},{"state":{"uvPending":1}},{"state":{"uvPending":2}},{"state":{"uvPending":1}},{"state":{"uvPending":0}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "invalidFlightControl": {
+            "model": "Fetch",
+            "property": "SingleUvFlight",
+            "observations": [{"state":{"uvPending":0}},{"state":{"uvPending":1}},{"state":{"uvPending":3}}],
+            "behaviorExit": 20,
+            "withInvariantExit": 20
+          },
+          "httpReject": {
+            "model": "Timer",
+            "property": "NoSettledTimer",
+            "observations": [{"state":{"step":0,"timer":false}},{"state":{"step":1,"timer":true}},{"state":{"step":4,"timer":true}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "httpBody": {
+            "model": "Timer",
+            "property": "DeadlineCoversBody",
+            "observations": [{"state":{"step":0,"timer":false}},{"state":{"step":1,"timer":true}},{"state":{"step":2,"timer":false}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "unmounted": {
+            "model": "Watch",
+            "property": "NoOrphan",
+            "observations": [{"state":{"mounted":true,"live":0}},{"action":"BeginWatch"},{"action":"Unmount"},{"action":"ResolveWatch","state":{"live":1}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "twoStarts": {
+            "model": "Watch",
+            "property": "NoOverlap",
+            "observations": [{"action":"BeginWatch"},{"action":"BeginWatch"},{"action":"ResolveWatch"},{"action":"ResolveWatch","state":{"live":2}},{"action":"Unmount","state":{"live":1}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "oldLast": {
+            "model": "FixOrder",
+            "property": "LatestFixWins",
+            "observations": [{"action":"WatchA"},{"action":"WatchB"},{"state":{"chosen":2}},{"state":{"chosen":1}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "newLast": {
+            "model": "FixOrder",
+            "property": "LatestFixWins",
+            "observations": [{"action":"WatchA"},{"action":"WatchB"},{"state":{"chosen":1}},{"state":{"chosen":2}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 0
+          },
+          "interleaved": {
+            "model": "Reminder",
+            "property": "OneReminder",
+            "observations": [{"action":"Apply"},{"action":"EffectCancels"},{"action":"SaveThenCancel"},{"action":"ScheduleAfterSave"},{"action":"ScheduleFromEffect","state":{"alerts":2,"other":false}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "otherLost": {
+            "model": "Reminder",
+            "property": "OtherUnaffected",
+            "observations": [{"action":"Apply"},{"action":"EffectCancels"},{"action":"SaveThenCancel"},{"action":"ScheduleAfterSave"},{"action":"ScheduleFromEffect","state":{"alerts":2,"other":false}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "sequential": {
+            "model": "Reminder",
+            "property": "OneReminder",
+            "observations": [{"action":"Apply"},{"action":"EffectCancels"},{"action":"ScheduleFromEffect"},{"action":"SaveThenCancel"},{"action":"ScheduleAfterSave","state":{"alerts":1,"other":false}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 0
+          },
+          "UvAvailableToRules": {
+            "model": "Alerts",
+            "property": "UvAvailableToRules",
+            "observations": [{"action":"ReceiveForecast","state":{"forecast":80}},{"action":"ReceiveWeather","state":{"reported":11}},{"action":"EvaluateWeather","state":{"ruleUv":0,"ruleRain":0}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "RainAvailableToRules": {
+            "model": "Alerts",
+            "property": "RainAvailableToRules",
+            "observations": [{"action":"ReceiveForecast","state":{"forecast":80}},{"action":"ReceiveWeather","state":{"reported":11}},{"action":"EvaluateWeather","state":{"ruleUv":0,"ruleRain":0}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "units": {
+            "model": "Units",
+            "property": "ConvertedLabel",
+            "observations": [{"action":"ChooseFahrenheit","state":{"fahrenheit":true,"label":20}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "deferred": {
+            "model": "Preferences",
+            "property": "AppliedMeansSaved",
+            "observations": [{"state":{"screen":false,"saved":false}},{"state":{"edited":true,"saved":false}},{"state":{"screen":true,"saved":false}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "eager": {
+            "model": "Preferences",
+            "property": "AppliedMeansSaved",
+            "observations": [{"state":{"screen":false,"saved":false}},{"state":{"screen":true,"saved":true}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 0
+          },
+          "failedGps": {
+            "model": "AutoLocate",
+            "property": "NoImmediateReentry",
+            "observations": [{"action":"Request"},{"action":"GpsFails"},{"action":"Request"}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "offline": {
+            "model": "Sources",
+            "property": "NoSyntheticAdvice",
+            "observations": [{"action":"OfflineFallback","state":{"value":6}},{"action":"Personalize","state":{"offered":true}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "missing": {
+            "model": "Sources",
+            "property": "MissingIsNotAReading",
+            "observations": [{"action":"MissingRow","state":{"value":0}},{"action":"Personalize","state":{"offered":true}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "observed": {
+            "model": "Sources",
+            "property": "NoSyntheticAdvice",
+            "observations": [{"action":"Observed","state":{"value":6}},{"action":"Personalize","state":{"offered":true}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 0
+          },
+          "lateData": {
+            "model": "Presentation",
+            "property": "VisibleAfterEntrance",
+            "observations": [{"action":"WeatherAndUv"},{"action":"Enter","state":{"shown":true}},{"action":"ForecastOnly","state":{"shown":false}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "gps-move": {
+            "model": "Refresh",
+            "property": "LatestOnIdle",
+            "observations": [{"action":"StartRefresh","state":{"busy":1}},{"action":"MoveToB","state":{"place":2}},{"action":"SkipWhileBusy"},{"action":"FinishRefresh","state":{"shown":1}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 12
+          },
+          "gps-late": {
+            "model": "Refresh",
+            "property": "LatestOnIdle",
+            "observations": [{"action":"StartRefresh","state":{"busy":1}},{"action":"FinishRefresh"},{"action":"MoveToB","state":{"place":2}},{"action":"StartRefresh"},{"action":"FinishRefresh","state":{"shown":2}}],
+            "behaviorExit": 0,
+            "withInvariantExit": 0
+          }
+        }
+      }
+    },
+    "replays": {
+      "forecastUv": {"range":"0..12 in 0.1 increments","inputs":121,"disagreedWithRoundedLevel":31},
+      "saoPauloDay": {
+        "day": "2026-12-29",
+        "expectedAfternoon": 25,
+        "actualAfternoon": 10,
+        "expectedHumidity": 85,
+        "actualHumidity": 40,
+        "engine": "Also reproduced with RN 0.81.4 macOS Hermes CLI, HBC 96, TypeScript transpiled to ES5. UTC control returned 25 and 85. No native app launch."
+      },
+      "sunscreen": {
+        "temperaturesC": [25],
+        "uv": [0,2,3,5,6,7,8,10,11,12],
+        "cloudAndHumidityGrid": "cloud 0,50,51,75,76,100 × humidity 0,60,61,80,81,100 × swimming true/false",
+        "cases": 720,
+        "above120Minutes": 120,
+        "swimmingAbove120Minutes": 24,
+        "maxMinutes": 210,
+        "maxSwimmingMinutes": 150
+      },
+      "gps": [
+        {"scenario":"gps-missing","requestLatitudes":[],"errors":[],"requestStartsMs":[237,310,382,454,527,599]},
+        {
+          "scenario": "gps-move",
+          "storedLatitude": -23.61,
+          "requestLatitudes": [-23.55,-23.55,-23.55,-23.55],
+          "errors": [],
+          "requestStartsMs": [194]
+        },
+        {
+          "scenario": "gps-late",
+          "storedLatitude": -23.61,
+          "requestLatitudes": [-23.55,-23.55,-23.55,-23.55,-23.61,-23.61,-23.61,-23.61],
+          "errors": [],
+          "requestStartsMs": [197]
+        },
+        {
+          "scenario": "gps-stay",
+          "storedLatitude": -23.55,
+          "requestLatitudes": [-23.55,-23.55,-23.55,-23.55],
+          "errors": [],
+          "requestStartsMs": [189]
+        }
+      ],
+      "gpsTiming": "GPS request start times relative to navigation. First success after 60 ms. Move callback at 340 ms or 1910 ms from watch registration. Five errors spaced by 70 ms response delays, sixth pending.",
+      "inProcess": {
+        "method": "Production TS modules transpiled via TypeScript into isolated Node contexts. React 19.1 test renderer. Simulated service and native dependencies, real provider and hook logic. No OS delivery or device timing implied.",
+        "events": {
+          "rejection": [["start",1],["after network step",[10000,1000]],["expired",true]],
+          "stalledBody": [["start",1],["after network step",[]],["finish",[],19]],
+          "success": [["start",1],["after network step",[]],["finish",[],19]],
+          "pending": {"created":1,"removed":0,"commits":[],"stores":[]},
+          "concurrent": {"created":2,"removed":1,"commits":[],"stores":[]},
+          "oldLast": {"created":1,"removed":1,"commits":[4,3],"stores":[4,3]},
+          "newLast": {"created":1,"removed":1,"commits":[3,4],"stores":[3,4]},
+          "alerts": {"available":[11,80],"calls":1,"passed":["weather"],"nestedUv":11,"uv":null,"rain":0,"explicitUv":11},
+          "interleaved": {
+            "events": ["cancel 1","cancel 2","schedule","schedule"],
+            "pending": 2,
+            "distinct": 1,
+            "otherSurvives": false,
+            "minutes": 210
+          },
+          "sequential": {
+            "events": ["cancel 1","schedule","cancel 2","schedule"],
+            "pending": 1,
+            "distinct": 1,
+            "otherSurvives": false,
+            "minutes": 210
+          }
+        },
+        "preferences": [
+          {"concurrent":true,"writes":[],"screen":["fahrenheit","pt-BR"],"resetControl":[["celsius","en"]]},
+          {"concurrent":false,"writes":[],"screen":["fahrenheit","pt-BR"],"resetControl":[["celsius","en"]]}
+        ],
+        "readings": {
+          "current": {"input":{"temperature_2m":5,"apparent_temperature":0,"visibility":0},"observed":[5,10000]},
+          "offline": {"value":6,"level":"high","hourly":12,"spf":30,"advice":4},
+          "missing": {"value":0,"level":"low","hourly":0,"spf":20,"advice":1},
+          "zero": {"value":0,"level":"low","hourly":1,"spf":20,"advice":1},
+          "observed": {"value":6,"level":"high","hourly":1,"spf":30,"advice":4}
+        }
+      }
+    },
+    "browser": {
+      "evidence": "plans/layout-shifts.json",
+      "coldLoads": 68,
+      "coldShifts": 76,
+      "postActionShifts": 8,
+      "postActionWithRecentInput": 6,
+      "actions": 34,
+      "coldPageErrors": 2,
+      "orderExperiment": {
+        "scope": "Production Home, Chrome 390, same throttling and fixture as first sweep. Only forecast delay varied. Computed opacity multiplied through ancestors, sampled at 125 ms for another 2100 ms after first observation. Times relative to navigation.",
+        "trials": [
+          {"forecastDelayMs":1250,"forecastResponseEndMs":8459,"lastChangeMs":9540,"uvOpacity":0,"forecastOpacity":0},
+          {"forecastDelayMs":110,"forecastResponseEndMs":7322,"lastChangeMs":9541,"uvOpacity":1,"forecastOpacity":1},
+          {"forecastDelayMs":1250,"forecastResponseEndMs":8475,"lastChangeMs":9535,"uvOpacity":0,"forecastOpacity":0}
+        ]
+      },
+      "uvFont": {
+        "path": "/uv",
+        "width": 390,
+        "observerTimeoutMs": 6000,
+        "sourceMap": "entry-6d6d88eff133a0f0cbad42e5ef55b3dd.js:285:2980 maps to fontfaceobserver.standalone.js:5:435",
+        "resource": "MaterialCommunityIcons.ttf",
+        "bodyBytes": 1307660,
+        "startMs": 8469,
+        "endMs": 15164,
+        "elapsedMs": 6695
+      },
+      "retentionAfterForcedGC": [
+        {
+          "width": 390,
+          "samples": [
+            {
+              "round": 0,
+              "jsHeap": 16967292,
+              "embedder": 1357216,
+              "dom": {"documents":1,"nodes":359,"jsEventListeners":217},
+              "layout": 0
+            },
+            {
+              "round": 1,
+              "jsHeap": 18125060,
+              "embedder": 1259608,
+              "dom": {"documents":1,"nodes":385,"jsEventListeners":230},
+              "layout": 4
+            },
+            {
+              "round": 5,
+              "jsHeap": 18580288,
+              "embedder": 1291888,
+              "dom": {"documents":1,"nodes":385,"jsEventListeners":230},
+              "layout": 20
+            },
+            {
+              "round": 10,
+              "jsHeap": 18719084,
+              "embedder": 1293872,
+              "dom": {"documents":1,"nodes":385,"jsEventListeners":230},
+              "layout": 40
+            },
+            {
+              "round": 15,
+              "jsHeap": 18806828,
+              "embedder": 1282568,
+              "dom": {"documents":1,"nodes":385,"jsEventListeners":230},
+              "layout": 60
+            },
+            {
+              "round": 20,
+              "jsHeap": 18846512,
+              "embedder": 1282568,
+              "dom": {"documents":1,"nodes":385,"jsEventListeners":230},
+              "layout": 80
+            }
+          ],
+          "clicks": 40,
+          "medianClickToSecondFrameMs": 51,
+          "p95ClickToSecondFrameMs": 53,
+          "errors": 0
+        },
+        {
+          "width": 1440,
+          "samples": [
+            {
+              "round": 0,
+              "jsHeap": 16940072,
+              "embedder": 1363248,
+              "dom": {"documents":1,"nodes":359,"jsEventListeners":217},
+              "layout": 0
+            },
+            {
+              "round": 1,
+              "jsHeap": 18089976,
+              "embedder": 1254040,
+              "dom": {"documents":1,"nodes":385,"jsEventListeners":230},
+              "layout": 4
+            },
+            {
+              "round": 5,
+              "jsHeap": 18543968,
+              "embedder": 1286320,
+              "dom": {"documents":1,"nodes":385,"jsEventListeners":230},
+              "layout": 20
+            },
+            {
+              "round": 10,
+              "jsHeap": 18684052,
+              "embedder": 1286256,
+              "dom": {"documents":1,"nodes":385,"jsEventListeners":230},
+              "layout": 40
+            },
+            {
+              "round": 15,
+              "jsHeap": 18771784,
+              "embedder": 1277000,
+              "dom": {"documents":1,"nodes":385,"jsEventListeners":230},
+              "layout": 60
+            },
+            {
+              "round": 20,
+              "jsHeap": 18811112,
+              "embedder": 1286728,
+              "dom": {"documents":1,"nodes":385,"jsEventListeners":230},
+              "layout": 80
+            }
+          ],
+          "clicks": 40,
+          "medianClickToSecondFrameMs": 51,
+          "p95ClickToSecondFrameMs": 53,
+          "errors": 0
+        }
+      ],
+      "observationScope": "First cold sweep and interaction metrics in plans/layout-shifts.json. 32 throttled interactions and two unthrottled failure controls. pageerror is an uncaught page exception. Two screenshot timeouts are separate.",
+      "completedEntrance": {
+        "throttle": false,
+        "forecastDelayMs": 2700,
+        "observations": {
+          "opacity": [
+            [230,null,null],
+            [294,null,null],
+            [1168,0,null],
+            [1295,0.4,null],
+            [1417,0,0],
+            [1544,0.5,0.1],
+            [1667,0.9,0.8],
+            [1793,1,1],
+            [3168,0,0]
+          ],
+          "resources": [["current",394,647],["forecast",394,3100],["uv",394,1120],["uv",647,1370]]
+        }
+      },
+      "directUvGrantedControl": {
+        "throttle": false,
+        "observations": {
+          "opacity": [[136,null,null],[3134,null,null]],
+          "gps": {"fix":[179],"subscriptions":1,"cancelled":0},
+          "resources": [["uv",243,966],["current",345,598],["uv",345,1069],["forecast",345,3048],["uv",598,1321]]
+        }
+      },
+      "fahrenheit": {
+        "persisted": "fahrenheit",
+        "heroText": "20°",
+        "forecastText": "75°F / 61°F",
+        "expectedHero": "68°",
+        "fixtureCelsius": 20
+      },
+      "measuredControlsUnder48CssPx": 19,
+      "settledSweep": {
+        "scope": "Independent fresh visit per path and width, through network idle and document.fonts.ready plus 850 ms. See settled in plans/layout-shifts.json. Do not add to first sweep.",
+        "coldLoads": 68,
+        "shifts": 78,
+        "shiftsAfterFirstCheckpoint": 4,
+        "errors": 8,
+        "uvBytes": 2644872,
+        "modalBytes": 1968830,
+        "unfinishedFonts": 0
+      },
+      "homeRequestPaths": [
+        "/v1/forecast?latitude=-23.55&longitude=-46.63&current=temperature_2m%2Crelative_humidity_2m%2Capparent_temperature%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m%2Cvisibility%2Ccloud_cover%2Cweather_code%2Cis_day&timezone=auto",
+        "/v1/forecast?latitude=-23.55&longitude=-46.63&hourly=temperature_2m%2Crelative_humidity_2m%2Cuv_index%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation_probability%2Ccloud_cover%2Cweather_code&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cuv_index_max%2Cprecipitation_probability_max%2Cwind_speed_10m_max%2Cwind_direction_10m_dominant%2Csunrise%2Csunset%2Cdaylight_duration&forecast_days=10&timezone=auto",
+        "/v1/forecast?latitude=-23.55&longitude=-46.63&hourly=uv_index&forecast_days=1&timezone=auto",
+        "/v1/forecast?latitude=-23.55&longitude=-46.63&hourly=uv_index&forecast_days=1&timezone=auto"
+      ]
+    },
+    "wire": {
+      "scope": "Open-Meteo HTTP/1.1 GET + response headers and compressed body, gzip. Excludes TLS, TCP, DNS. Isolated probes, no app changes.",
+      "runs": [
+        {
+          "point": [-23.55,-46.63],
+          "totals": {"four":7359,"three":6488,"full":4842,"lean":3393},
+          "failedFieldComparisons": 0
+        },
+        {
+          "point": [-23.55,-46.63],
+          "totals": {"four":7360,"three":6489,"full":4844,"lean":3393},
+          "failedFieldComparisons": 0
+        },
+        {
+          "point": [-23.55,-46.63],
+          "totals": {"four":7359,"three":6489,"full":4844,"lean":3394},
+          "failedFieldComparisons": 0
+        },
+        {
+          "point": [52.52,13.41],
+          "totals": {"four":6925,"three":6087,"full":4486,"lean":3112},
+          "failedFieldComparisons": 0
+        }
+      ],
+      "sampleColumns": "trial, variant, request bytes, response header bytes, gzip body bytes, seconds to first byte, elapsed seconds. One sequential curl process per request. All 24 returned HTTP 200. Row order follows capture order.",
+      "samples": [
+        [1,"current",361,313,407,0.976915,0.977071],
+        [1,"forecast",554,313,3670,0.914134,0.914496],
+        [1,"uv",220,313,337,0.987584,0.987782],
+        [1,"repeat",220,313,338,0.932609,0.932802],
+        [1,"combined",727,313,3802,0.933071,0.933237],
+        [1,"lean",632,313,2448,0.938272,0.938431],
+        [2,"lean",632,313,2448,0.937118,0.937299],
+        [2,"combined",727,313,3804,0.936749,0.937015],
+        [2,"repeat",220,313,338,0.912644,0.912851],
+        [2,"uv",220,313,337,0.924878,0.925021],
+        [2,"forecast",554,313,3671,0.899439,0.89977],
+        [2,"current",361,313,407,0.901446,0.901613],
+        [3,"uv",220,313,338,0.925745,0.925968],
+        [3,"lean",632,313,2449,0.923696,0.923881],
+        [3,"current",361,313,407,0.938557,0.93873],
+        [3,"combined",727,313,3804,0.900662,0.900911],
+        [3,"repeat",220,313,337,0.909412,0.909636],
+        [3,"forecast",554,313,3670,0.911157,0.911358],
+        [4,"current",359,313,400,0.854346,0.854594],
+        [4,"forecast",552,313,3311,0.953553,0.953747],
+        [4,"uv",218,313,308,0.919716,0.919866],
+        [4,"repeat",218,313,307,0.919918,0.920076],
+        [4,"combined",725,313,3448,0.933326,0.933545],
+        [4,"lean",630,313,2169,0.871859,0.872062]
+      ],
+      "primaryMedianBytes": {"four":7359,"three":6489,"full":4844,"lean":3393},
+      "firstDayUvOnly": true,
+      "mapperEquivalenceCases": 4,
+      "negativeControlsDetected": 4
+    },
+    "ci": {"repositoryWorkflow":false,"remoteTiming":null},
+    "notRun": [
+      "native app builds and device flows",
+      "native process memory and energy",
+      "implementation and post-change verification",
+      "release security review",
+      "store submission and live confirmation",
+      "staging changes"
+    ]
+  },
+  "targets": {
+    "runtime100x": "unverified",
+    "memory100x": "unverified",
+    "tests100x": "unmet",
+    "appBytes50Percent": "unverified",
+    "productionSourceReduction50Percent": "unchanged"
+  }
+}
