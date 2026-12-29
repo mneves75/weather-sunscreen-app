@@ -14,6 +14,11 @@ function valid(point?: Coordinates): point is Coordinates {
 }
 
 const LOCATION_DISTANCE_THRESHOLD_METERS = 150; // ~150m; avoids rapid updates when stationary
+const foregroundOptions = {
+  accuracy: Location.Accuracy.Balanced,
+  // A foreground grant should not prompt Android users to change global location accuracy.
+  mayShowUserSettingsDialog: false,
+};
 
 function toRadians(value: number): number {
   return value * (Math.PI / 180);
@@ -101,7 +106,7 @@ export function usePosition() {
       if (subscription || Platform.OS === 'web') return;
       try {
         const token = await Location.watchPositionAsync({
-          accuracy: Location.Accuracy.Balanced, distanceInterval: 150, timeInterval: 60_000,
+          ...foregroundOptions, distanceInterval: LOCATION_DISTANCE_THRESHOLD_METERS, timeInterval: 60_000,
         }, fix => { if (id === operation) void accept(fix); });
         if (disposed || id !== operation) token.remove();
         else subscription = token;
@@ -127,7 +132,7 @@ export function usePosition() {
           deadline = setTimeout(() => reject(new Error('Location timed out')), 12_000);
         });
         const fix = await Promise.race([
-          Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }), timeout,
+          Location.getCurrentPositionAsync(foregroundOptions), timeout,
         ]);
         if (disposed || id !== operation) return;
         if (!valid(fix.coords)) return publish('unavailable');

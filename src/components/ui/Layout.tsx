@@ -43,7 +43,10 @@ export function Toggle({ label, value, change, disabled }: {
 }) {
   const colors = useColors();
   return <View style={s.switchRow}>
-    <Copy>{label}</Copy>
+    <Pressable accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+      focusable={false} disabled={disabled} onPress={() => change(!value)} style={s.switchLabel}>
+      <Copy>{label}</Copy>
+    </Pressable>
     <Switch accessibilityLabel={label} value={value} disabled={disabled} onValueChange={change}
       trackColor={{ true: colors.primary, false: colors.onSurfaceVariant }} hitSlop={14} style={s.switch} />
   </View>;
@@ -157,6 +160,7 @@ export const s = StyleSheet.create({
   wrap: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
   column: { gap: 12 },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 48 },
+  switchLabel: { flex: 1, minHeight: 48, justifyContent: 'center' },
   switch: Platform.select({ web: { width: 48, height: 24 }, default: {} }),
   status: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
   placeholder: { width: 76, height: 14, borderRadius: 6 },
