@@ -235,6 +235,9 @@
     "timeFormat12": "Relógio de 12 horas",
     "timeFormat24": "Relógio de 24 horas",
     "reset": "Redefinir Configurações",
+    "saveError": "Não foi possível salvar a configuração. Selecione-a novamente para tentar de novo.",
+    "resetSaved": "Configurações redefinidas",
+    "resetError": "Não foi possível salvar os padrões. Toque em redefinir para tentar novamente.",
     "resetConfirmTitle": "Redefinir Configurações",
     "resetConfirmMessage": "Tem certeza de que deseja redefinir todas as configurações para os padrões?",
     "resetConfirm": "Redefinir",
@@ -322,6 +325,11 @@
     "settings": "Configurações"
   },
   "sunscreen": {
+    "undo": "Desfazer",
+    "saved": "Aplicação registrada",
+    "cleared": "Aplicação removida",
+    "undone": "Alteração desfeita",
+    "saveError": "Não foi possível salvar a alteração. Tente a ação novamente.",
     "title": "Proteção Solar",
     "description": "Acompanhe quando você aplica protetor solar e receba notificações sobre quando reaplicar com base nas condições climáticas atuais.",
     "apply": "Aplicar Protetor",

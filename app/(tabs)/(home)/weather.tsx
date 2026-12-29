@@ -15,14 +15,13 @@ import { Container, ErrorView, LoadingSpinner, Text } from '@/src/components/ui'
 import { LocationDisplay, TemperatureDisplay, WeatherCard, WeatherDetails, WeatherGradient, type WeatherType } from '@/src/components/weather';
 import { useSettings } from '@/src/context/SettingsContext';
 import { useWeatherData } from '@/src/hooks';
-import { useHaptics } from '@/src/hooks/useHaptics';
 import { useColors, useGlassAvailability } from '@/src/theme';
 import { getStaggerDelay } from '@/src/theme/animations';
 import { tokens } from '@/src/theme/tokens';
 import { GlassView } from 'expo-glass-effect';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, Animated, Easing, LayoutChangeEvent, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, LayoutChangeEvent, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import Feather from '@expo/vector-icons/Feather';
 
 const { spacing, borderRadius } = tokens;
@@ -36,7 +35,6 @@ interface AnimatedMetricChipProps {
   canUseGlass: boolean;
   colors: any;
   reduceMotion: boolean;
-  onPress?: () => void;
 }
 
 function AnimatedMetricChip({
@@ -47,7 +45,6 @@ function AnimatedMetricChip({
   canUseGlass,
   colors,
   reduceMotion,
-  onPress,
 }: AnimatedMetricChipProps) {
   const animatedOpacity = useRef(new Animated.Value(0)).current;
   const animatedScale = useRef(new Animated.Value(0.8)).current;
@@ -96,34 +93,16 @@ function AnimatedMetricChip({
   if (canUseGlass) {
     return (
       <Animated.View style={[styles.chipGlass, animatedStyle]}>
-        <Pressable
-          onPress={onPress}
-          style={({ pressed }) => [
-            { opacity: pressed ? 0.7 : 1 },
-          ]}
-        >
-          <GlassView
-            style={styles.chipContent}
-            glassEffectStyle="regular"
-          >
-            {chipContent}
-          </GlassView>
-        </Pressable>
+        <GlassView style={styles.chipContent} glassEffectStyle="regular">
+          {chipContent}
+        </GlassView>
       </Animated.View>
     );
   }
 
   return (
     <Animated.View style={[styles.chipSolid, animatedStyle, { backgroundColor: colors.surfaceVariant }]}>
-      <Pressable
-        onPress={onPress}
-        style={({ pressed }) => [
-          styles.chipContent,
-          { opacity: pressed ? 0.7 : 1 },
-        ]}
-      >
-        {chipContent}
-      </Pressable>
+      <View style={styles.chipContent}>{chipContent}</View>
     </Animated.View>
   );
 }
@@ -134,7 +113,6 @@ export default function WeatherDetailScreen() {
   const { preferences } = useSettings();
   const use24HourTime = preferences.timeFormat === '24h' || (preferences.timeFormat === 'system' && preferences.locale === 'pt-BR');
   const { t } = useTranslation();
-  const { trigger: triggerHaptic } = useHaptics();
 
   // Parallax scroll animation
   const scrollY = useRef(new Animated.Value(0)).current;
@@ -347,7 +325,6 @@ export default function WeatherDetailScreen() {
             canUseGlass={canUseGlass}
             colors={colors}
             reduceMotion={reduceMotion}
-            onPress={() => triggerHaptic('light')}
           />
         ))}
       </View>

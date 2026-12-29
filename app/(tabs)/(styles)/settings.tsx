@@ -4,8 +4,6 @@
  *
  * Modernized with:
  * - Staggered section entrance animations (80ms delay per section)
- * - Haptic feedback on all interactions (switches, toggles, resets)
- * - Spring scale animations for interactive elements
  * - Categorized glass cards for organized settings
  * - Material Design 3 transitions and polish
  * - Enhanced accessibility with reduce motion support
@@ -23,13 +21,130 @@ import Constants from 'expo-constants';
 import { GlassView } from 'expo-glass-effect';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, Alert, Animated, Easing, ScrollView, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Alert, Animated, Easing, ScrollView, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
 
 const { spacing, borderRadius } = tokens;
 
-export default function SettingsScreen() {
+// Reusable Setting Item component
+const SettingItem = ({
+  title,
+  subtitle,
+  onPress,
+  rightElement,
+  accessibilityLabel,
+}: {
+  title: string;
+  subtitle?: string;
+  onPress?: () => void;
+  rightElement?: React.ReactNode;
+  accessibilityLabel?: string;
+}) => {
+  const colors = useColors();
+  return (
+    <TouchableOpacity
+      style={styles.settingItem}
+      onPress={onPress}
+      accessible={!!onPress}
+      disabled={!onPress}
+      accessibilityRole={onPress ? "button" : undefined}
+      accessibilityLabel={accessibilityLabel || `${title}${subtitle ? `, ${subtitle}` : ''}`}
+    >
+      <View style={styles.settingTextContainer}>
+        <Text variant="body1" style={{ color: colors.onSurface }}>
+          {title}
+        </Text>
+        {subtitle && (
+          <Text variant="caption" style={{ color: colors.onSurfaceVariant }}>
+            {subtitle}
+          </Text>
+        )}
+      </View>
+      {rightElement}
+    </TouchableOpacity>
+  );
+};
+
+// Animated Section wrapper with staggered entrance
+const AnimatedSettingSection = ({
+  title,
+  children,
+  index,
+  reduceMotion,
+  accessibilityLabel,
+}: {
+  title: string;
+  children: React.ReactNode;
+  index: number;
+  reduceMotion: boolean;
+  accessibilityLabel?: string;
+}) => {
   const colors = useColors();
   const { canUseGlass } = useGlassAvailability();
+  const animatedOpacity = useRef(new Animated.Value(0)).current;
+  const animatedTranslateY = useRef(new Animated.Value(20)).current;
+
+  useEffect(() => {
+    if (reduceMotion) {
+      animatedOpacity.setValue(1);
+      animatedTranslateY.setValue(0);
+    } else {
+      Animated.parallel([
+        Animated.timing(animatedOpacity, {
+          toValue: 1,
+          duration: 500,
+          delay: getStaggerDelay(index, 80),
+          easing: Easing.bezier(0.4, 0.0, 0.2, 1.0),
+          useNativeDriver: true,
+        }),
+        Animated.spring(animatedTranslateY, {
+          toValue: 0,
+          delay: getStaggerDelay(index, 80),
+          damping: 15,
+          stiffness: 120,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    }
+  }, [index, reduceMotion]);
+
+  const animatedStyle = {
+    opacity: animatedOpacity,
+    transform: [{ translateY: animatedTranslateY }],
+  };
+
+  return (
+    <Animated.View style={animatedStyle}>
+      {canUseGlass ? (
+        <GlassView
+          style={styles.glassSection}
+          glassEffectStyle="regular"
+          tintColor={colors.surfaceTint}
+          accessibilityLabel={accessibilityLabel || title}
+        >
+          <View style={styles.sectionContent}>
+            <Text variant="h3" style={[styles.sectionTitle, { color: colors.onSurface }]}>
+              {title}
+            </Text>
+            {children}
+          </View>
+        </GlassView>
+      ) : (
+        <View
+          style={[styles.solidSection, { backgroundColor: colors.surface }]}
+          accessibilityLabel={accessibilityLabel || title}
+        >
+          <Text variant="h3" style={[styles.sectionTitle, { color: colors.onSurface }]}>
+            {title}
+          </Text>
+          {children}
+        </View>
+      )}
+    </Animated.View>
+  );
+};
+
+export default function SettingsScreen() {
+  const colors = useColors();
   const { themeMode, setThemeMode, highContrast, setHighContrast } = useTheme();
   const { preferences, updatePreference, resetPreferences } = useSettings();
   const { t, i18n } = useTranslation();
@@ -49,8 +164,12 @@ export default function SettingsScreen() {
     return () => subscription?.remove();
   }, []);
 
+  const resetting = useRef(false);
+  const [resetStatus, setResetStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const [showProgress, setShowProgress] = useState(false);
+
   const handleReset = useCallback(() => {
-    triggerHaptic('warning');
+    if (resetting.current) return;
     Alert.alert(
       t('settings.resetConfirmTitle'),
       t('settings.resetConfirmMessage'),
@@ -58,24 +177,38 @@ export default function SettingsScreen() {
         {
           text: t('settings.resetCancel'),
           style: 'cancel',
-          onPress: () => triggerHaptic('light'),
         },
         {
           text: t('settings.resetConfirm'),
           style: 'destructive',
-          onPress: () => {
-            triggerHaptic('error');
-            resetPreferences();
+          onPress: async () => {
+            if (resetting.current) return;
+            resetting.current = true;
+            setResetStatus('saving');
+            const timer = setTimeout(() => setShowProgress(true), 175);
+            try {
+              await resetPreferences();
+              await i18n.changeLanguage('en');
+              setResetStatus('saved');
+              void triggerHaptic('light');
+              AccessibilityInfo.announceForAccessibility(t('settings.resetSaved'));
+            } catch {
+              setResetStatus('error');
+              AccessibilityInfo.announceForAccessibility(t('settings.resetError'));
+            } finally {
+              clearTimeout(timer);
+              setShowProgress(false);
+              resetting.current = false;
+            }
           },
         },
       ]
     );
-  }, [resetPreferences, t, triggerHaptic]);
+  }, [resetPreferences, i18n, t, triggerHaptic]);
 
   const handleLanguageChange = useCallback(async (locale: 'en' | 'pt-BR') => {
     triggerHaptic('selection');
-    await updatePreference('locale', locale);
-    i18n.changeLanguage(locale);
+    if (await updatePreference('locale', locale)) await i18n.changeLanguage(locale);
   }, [updatePreference, i18n, triggerHaptic]);
 
   const timeFormatLabel = preferences.timeFormat === '24h'
@@ -83,117 +216,7 @@ export default function SettingsScreen() {
     : preferences.timeFormat === '12h'
       ? t('settings.timeFormat12')
       : t('settings.timeFormatSystem');
-  
-  // Reusable Setting Item component
-  const SettingItem = ({ 
-    title, 
-    subtitle, 
-    onPress,
-    rightElement,
-    accessibilityLabel,
-  }: { 
-    title: string; 
-    subtitle?: string; 
-    onPress?: () => void;
-    rightElement?: React.ReactNode;
-    accessibilityLabel?: string;
-  }) => (
-    <TouchableOpacity
-      style={styles.settingItem}
-      onPress={onPress}
-      disabled={!onPress}
-      accessibilityRole={onPress ? "button" : undefined}
-      accessibilityLabel={accessibilityLabel || `${title}${subtitle ? `, ${subtitle}` : ''}`}
-    >
-      <View style={styles.settingTextContainer}>
-        <Text variant="body1" style={{ color: colors.onSurface }}>
-          {title}
-        </Text>
-        {subtitle && (
-          <Text variant="caption" style={{ color: colors.onSurfaceVariant }}>
-            {subtitle}
-          </Text>
-        )}
-      </View>
-      {rightElement}
-    </TouchableOpacity>
-  );
 
-  // Animated Section wrapper with staggered entrance
-  const AnimatedSettingSection = ({
-    title,
-    children,
-    index,
-    accessibilityLabel,
-  }: {
-    title: string;
-    children: React.ReactNode;
-    index: number;
-    accessibilityLabel?: string;
-  }) => {
-    const animatedOpacity = useRef(new Animated.Value(0)).current;
-    const animatedTranslateY = useRef(new Animated.Value(20)).current;
-
-    useEffect(() => {
-      if (reduceMotion) {
-        animatedOpacity.setValue(1);
-        animatedTranslateY.setValue(0);
-      } else {
-        Animated.parallel([
-          Animated.timing(animatedOpacity, {
-            toValue: 1,
-            duration: 500,
-            delay: getStaggerDelay(index, 80),
-            easing: Easing.bezier(0.4, 0.0, 0.2, 1.0),
-            useNativeDriver: true,
-          }),
-          Animated.spring(animatedTranslateY, {
-            toValue: 0,
-            delay: getStaggerDelay(index, 80),
-            damping: 15,
-            stiffness: 120,
-            useNativeDriver: true,
-          }),
-        ]).start();
-      }
-    }, [index, reduceMotion]);
-
-    const animatedStyle = {
-      opacity: animatedOpacity,
-      transform: [{ translateY: animatedTranslateY }],
-    };
-
-    return (
-      <Animated.View style={animatedStyle}>
-        {canUseGlass ? (
-          <GlassView
-            style={styles.glassSection}
-            glassEffectStyle="regular"
-            tintColor={colors.surfaceTint}
-            accessibilityLabel={accessibilityLabel || title}
-          >
-            <View style={styles.sectionContent}>
-              <Text variant="h3" style={[styles.sectionTitle, { color: colors.onSurface }]}>
-                {title}
-              </Text>
-              {children}
-            </View>
-          </GlassView>
-        ) : (
-          <View
-            style={[styles.solidSection, { backgroundColor: colors.surface }]}
-            accessibilityLabel={accessibilityLabel || title}
-          >
-            <Text variant="h3" style={[styles.sectionTitle, { color: colors.onSurface }]}>
-              {title}
-            </Text>
-            {children}
-          </View>
-        )}
-      </Animated.View>
-    );
-  };
-  
   return (
     <ScrollView
       style={[styles.container, { backgroundColor: colors.background }]}
@@ -201,6 +224,7 @@ export default function SettingsScreen() {
     >
       {/* Appearance Section */}
       <AnimatedSettingSection
+        reduceMotion={reduceMotion}
         index={0}
         title={t('settings.appearance')}
         accessibilityLabel={t('settings.appearanceSection')}
@@ -215,14 +239,10 @@ export default function SettingsScreen() {
               : t('settings.themeLight')
           }
           onPress={() => {
-            triggerHaptic('light');
             const modes = ['light', 'dark', 'system'] as const;
             const currentIndex = modes.indexOf(themeMode);
             const nextMode = modes[(currentIndex + 1) % modes.length];
             setThemeMode(nextMode);
-            if (nextMode === 'dark') {
-              triggerHaptic('success');
-            }
           }}
         />
 
@@ -232,9 +252,9 @@ export default function SettingsScreen() {
           title={t('settings.highContrast')}
           rightElement={
             <Switch
+              accessibilityLabel={t('settings.highContrast')}
               value={highContrast}
               onValueChange={(value) => {
-                triggerHaptic('medium');
                 setHighContrast(value);
               }}
               trackColor={{ false: colors.surfaceVariant, true: colors.primary }}
@@ -243,9 +263,10 @@ export default function SettingsScreen() {
           }
         />
       </AnimatedSettingSection>
-      
+
       {/* Language Section */}
       <AnimatedSettingSection
+        reduceMotion={reduceMotion}
         index={1}
         title={t('settings.language')}
         accessibilityLabel={t('settings.languageSection')}
@@ -276,6 +297,7 @@ export default function SettingsScreen() {
 
       {/* Units Section */}
       <AnimatedSettingSection
+        reduceMotion={reduceMotion}
         index={2}
         title={t('settings.units')}
         accessibilityLabel={t('settings.unitsSection')}
@@ -285,7 +307,6 @@ export default function SettingsScreen() {
           title={t('settings.temperature')}
           subtitle={preferences.temperatureUnit === 'celsius' ? '°C (Celsius)' : '°F (Fahrenheit)'}
           onPress={() => {
-            triggerHaptic('light');
             updatePreference(
               'temperatureUnit',
               preferences.temperatureUnit === 'celsius' ? 'fahrenheit' : 'celsius'
@@ -302,7 +323,6 @@ export default function SettingsScreen() {
             preferences.speedUnit === 'mph' ? 'mph' : 'm/s'
           }
           onPress={() => {
-            triggerHaptic('light');
             const units = ['kmh', 'mph', 'ms'] as const;
             const currentIndex = units.indexOf(preferences.speedUnit);
             const nextUnit = units[(currentIndex + 1) % units.length];
@@ -319,7 +339,6 @@ export default function SettingsScreen() {
             preferences.pressureUnit === 'inHg' ? 'inHg' : 'mmHg'
           }
           onPress={() => {
-            triggerHaptic('light');
             const units = ['hPa', 'inHg', 'mmHg'] as const;
             const currentIndex = units.indexOf(preferences.pressureUnit);
             const nextUnit = units[(currentIndex + 1) % units.length];
@@ -333,7 +352,6 @@ export default function SettingsScreen() {
           title={t('settings.timeFormat')}
           subtitle={timeFormatLabel}
           onPress={() => {
-            triggerHaptic('light');
             const formats = ['system', '12h', '24h'] as const;
             const currentIndex = formats.indexOf(preferences.timeFormat ?? 'system');
             const nextFormat = formats[(currentIndex + 1) % formats.length];
@@ -341,9 +359,10 @@ export default function SettingsScreen() {
           }}
         />
       </AnimatedSettingSection>
-      
+
       {/* Skin Type Section */}
       <AnimatedSettingSection
+        reduceMotion={reduceMotion}
         index={3}
         title={t('settings.uvRecommendations')}
         accessibilityLabel={t('settings.skinTypeSection')}
@@ -361,13 +380,24 @@ export default function SettingsScreen() {
       {/* Reset Section */}
       <TouchableOpacity
         style={[styles.resetButton, { backgroundColor: colors.errorContainer }]}
+        accessibilityRole="button"
+        accessibilityLabel={t('settings.reset')}
+        disabled={resetStatus === 'saving'}
+        accessibilityState={{ busy: resetStatus === 'saving', disabled: resetStatus === 'saving' }}
         onPress={handleReset}
       >
-        <Text variant="body1" style={{ color: colors.onErrorContainer }}>
+        {showProgress && <ActivityIndicator style={styles.spinner} color={colors.onErrorContainer} />}
+        <Text variant="body1" style={[{ color: colors.onErrorContainer }, showProgress && styles.hidden]}>
           {t('settings.reset')}
         </Text>
       </TouchableOpacity>
-      
+
+      {(resetStatus === 'saved' || resetStatus === 'error') && (
+        <Text variant="caption" color={resetStatus === 'error' ? 'error' : 'secondary'}>
+          {t(resetStatus === 'saved' ? 'settings.resetSaved' : 'settings.resetError')}
+        </Text>
+      )}
+
       {/* About Section */}
       <View style={styles.aboutSection}>
         <Text variant="caption" style={{ color: colors.onSurfaceVariant, textAlign: 'center' }}>
@@ -413,6 +443,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   settingItem: {
+    minHeight: 48,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -426,7 +457,10 @@ const styles = StyleSheet.create({
   chevron: {
     fontSize: 24,
   },
+  spinner: { position: 'absolute' },
+  hidden: { opacity: 0 },
   resetButton: {
+    justifyContent: 'center',
     borderRadius: borderRadius.md,
     padding: spacing.md,
     alignItems: 'center',

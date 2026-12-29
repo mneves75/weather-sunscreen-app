@@ -489,7 +489,6 @@ const { weatherData: weatherSnapshot } = useWeatherData();
             glassEffectStyle="regular"
             tintColor={colors.surfaceTint}
             accessibilityLabel={t('uv.skinTypePrompt', 'Select your skin type for personalized recommendations')}
-            accessibilityHint={t('uv.skinTypeAccessibilityHint', 'Double tap to change your skin type selection')}
           >
             <View style={styles.sectionContent}>
               <Text variant="body2" style={[styles.sectionNote, { color: colors.onSurfaceVariant }]}>
@@ -498,7 +497,7 @@ const { weatherData: weatherSnapshot } = useWeatherData();
               <SkinTypeSelector
                 value={skinType}
                 onChange={(type) => {
-                  triggerHaptic('light');
+                  triggerHaptic('selection');
                   updatePreference('skinType', type);
                 }}
                 locale={preferences.locale}
@@ -526,7 +525,7 @@ const { weatherData: weatherSnapshot } = useWeatherData();
             <SkinTypeSelector
               value={skinType}
               onChange={(type) => {
-                triggerHaptic('light');
+                triggerHaptic('selection');
                 updatePreference('skinType', type);
               }}
               locale={preferences.locale}
@@ -665,7 +664,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   hourlyList: {
-    borderRadius: borderRadius.md,
+    borderRadius: Math.max(0, borderRadius.xl - spacing.lg),
     overflow: 'hidden',
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: 'transparent',

@@ -235,6 +235,9 @@
     "timeFormat12": "12-hour clock",
     "timeFormat24": "24-hour clock",
     "reset": "Reset Settings",
+    "saveError": "Could not save this setting. Select it again to retry.",
+    "resetSaved": "Settings reset",
+    "resetError": "Could not save the defaults. Tap Reset Settings to try again.",
     "resetConfirmTitle": "Reset Settings",
     "resetConfirmMessage": "Are you sure you want to reset all settings to defaults?",
     "resetConfirm": "Reset",
@@ -322,6 +325,11 @@
     "settings": "Settings"
   },
   "sunscreen": {
+    "undo": "Undo",
+    "saved": "Application saved",
+    "cleared": "Application cleared",
+    "undone": "Change undone",
+    "saveError": "Could not save the change. Try the action again.",
     "title": "Sunscreen Protection",
     "description": "Track when you apply sunscreen and get notified when it's time to reapply based on current weather conditions.",
     "apply": "Apply Sunscreen",
