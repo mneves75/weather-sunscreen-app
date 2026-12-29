@@ -19,6 +19,12 @@ npm run measure:wire
 
 The browser replay requires local Chrome. Use TLA-ts 0.0.36 and everystate 0.4.14 for comparison with the recorded checks. Set `TLA_BIN` if the CLI is outside PATH. The model runner rejects missing predicates, tool failures, vacuous state counts and disagreements between checkers. See [model scope](plans/verification.md).
 
+## CI profiles
+
+The default [workflow](.github/workflows/verify.yml) checks the frozen npm install, strict types, Jest, the production web export and 17 Chrome visits. For a same-repository PR, add `[measure-web]` to the PR description before the next push for all exported paths, the product page, delayed responses, offline cases, language and unit changes and two 20-cycle memory runs. The synthetic browser report and screenshots expire after three days in Actions.
+
+Add `[measure-native]` before a push to enable clean iOS and Android jobs. The Android job assembles an ARM64 release APK. The iOS job makes an unsigned Release simulator build and launches [Maestro](.maestro/reminder.yaml) on a disposable runner. These jobs require neither store credentials nor a live deployment. Remove both markers after the measurement run.
+
 ## Device acceptance
 
 1. Build and open a Release binary with clean app storage. Check first launch in light and dark mode, large text, reduced motion and denied location. The user must still be able to start, restore and clear a reminder.

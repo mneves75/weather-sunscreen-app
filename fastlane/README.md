@@ -1,56 +1,9 @@
-fastlane documentation
-----
+# Store screenshots
 
-# Installation
+The [Fastfile](Fastfile) defines screenshot lanes. It has no build, upload or release lane. See the [release checklist](../HOWTO.md).
 
-Make sure you have the latest version of the Xcode command line tools installed:
+- The iOS screenshot lane currently prints manual instructions. Success there does not produce screenshots. Use a Release simulator or device and verify the captured images in both supported languages.
+- The Android lane uses Screengrab for `com.mneves.weather_sunscreen_app` and requires an instrumentation test APK. It can clear existing screenshots and app data. Use only a disposable test device and an empty output directory.
+- The [Maestro flow](../.maestro/reminder.yaml) checks denied location and reminder restoration. It does not produce a localized store image set.
 
-```sh
-xcode-select --install
-```
-
-For _fastlane_ installation instructions, see [Installing _fastlane_](https://docs.fastlane.tools/#installing-fastlane)
-
-# Available Actions
-
-### store_screenshots
-
-```sh
-[bundle exec] fastlane store_screenshots
-```
-
-Generate screenshots for both platforms
-
-----
-
-
-## iOS
-
-### ios screenshots
-
-```sh
-[bundle exec] fastlane ios screenshots
-```
-
-Generate localized App Store screenshots
-
-----
-
-
-## Android
-
-### android screenshots
-
-```sh
-[bundle exec] fastlane android screenshots
-```
-
-Generate localized Play Store screenshots
-
-----
-
-This README.md is auto-generated and will be re-generated every time [_fastlane_](https://fastlane.tools) is run.
-
-More information about _fastlane_ can be found on [fastlane.tools](https://fastlane.tools).
-
-The documentation of _fastlane_ can be found on [docs.fastlane.tools](https://docs.fastlane.tools).
+Ruby dependencies are tracked in the [Gemfile](../Gemfile) and its lockfile. Run `bundle check` before using the lanes. Never infer publication from a successful screenshot command.

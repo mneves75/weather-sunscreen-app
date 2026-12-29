@@ -31,9 +31,12 @@ The browser asks for location when you select the location action. Without a fix
 | Strict types and tests | `./init.sh check` |
 | Production web build and cold replay in local Chrome | `./init.sh browser` |
 | Compare HTTP traffic on fixed public city coordinates | `npm run measure:wire` |
+| Compare ten-day processing with the baseline in a full Git checkout | `node scripts/measure-forecast.mjs` |
 | Verify the bounded state models | `npm run check:models` with `everystate` and `tla` available |
 | Inspect release requirements | [Operator guide](HOWTO.md) |
 
 The browser replay serves a static export on loopback, intercepts forecast calls with fixed fixtures and reports bytes, timing, memory, layout shifts and interaction failures. The wire comparison uses live public responses. Changes between live calls cause a failed equality check. Both experiments have narrower scopes than a deployed device session.
+
+For CI replay profiles and the iOS 16.4 deployment target, see the [operator guide](HOWTO.md). The app's bundle identifier matches the live App Store entry. There is no verified Play listing in this repository.
 
 See [architecture and invariants](docs/agents/reference.md), [baseline and counterexamples](plans/README.md) and [machine-readable results](tests.json).
