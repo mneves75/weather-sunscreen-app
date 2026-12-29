@@ -1,0 +1,232 @@
+// Run against an Expo static export. Only serves exported files and the local product page on loopback.
+import { chromium } from 'playwright-core';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
+import { extname, resolve, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
+
+const root = resolve(process.argv[2] ?? 'dist');
+const output = resolve(process.argv[3] ?? '.scratch/browser');
+const site = resolve('website-weather');
+const mode = process.argv[4] ?? 'all';
+const fast = mode === 'smoke';
+const profiles = [[390, 844], [1440, 900]];
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
+  '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.ico': 'image/x-icon', '.ttf': 'font/ttf' };
+const routes = readdirSync(root, { recursive: true }).filter(name => name.endsWith('.html')).map(name =>
+  '/' + name.replace(/(?:^|\/)index\.html$/, '').replace(/\.html$/, ''));
+const paths = [...new Set([...routes, '/site/'])].sort();
+if (!paths.includes('/uv') || !paths.includes('/') || !paths.includes('/settings')) throw new Error('Incomplete web export');
+mkdirSync(output, { recursive: true });
+
+const server = createServer((req, res) => {
+  let path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  const folder = path.startsWith('/site/') ? site : root;
+  if (folder === site) path = path.slice(5);
+  const file = resolve(folder, '.' + path);
+  const target = [file, file + '.html', file + '/index.html'].find(name =>
+    name.startsWith(folder + sep) && existsSync(name) && statSync(name).isFile());
+  if (!target) { res.writeHead(404); res.end(); return; }
+  const ext = extname(target);
+  const raw = readFileSync(target);
+  const headers = { 'Content-Type': types[ext] ?? 'application/octet-stream', 'Cache-Control': 'no-store' };
+  const gzip = ['.js', '.html', '.css', '.svg', '.json'].includes(ext);
+  const bytes = gzip ? gzipSync(raw, { level: 6 }) : raw;
+  if (gzip) headers['Content-Encoding'] = 'gzip';
+  headers['Content-Length'] = bytes.length;
+  res.writeHead(200, headers);
+  res.end(bytes);
+});
+server.listen(0, '127.0.0.1');
+await once(server, 'listening');
+const base = 'http://127.0.0.1:' + server.address().port;
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const report = { browser: browser.version(), conditions: { delay: 150, download: 200000, upload: 93750, cache: false },
+  cold: [], interactions: [], memory: [], failures: [] };
+
+function weather(scenario) {
+  const now = new Date(Date.now() - 3 * 3600_000);
+  const days = Array.from({ length: 10 }, (_, i) => new Date(+now + i * 86400000).toISOString().slice(0, 10));
+  const time = days.flatMap(day => Array.from({ length: 24 }, (_, i) => day + 'T' + String(i).padStart(2, '0') + ':00'));
+  const temperature = scenario === 'stress' ? -19 : 20;
+  const code = scenario === 'stress' ? 99 : 1;
+  const uv = scenario === 'missing' ? null : scenario === 'stress' ? 2.1 : 8;
+  return {
+    timezone: 'America/Sao_Paulo', utc_offset_seconds: -10800,
+    current: { time: days[0] + 'T12:15', temperature_2m: temperature, apparent_temperature: temperature > 0 ? 21 : -25,
+      relative_humidity_2m: 99, pressure_msl: 1012, wind_speed_10m: 100, wind_direction_10m: 251, visibility: 0,
+      cloud_cover: 99, weather_code: code, is_day: 1 },
+    hourly: { time, temperature_2m: time.map((_, i) => temperature + i % 4), relative_humidity_2m: time.map(() => 94),
+      uv_index: time.map(() => uv) },
+    daily: { time: days, temperature_2m_min: days.map(() => temperature - 4), temperature_2m_max: days.map(() => temperature + 4),
+      weather_code: days.map(() => code), uv_index_max: days.map(() => uv), precipitation_probability_max: days.map(() => 95),
+      wind_speed_10m_max: days.map(() => 25), wind_direction_10m_dominant: days.map(() => 90),
+      sunrise: days.map(d => d + 'T06:00'), sunset: days.map(d => d + 'T19:00'), daylight_duration: days.map(() => 46800) },
+  };
+}
+
+async function open(path, [width, height], scenario = 'normal', slow = !fast) {
+  const context = await browser.newContext({ viewport: { width, height }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo',
+    isMobile: width < 500, hasTouch: width < 500, permissions: [], serviceWorkers: 'block' });
+  const page = await context.newPage();
+  page.setDefaultTimeout(15000);
+  const client = await context.newCDPSession(page);
+  await client.send('Network.enable');
+  await client.send('Network.setCacheDisabled', { cacheDisabled: true });
+  if (slow) await client.send('Network.emulateNetworkConditions', { offline: false, latency: 150,
+    downloadThroughput: 200000, uploadThroughput: 93750, connectionType: 'cellular3g' });
+  const stats = { path, width, scenario, receivedBytes: 0, requestHeaderEstimateBytes: 0, hits: 0, weatherCalls: 0,
+    errors: [], assets: [] };
+  const files = new Map();
+  page.on('pageerror', error => stats.errors.push(String(error).slice(0, 250)));
+  page.on('console', message => {
+    if (message.type() === 'error') stats.errors.push(message.text().slice(0, 220));
+  });
+  client.on('Network.requestWillBeSent', ({ requestId, request }) => {
+    if (!request.url.startsWith('http')) return;
+    files.set(requestId, new URL(request.url).pathname);
+    stats.requestHeaderEstimateBytes += Buffer.byteLength(request.url + JSON.stringify(request.headers));
+  });
+  client.on('Network.requestServedFromCache', () => stats.hits++);
+  client.on('Network.loadingFinished', ({ requestId, encodedDataLength }) => {
+    stats.receivedBytes += encodedDataLength;
+    stats.assets.push([files.get(requestId), encodedDataLength]);
+  });
+  await page.addInitScript(scenario => {
+    window.probe = { events: [], longTasks: [], lcp: 0 };
+    const bounds = rect => [rect.x, rect.y, rect.width, rect.height].map(n => Math.round(n * 10) / 10);
+    for (const type of ['layout-shift', 'longtask', 'largest-contentful-paint']) {
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) {
+          if (type === 'layout-shift') window.probe.events.push({ ms: Math.round(entry.startTime), score: entry.value,
+            recentInput: entry.hadRecentInput, affected: entry.sources.map(src => ({
+              node: (src.node?.getAttribute?.('aria-label') || src.node?.innerText || src.node?.nodeName || '').slice(0, 62),
+              from: bounds(src.previousRect), to: bounds(src.currentRect),
+            })) });
+          if (type === 'longtask') window.probe.longTasks.push(Math.round(entry.duration));
+          if (type === 'largest-contentful-paint') window.probe.lcp = Math.round(entry.startTime);
+        }
+      }).observe({ type, buffered: true });
+    }
+    if (scenario !== 'denied') localStorage.setItem('@WeatherSunscreen:lastLocation', JSON.stringify({
+      coords: { latitude: -23.55, longitude: -46.63 },
+      details: { city: scenario === 'stress' ? 'São José do Vale do Rio Preto' : 'São Paulo', country: 'Brasil', timezone: 'America/Sao_Paulo' },
+    }));
+    if (scenario === 'inbox') localStorage.setItem('@WeatherSunscreen:settings',
+      JSON.stringify({ weatherAlerts: true, uvAlerts: true }));
+  }, scenario);
+  await page.route('https://api.open-meteo.com/**', async route => {
+    stats.weatherCalls++;
+    await new Promise(resolve => setTimeout(resolve, fast ? 90 : scenario === 'early' ? 110 : 1250));
+    if (scenario === 'offline') await route.abort('internetdisconnected').catch(() => {});
+    else await route.fulfill({ json: weather(scenario), headers: { 'Access-Control-Allow-Origin': '*' } }).catch(() => {});
+  });
+  const response = await page.goto(base + path, { waitUntil: 'load', timeout: 60000 });
+  stats.http = response?.status();
+  await page.waitForTimeout(fast ? 440 : 2600);
+  await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => stats.errors.push('Never idle'));
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(fast ? 150 : 850);
+  Object.assign(stats, await page.evaluate(() => ({
+    ...window.probe, fcp: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0),
+    overflow: document.documentElement.scrollWidth - innerWidth, body: document.body.innerText.slice(0, 480),
+    transparent: [...document.querySelectorAll('[role="button"],[role="link"]')].filter(node => {
+      for (let el = node; el; el = el.parentElement) if (Number(getComputedStyle(el).opacity) === 0) return true;
+      return false;
+    }).map(node => node.getAttribute('aria-label')),
+  })));
+  const key = (path.replace(/[^a-z0-9-]/gi, '_') || 'home') + '-' + width + '-' + scenario;
+  if (fast || ['/', '/forecast', '/weather', '/settings', '/uv', '/messages', '/site/', '/glass-gallery'].includes(path))
+    await page.screenshot({ path: output + '/' + key + '.png', timeout: 6000 }).catch(() => stats.errors.push('screenshot'));
+  console.log(width, path, scenario, stats.http, stats.receivedBytes, stats.events.length, stats.weatherCalls,
+    stats.body.slice(0, 38).replaceAll('\n', ' '), stats.errors[0]?.slice(0, 88) ?? '');
+  if (stats.http !== 200 || stats.overflow > 0 || !stats.body || stats.hits || stats.errors.length || stats.transparent.length)
+    report.failures.push([width, path, scenario, 'load']);
+  if (path === '/' && ['normal', 'early'].includes(scenario) && (!stats.body.includes('20°C') || stats.weatherCalls !== 1))
+    report.failures.push([width, path, scenario, 'reading']);
+  report.cold.push(structuredClone(stats));
+  return { context, page, client, stats };
+}
+
+async function act(page, name, click, after = 1100) {
+  const before = await page.evaluate(() => window.probe.events.length);
+  const start = performance.now();
+  await click();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  const latency = Math.round(performance.now() - start);
+  if (after) await page.waitForTimeout(after);
+  const info = await page.evaluate(before => ({ width: innerWidth, path: location.pathname,
+    events: window.probe.events.slice(before), body: document.body.innerText.slice(0, 200) }), before);
+  report.interactions.push({ name, latency, ...info });
+}
+
+async function navigate(profile) {
+  const { context, page, stats } = await open('/', profile, 'early');
+  const exact = label => page.getByText(label, { exact: true }).first().click();
+  const button = label => page.getByRole('button', { name: label, exact: true }).first().click();
+  try {
+    for (const label of ["Details", 'UV & SPF', '10-day forecast']) {
+      await act(page, label, () => exact(label));
+      await act(page, 'Back', () => button('Back'));
+    }
+    await act(page, 'Apply', () => exact('Apply Sunscreen'));
+    await act(page, 'Reapply', () => exact('Reapply Now'));
+    await act(page, 'Clear', () => exact('Clear'));
+    await act(page, 'Settings', () => exact('Settings'));
+    await act(page, 'Fahrenheit', () => exact('°F'));
+    await act(page, 'Home', () => exact('Home'));
+    await page.getByText('68°F', { exact: true }).first().waitFor();
+    await act(page, 'Settings', () => exact('Settings'));
+    await act(page, 'Portuguese', () => exact('Português'));
+    await act(page, 'Início', () => exact("Início"));
+    await page.getByText('68°F', { exact: true }).first().waitFor();
+    await act(page, 'Messages', () => exact("Mensagens"));
+    if (stats.errors.length) throw new Error(stats.errors.join(', '));
+  } catch (error) { report.failures.push(['interaction', profile[0], String(error).slice(0, 340)]); }
+  finally { await context.close(); }
+}
+
+async function memory() {
+  const { context, page, client } = await open('/', profiles[0], 'normal', false);
+  await client.send('Performance.enable');
+  try {
+    for (let i = 0; i <= 20; ++i) {
+      if (i) for (const tab of ['Settings', 'Home']) {
+        await act(page, 'loop ' + tab, () => page.getByText(tab, { exact: true }).first().click(), 0);
+      }
+      if ([0, 1, 5, 10, 15, 20].includes(i)) {
+        await client.send('HeapProfiler.collectGarbage');
+        const heap = await client.send('Runtime.getHeapUsage');
+        const dom = await client.send('Memory.getDOMCounters');
+        report.memory.push({ cycles: i, bytes: heap.usedSize, ...dom });
+      }
+    }
+  } finally { await context.close(); }
+}
+
+try {
+  const entries = [];
+  if (mode !== 'flows') for (const path of fast ? ['/', '/uv', '/forecast', '/settings', '/messages', '/site/'] : paths) {
+    for (const size of profiles) entries.push([path, size, 'normal']);
+  }
+  for (const scenario of ['denied', 'offline', 'stress', 'missing', 'inbox']) entries.push([scenario === 'inbox' ? '/messages' : '/', profiles[0], scenario]);
+  async function visit() {
+    while (entries.length) {
+      const args = entries.shift();
+      const { context } = await open(...args);
+      await context.close();
+    }
+  }
+  await Promise.all([visit(), visit(), visit()]);
+  if (!fast) {
+    for (const size of profiles) await navigate(size);
+    await memory();
+  }
+} finally {
+  writeFileSync(output + '/report.json', JSON.stringify(report, null, 2) + '\n');
+  await browser.close();
+  server.close();
+}
+console.log('Complete', report.cold.length, 'visits', report.interactions.length, 'actions', report.failures.length, 'failures');
+if (report.failures.length) process.exitCode = 1;
