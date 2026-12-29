@@ -248,6 +248,19 @@ async function navigate(profile) {
 async function memory(profile) {
   const { context, page, client, stats } = await open('/', profile, 'retention', false);
   await client.send('Performance.enable');
+  // These sessions run sequentially after the cold contexts close. Count what
+  // reaches the HTTP server independently of Chrome's request notifications.
+  const serverRequests = new Map();
+  const attempts = new Map();
+  function count(map, url) {
+    const path = new URL(url, base).pathname;
+    map.set(path, (map.get(path) ?? 0) + 1);
+  }
+  const countRequest = req => count(serverRequests, req.url);
+  server.on('request', countRequest);
+  client.on('Network.requestWillBeSent', ({ request }) => {
+    if (request.url.startsWith(base + '/')) count(attempts, request.url);
+  });
   const samples = [0, 1, 5, 10, 15, 20];
   if (mode === 'retention') samples.push(40, 60, 80, 100, 150, 200);
   try {
@@ -263,13 +276,17 @@ async function memory(profile) {
         const dom = await client.send('Memory.getDOMCounters');
         report.memory.push({ width: profile[0], cycles: i, bytes: heap.usedSize, ...dom,
           weatherCalls: stats.weatherCalls, responses: stats.assets.length, receivedBytes: stats.receivedBytes,
-          requestHeaderEstimateBytes: stats.requestHeaderEstimateBytes });
+          requestHeaderEstimateBytes: stats.requestHeaderEstimateBytes,
+          navigationAttempts: Object.fromEntries(attempts), navigationRequests: Object.fromEntries(serverRequests) });
       }
     }
     if (stats.errors.length) throw Error(stats.errors.join(', '));
   } catch (error) {
     report.failures.push(['retention', profile[0], String(error).slice(0, 340)]);
-  } finally { await context.close(); }
+  } finally {
+    server.off('request', countRequest);
+    await context.close();
+  }
 }
 
 try {
