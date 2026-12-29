@@ -5,7 +5,7 @@ import Info from 'lucide-react-native/icons/info';
 import Sun from 'lucide-react-native/icons/sun';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
-import { Action, Card, Copy, Row, Screen, s } from '@/src/components/ui/Layout';
+import { Action, Card, Copy, Placeholder, Row, Screen, s } from '@/src/components/ui/Layout';
 import { Conditions, ForecastRow } from '@/src/components/weather/Conditions';
 import { UVIndexBar } from '@/src/components/weather/UVIndexBar';
 import { SunscreenTracker } from '@/src/components/weather/SunscreenTracker';
@@ -27,11 +27,14 @@ export default function HomeScreen() {
         <Card style={styles.sun}>
           <View style={s.between}>
             <Copy tone="title">{t('uv.title')}</Copy>
-            <Copy tone="accent" numeric>{spfRecommendation ? t('uv.spfBanner', { value: spfRecommendation }) : '—'}</Copy>
+            {spfRecommendation ? <Copy tone="accent" numeric>{t('uv.spfBanner', { value: spfRecommendation })}</Copy> :
+              loading && <Placeholder />}
           </View>
           <View style={s.row}>
             <View style={styles.value}><Copy tone="value">{uvIndex?.value ?? '—'}</Copy></View>
-            <View style={s.flex}><Copy>{uvIndex ? uvLevelLabel : t(loading ? 'common.loading' : 'ui.missingUV')}</Copy></View>
+            <View style={s.flex}>
+              {loading && !uvIndex ? <Placeholder /> : <Copy>{uvIndex ? uvLevelLabel : t('ui.missingUV')}</Copy>}
+            </View>
           </View>
           {uvIndex ? <UVIndexBar value={uvIndex.value} variant="compact" /> : <View style={styles.blank} />}
           <Row icon={Sun} title={t('home.uvAndSpf')} to="/uv" />

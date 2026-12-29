@@ -55,15 +55,20 @@ export function Card({ children, style }: PropsWithChildren<{ style?: ViewStyle 
     borderColor: highContrast ? colors.onSurface : colors.outlineVariant }, style]}>{children}</View>;
 }
 
-export function Row({ title, value, to, icon: Icon }: {
-  title: string; value?: string; to?: Href; icon?: LucideIcon;
+export function Placeholder() {
+  const colors = useColors();
+  return <View style={[s.placeholder, { backgroundColor: colors.surfaceVariant }]} />;
+}
+
+export function Row({ title, value, to, icon: Icon, pending }: {
+  title: string; value?: string; to?: Href; icon?: LucideIcon; pending?: boolean;
 }) {
   const colors = useColors();
   const router = useRouter();
   const content = <>
     {Icon && <Icon color={colors.primary} size={21} />}
     <View style={s.flex}><Copy>{title}</Copy></View>
-    {value && <Copy tone="accent" numeric={!to}>{value}</Copy>}
+    {pending ? <Placeholder /> : value && <Copy tone="accent" numeric={!to}>{value}</Copy>}
     {to && <ChevronRight color={colors.primary} size={19} />}
   </>;
   return to ? <Pressable accessibilityRole="link" accessibilityLabel={title} onPress={() => router.push(to)}
@@ -151,6 +156,7 @@ export const s = StyleSheet.create({
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 48 },
   switch: Platform.select({ web: { width: 48, height: 24 }, default: {} }),
   status: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
+  placeholder: { width: 76, height: 14, borderRadius: 6 },
   numeric: { minWidth: '46%', textAlign: 'right' },
   copy: { flexShrink: 1, fontVariant: ['tabular-nums'] },
   body: { fontSize: 16, lineHeight: 23 },

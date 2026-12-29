@@ -16,7 +16,7 @@ import { useSettings } from '@/src/context/SettingsContext';
 import { useWeatherUnits } from '@/src/hooks/useWeatherUnits';
 import { useColors } from '@/src/theme/theme';
 import type { ForecastDay, WeatherCondition } from '@/src/types';
-import { Copy, s } from '../ui/Layout';
+import { Copy, Placeholder, s } from '../ui/Layout';
 
 function conditionGlyph(condition?: WeatherCondition) {
   if (!condition) return Cloud;
@@ -79,20 +79,24 @@ export const ForecastRow = memo(function ForecastRow({ day }: { day?: ForecastDa
   const { getTemperatureWithUnit: temp } = useWeatherUnits();
   const { t, i18n } = useTranslation();
   const colors = useColors();
-  const date = day && new Date(day.date + 'T12:00:00').toLocaleDateString(i18n.language, { day: 'numeric', weekday: 'short' });
-  const probability = day?.precipitation.probability;
+  if (!day) return <View style={styles.forecast}>
+    <View style={s.flex}><Placeholder /></View>
+    <Placeholder />
+  </View>;
+  const date = new Date(day.date + 'T12:00:00').toLocaleDateString(i18n.language, { day: 'numeric', weekday: 'short' });
+  const probability = day.precipitation.probability;
   return <View style={styles.forecast}>
-    <ConditionIcon condition={day?.condition} />
+    <ConditionIcon condition={day.condition} />
     <View style={s.flex}>
-      <Copy>{date || '—'}</Copy>
-      <Copy tone="small">{day ? t(day.condition.description) : ' '}</Copy>
+      <Copy>{date}</Copy>
+      <Copy tone="small">{t(day.condition.description)}</Copy>
     </View>
     <View style={styles.rain}><Droplets size={15} color={colors.primary} />
       <Copy tone="small">{probability == null ? '—' : probability + '%'}</Copy>
     </View>
     <View style={styles.temps}>
-      <Copy tone="accent">{day ? temp(day.temperature.max) : '—'}</Copy>
-      <Copy tone="small">{day ? temp(day.temperature.min) : ' '}</Copy>
+      <Copy tone="accent">{temp(day.temperature.max)}</Copy>
+      <Copy tone="small">{temp(day.temperature.min)}</Copy>
     </View>
   </View>;
 });
@@ -100,7 +104,7 @@ export const ForecastRow = memo(function ForecastRow({ day }: { day?: ForecastDa
 const styles = StyleSheet.create({
   hero: { borderRadius: 24, backgroundColor: '#094A46', overflow: 'hidden', padding: 20, gap: 6 },
   content: { maxWidth: '65%', gap: 4 },
-  condition: { minHeight: 52, justifyContent: 'center' },
+  condition: { minHeight: 52 },
   art: { width: '48%', maxWidth: 236, position: 'absolute', right: 0, top: 44, bottom: 0 },
   temp: { fontSize: 56, lineHeight: 66, color: '#fff', letterSpacing: -2.2, fontWeight: '500', fontVariant: ['tabular-nums'] },
   forecast: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 62 },
