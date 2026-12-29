@@ -34,7 +34,7 @@ export function Action({ label, onPress, icon: Icon, primary, compact, disabled,
     style={({ pressed }) => [s.action, compact && s.compact, style,
       { backgroundColor: filled ? colors.primary : colors.surfaceVariant }, pressed && s.pressed, disabled && s.disabled]}>
     {Icon && <Icon size={21} color={color} />}
-    {!compact && <Text style={[s.button, primary && s.primaryLabel, { color }]}>{label}</Text>}
+    {!compact && <Text style={[s.button, primary && s.primaryLabel, style && s.stableLabel, { color }]}>{label}</Text>}
   </Pressable>;
 }
 
@@ -45,7 +45,7 @@ export function Toggle({ label, value, change, disabled }: {
   return <View style={s.switchRow}>
     <Copy>{label}</Copy>
     <Switch accessibilityLabel={label} value={value} disabled={disabled} onValueChange={change}
-      trackColor={{ true: colors.primary }} hitSlop={14} style={s.switch} />
+      trackColor={{ true: colors.primary, false: colors.onSurfaceVariant }} hitSlop={14} style={s.switch} />
   </View>;
 }
 
@@ -60,14 +60,17 @@ export function Placeholder() {
   return <View style={[s.placeholder, { backgroundColor: colors.surfaceVariant }]} />;
 }
 
-export function Row({ title, value, to, icon: Icon, pending }: {
-  title: string; value?: string; to?: Href; icon?: LucideIcon; pending?: boolean;
+export function Row({ title, value, to, icon: Icon, pending, description }: {
+  title: string; value?: string; to?: Href; icon?: LucideIcon; pending?: boolean; description?: string;
 }) {
   const colors = useColors();
   const router = useRouter();
   const content = <>
     {Icon && <Icon color={colors.primary} size={21} />}
-    <View style={s.flex}><Copy>{title}</Copy></View>
+    <View style={s.flex}>
+      <Copy>{title}</Copy>
+      {description !== undefined && <Copy tone="small">{description || ' '}</Copy>}
+    </View>
     {pending ? <Placeholder /> : value && <Copy tone="accent" numeric={!to}>{value}</Copy>}
     {to && <ChevronRight color={colors.primary} size={19} />}
   </>;
@@ -158,6 +161,7 @@ export const s = StyleSheet.create({
   status: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
   placeholder: { width: 76, height: 14, borderRadius: 6 },
   locate: { width: '52%', maxWidth: 220, paddingHorizontal: 8, minHeight: 50 },
+  stableLabel: { flex: 1 },
   primaryLabel: { minWidth: 144, textAlign: 'left' },
   numeric: { minWidth: '46%', textAlign: 'right' },
   copy: { flexShrink: 1, fontVariant: ['tabular-nums'] },

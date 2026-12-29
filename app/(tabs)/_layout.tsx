@@ -46,4 +46,4 @@ export default function TabLayout() {
     </Tabs>
   );
 }
-const styles = StyleSheet.create({ tabs: { minHeight: 60 }, label: { fontWeight: '600', fontSize: 12 } });
+const styles = StyleSheet.create({ tabs: { minHeight: 60 }, label: { minWidth: 104, textAlign: 'center', fontWeight: '600', fontSize: 12 } });

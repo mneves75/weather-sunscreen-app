@@ -32,7 +32,7 @@ export default function HomeScreen() {
           </View>
           <View style={s.row}>
             <View style={styles.value}><Copy tone="value">{uvIndex?.value ?? '—'}</Copy></View>
-            <View style={s.flex}>
+            <View style={styles.classification}>
               {loading && !uvIndex ? <Placeholder /> : <Copy>{uvIndex ? uvLevelLabel : t('ui.missingUV')}</Copy>}
             </View>
           </View>
@@ -60,6 +60,7 @@ const styles = StyleSheet.create({
   wide: { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
   column: { flex: 1, flexBasis: 0, minWidth: 0, gap: 14 },
   value: { minWidth: 42 },
+  classification: { flex: 1, minWidth: 0, minHeight: 48, justifyContent: 'center' },
   blank: { height: 12 },
   sun: { minHeight: 204 },
 });
