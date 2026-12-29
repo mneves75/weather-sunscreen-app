@@ -1,5 +1,17 @@
 # Weather Sunscreen performance work
 
+## 1.4.0 candidate · 29 December 2026
+
+Marcus approved implementation after reviewing the traces. Production depends on verification. The earlier measurements below remain the control.
+
+- Expo SDK 58.1.5, React Native 0.88.2 and Jest 30.5.2 pass Expo dependency alignment. Both native directories generated from app configuration. Strict TypeScript passes.
+- Replaced four calls with one location-scoped observation. Removed the unreferenced AI and translation clients. No LLM receives a location, reminder, weather observation or skin preference.
+- Added scoped notification replacement, a saved-state commit before showing edits, a single GPS owner and a visible recovery path. Unified decimal UV levels. No UV guidance when the value is missing or stale.
+- Two independent checkers agree on 22 predicates in 13 revised models. TLA-ts also completed 121 UV states and five timer states from the current source. See [the runner](scripts/check-models.mjs). These are bounded checks.
+- Applied the initial UI failure fixes. Layout, device checks and release remain open.
+
+## Recorded baseline
+
 **29 December 2026 · Baseline 896b3c8 · Awaiting the requested pre-edit approval**
 
 The weather and UV cards can disappear even after the responses succeed. A moving user can get an older location's data. A reminder can be set for 210 minutes. Hold the release until these cases are resolved. Independent review and replay expanded the initial 16 counterexamples to 19. No app source, dependency declarations, tests, CI, store version or production settings have changed.

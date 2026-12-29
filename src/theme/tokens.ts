@@ -8,12 +8,12 @@ import { BorderRadius, Shadow, Spacing, ThemeColors, ThemeTokens, Typography } f
 // Color palettes - Premium design system (Apple Weather inspired)
 const lightColors: ThemeColors = {
   // Primary colors - Electric Blue (Apple system blue, premium accent)
-  primary: '#007AFF',        // Apple Blue
+  primary: '#006454',
   primaryDark: '#0051D5',
   primaryLight: '#4DA2FF',
-  primaryContainer: '#E5F2FF',
+  primaryContainer: '#D6F5EB',
   onPrimary: '#FFFFFF',
-  onPrimaryContainer: '#003D99',
+  onPrimaryContainer: '#064D44',
 
   // Secondary colors - Fresh Green (complementary accent)
   secondary: '#30D158',       // Apple Green
@@ -22,7 +22,7 @@ const lightColors: ThemeColors = {
   onSecondaryContainer: '#0D8A2E',
 
   // Background colors
-  background: '#FFFFFF',
+  background: '#F1F6F6',
   backgroundElevated: '#F9F9F9',
   backgroundSecondary: '#F2F2F7',    // Apple light gray
   onBackground: '#000000',
@@ -33,8 +33,8 @@ const lightColors: ThemeColors = {
   surfaceElevated1: '#FAFAFA',
   surfaceElevated2: '#F5F5F5',
   surfaceElevated3: '#F0F0F0',
-  onSurface: '#000000',
-  onSurfaceVariant: '#3C3C43',       // Apple secondary label (60% opacity equivalent)
+  onSurface: '#112E33',
+  onSurfaceVariant: '#465F64',       // Apple secondary label (60% opacity equivalent)
 
   // Text colors - Apple-style hierarchy
   text: '#000000',                   // Pure black
@@ -111,7 +111,7 @@ const lightColors: ThemeColors = {
 
 const darkColors: ThemeColors = {
   // Primary colors - Electric Blue (Apple adaptive blue for dark mode)
-  primary: '#0A84FF',            // Apple Blue (vibrant, premium)
+  primary: '#75E3C7',
   primaryDark: '#0051D5',
   primaryLight: '#409CFF',
   primaryContainer: '#003D99',
@@ -125,19 +125,19 @@ const darkColors: ThemeColors = {
   onSecondaryContainer: '#AEFFC7',
 
   // Background colors - True black OLED + Apple card backgrounds
-  background: '#000000',             // True black (OLED power savings)
+  background: '#0A161D',             // True black (OLED power savings)
   backgroundElevated: '#1C1C1E',     // Apple elevated background
   backgroundSecondary: '#2C2C2E',    // Apple secondary background
   onBackground: '#FFFFFF',           // Pure white (infinite contrast on OLED)
 
   // Surface colors - Apple-style material hierarchy
-  surface: '#1C1C1E',            // Apple card background (primary)
+  surface: '#13262F',            // Apple card background (primary)
   surfaceVariant: '#2C2C2E',     // Apple secondary surface
   surfaceElevated1: '#2C2C2E',   // Level 1 elevation
   surfaceElevated2: '#3A3A3C',   // Level 2 elevation (modals)
   surfaceElevated3: '#48484A',   // Level 3 elevation (popovers)
   onSurface: '#FFFFFF',          // Pure white primary text
-  onSurfaceVariant: 'rgba(235, 235, 245, 0.6)',   // Apple 60% opacity (secondary labels)
+  onSurfaceVariant: '#B5C9CC',   // Apple 60% opacity (secondary labels)
 
   // Text colors - Apple-style 3-tier hierarchy
   text: '#FFFFFF',               // Pure white (21.0:1 contrast - perfect)

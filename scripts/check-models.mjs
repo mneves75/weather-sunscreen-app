@@ -1,0 +1,73 @@
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import ts from 'typescript';
+
+const work = resolve('.scratch/verification');
+mkdirSync(work, { recursive: true });
+const tla = process.env.TLA_BIN ? resolve(process.env.TLA_BIN) : 'tla';
+const baseline = JSON.parse(readFileSync('tests.json', 'utf8')).checks.formal.models;
+const checks = [];
+function check(name, tool, args) {
+  const { status, stdout, stderr, error } = spawnSync(tool, args, { cwd: work, encoding: 'utf8' });
+  const log = [stdout, stderr, error].filter(Boolean).join('\n');
+  const result = { name, checker: tool === tla ? 'tla' : 'everystate', status,
+    states: Number(log.match(/(\d+) distinct states found/i)?.[1] ?? log.match(/"distinct"\s*:\s*(\d+)/)?.[1]) || null };
+  checks.push(result);
+  console.log(name, result.checker, status, result.states);
+  writeFileSync(work + '/' + name + '.' + result.checker + '.log', log);
+  if (status !== 0 || !result.states || result.states < 2) {
+    process.exitCode = 1;
+    console.error(log.slice(-600));
+  }
+}
+
+for (const file of readdirSync('verification').filter(file => file.endsWith('.tla'))) {
+  const name = file.slice(0, -4);
+  const properties = baseline.filter(row => row.model === name).map(row => 'INVARIANT ' + row.property);
+  if (!properties.length) throw new Error('Missing predicates for ' + name);
+  const cfg = name + '.cfg';
+  writeFileSync(work + '/' + file, readFileSync('verification/' + file));
+  writeFileSync(work + '/' + cfg, ['INIT Init', 'NEXT Next', ...properties, ''].join('\n'));
+  check(name, tla, [file, '-config', cfg, '-noTE']);
+  check(name, 'everystate', ['-workers', '1', '-Xmx512m', '-config', cfg, '-json', file]);
+}
+if (checks.length !== 2 * new Set(baseline.map(item => item.model)).size) throw new Error('Missing model');
+
+function body(path, name) {
+  const source = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true);
+  const fn = source.statements.find(node => ts.isFunctionDeclaration(node) && node.name.text === name);
+  return fn.body.statements.map(statement => statement.getText(source));
+}
+const classify = body('src/utils/uv.ts', 'calculateUVLevel');
+// Domain below is finite and nonnegative. The invalid-input exception is outside it.
+const valid = classify.filter(row => !row.includes('throw new RangeError'));
+if (valid.length + 1 !== classify.length) throw new Error('Review UV domain restriction');
+const interval = body('src/services/SunscreenTrackerService.ts', 'startTimer').find(row => row.startsWith('const minutes ='));
+if (!interval) throw new Error('Review interval extraction');
+const tenths = Array.from({ length: 121 }, (_, i) => i).join(' | ');
+const models = {
+  UV: [
+    'function classify(uvIndex: number): string {', ...valid, '}',
+    'let observed = 0;',
+    'export const observe = (value: ' + tenths + ') => { observed = value; };',
+    'export const consistent = () => classify(observed / 10) === (observed < 25 ? "low" : observed < 55 ? "moderate" : observed < 75 ? "high" : observed < 105 ? "very-high" : "extreme");',
+  ],
+  Deadline: [
+    'let due = 120;',
+    'export const apply = (uv: 0 | 2 | 3 | 5 | 6 | 7 | 8 | 10 | 11 | 12, isSwimming: boolean) => {',
+    interval, 'due = minutes;', '};',
+    'export const withinBounds = () => due > 0 && due <= 120;',
+  ],
+};
+for (const [name, lines] of Object.entries(models)) {
+  const file = name + '.tla.ts';
+  writeFileSync(work + '/' + file, lines.join('\n'));
+  check(name, tla, [file, '-noTE']);
+}
+for (const result of checks.filter(row => row.checker === 'everystate')) {
+  if (checks.find(row => row.name === result.name && row.checker === 'tla')?.states !== result.states) {
+    throw new Error('Checker disagreement: ' + result.name);
+  }
+}
+writeFileSync(work + '/checks.json', JSON.stringify(checks, null, 2) + '\n');

@@ -49,7 +49,6 @@ export interface UVIndex {
   value: number;
   level: UVLevel;
   peakTime?: string;
-  recommendations: UVRecommendation[];
   hourly: UVHourlyPoint[];
   timestamp: number;
 }
@@ -84,10 +83,10 @@ export interface ForecastDay {
   };
   condition: WeatherCondition;
   precipitation: {
-    probability: number;
+    probability?: number;
     amount?: number;
   };
-  uvIndex: {
+  uvIndex?: {
     max: number;
     level: UVLevel;
   };
@@ -96,7 +95,7 @@ export interface ForecastDay {
     direction: number;
     gusts?: number;
   };
-  humidity: number;
+  humidity?: number;
 }
 
 export interface Forecast {
@@ -134,12 +133,7 @@ export interface OpenMeteoHourlyData {
   time: string[];
   temperature_2m: number[];
   relative_humidity_2m: number[];
-  uv_index: number[];
-  wind_speed_10m: number[];
-  wind_direction_10m: number[];
-  precipitation_probability: number[];
-  cloud_cover: number[];
-  weather_code: number[];
+  uv_index: (number | null)[];
 }
 
 export interface OpenMeteoDailyData {
@@ -147,7 +141,7 @@ export interface OpenMeteoDailyData {
   weather_code: number[];
   temperature_2m_max: number[];
   temperature_2m_min: number[];
-  uv_index_max: number[];
+  uv_index_max: (number | null)[];
   precipitation_probability_max: number[];
   wind_speed_10m_max: number[];
   wind_direction_10m_dominant: number[];
@@ -156,20 +150,12 @@ export interface OpenMeteoDailyData {
   daylight_duration?: number[];
 }
 
-export interface OpenMeteoUVIndex {
-  latitude: number;
-  longitude: number;
-  generationtime_ms: number;
-  utc_offset_seconds: number;
+export interface WeatherResponse {
   timezone: string;
-  timezone_abbreviation: string;
-  hourly: {
-    time: string[];
-    uv_index: number[];
-  };
-  hourly_units: {
-    uv_index: string;
-  };
+  utc_offset_seconds: number;
+  current: OpenMeteoCurrentWeather;
+  hourly?: OpenMeteoHourlyData;
+  daily?: OpenMeteoDailyData;
 }
 
 // Re-export SkinType from services for convenience

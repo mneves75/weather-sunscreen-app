@@ -1,125 +1,77 @@
-/**
- * Settings context for user preferences
- */
-
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { UserPreferences, SkinType } from '@/src/types';
-import { logger } from '@/src/services/LoggerService';
+import type { UserPreferences } from '@/src/types';
+import i18n from '@/src/i18n';
 
-const SETTINGS_STORAGE_KEY = '@WeatherSunscreen:settings';
-
-const DEFAULT_PREFERENCES: UserPreferences = {
-  skinType: 'medium',
-  temperatureUnit: 'celsius',
-  speedUnit: 'kmh',
-  pressureUnit: 'hPa',
-  notificationsEnabled: false,
-  uvAlerts: false,
-  weatherAlerts: false,
-  locale: 'en',
-  timeFormat: 'system',
+const KEY = '@WeatherSunscreen:settings';
+const defaults: UserPreferences = {
+  skinType: 'medium', temperatureUnit: 'celsius', speedUnit: 'kmh', pressureUnit: 'hPa',
+  notificationsEnabled: false, uvAlerts: false, weatherAlerts: false, locale: 'en', timeFormat: 'system',
+};
+const choices: { [K in keyof UserPreferences]: UserPreferences[K][] } = {
+  skinType: ['very-fair', 'fair', 'medium', 'olive', 'brown', 'black'],
+  temperatureUnit: ['celsius', 'fahrenheit'], speedUnit: ['kmh', 'mph', 'ms'],
+  pressureUnit: ['hPa', 'inHg', 'mmHg'], timeFormat: ['system', '12h', '24h'],
+  locale: ['en', 'pt-BR'], notificationsEnabled: [true, false], uvAlerts: [true, false], weatherAlerts: [true, false],
 };
 
-interface SettingsContextValue {
-  preferences: UserPreferences;
-  updatePreference: <K extends keyof UserPreferences>(
-    key: K,
-    value: UserPreferences[K]
-  ) => Promise<void>;
-  resetPreferences: () => Promise<void>;
-  isLoading: boolean;
-}
-
-const SettingsContext = createContext<SettingsContextValue | undefined>(undefined);
-
-interface SettingsProviderProps {
-  children: React.ReactNode;
-}
-
-export function SettingsProvider({ children }: SettingsProviderProps) {
-  const [preferences, setPreferences] = useState<UserPreferences>(DEFAULT_PREFERENCES);
-  const [isLoading, setIsLoading] = useState(true);
-
-  // Load preferences from storage
-  useEffect(() => {
-    async function loadPreferences() {
-      try {
-        const stored = await AsyncStorage.getItem(SETTINGS_STORAGE_KEY);
-        if (stored) {
-          const parsed = JSON.parse(stored) as UserPreferences;
-          setPreferences({ ...DEFAULT_PREFERENCES, ...parsed });
-          logger.info('Loaded user preferences', 'SETTINGS');
-        }
-      } catch (error) {
-        logger.error('Failed to load preferences', error as Error, 'SETTINGS');
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    loadPreferences();
-  }, []);
-
-  // Save preferences to storage
-  const savePreferences = useCallback(async (prefs: UserPreferences) => {
-    try {
-      await AsyncStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(prefs));
-      logger.info('Saved user preferences', 'SETTINGS');
-    } catch (error) {
-      logger.error('Failed to save preferences', error as Error, 'SETTINGS');
-      throw error;
-    }
-  }, []);
-
-  // Update a single preference
-  const updatePreference = useCallback(async <K extends keyof UserPreferences>(
-    key: K,
-    value: UserPreferences[K]
-  ) => {
-    let updated: UserPreferences | null = null;
-
-    // Use functional setState to avoid stale closure
-    setPreferences((prev) => {
-      updated = { ...prev, [key]: value };
-      return updated;
-    });
-
-    // Wait for state update, then save
-    if (updated) {
-      await savePreferences(updated);
-      logger.info(`Updated preference: ${key}`, 'SETTINGS', { [key]: value });
-    }
-  }, [savePreferences]);
-
-  // Reset to defaults
-  const resetPreferences = useCallback(async () => {
-    setPreferences(DEFAULT_PREFERENCES);
-    await savePreferences(DEFAULT_PREFERENCES);
-    logger.info('Reset preferences to defaults', 'SETTINGS');
-  }, [savePreferences]);
-
-  const value: SettingsContextValue = {
-    preferences,
-    updatePreference,
-    resetPreferences,
-    isLoading,
-  };
-
-  return (
-    <SettingsContext.Provider value={value}>
-      {children}
-    </SettingsContext.Provider>
-  );
-}
-
-/**
- * Hook to access settings context
- */
-export function useSettings(): SettingsContextValue {
-  const context = useContext(SettingsContext);
-  if (context === undefined) {
-    throw new Error('useSettings must be used within a SettingsProvider');
+async function restore() {
+  const [settings, language] = await Promise.all([
+    AsyncStorage.getItem(KEY), AsyncStorage.getItem('@WeatherSunscreen:language'),
+  ]);
+  const raw = settings ? JSON.parse(settings) : {};
+  const preferences = { ...defaults };
+  for (const key of Object.keys(choices) as (keyof UserPreferences)[]) {
+    const value = raw?.[key] ?? (key === 'locale' ? language : undefined);
+    if ((choices[key] as unknown[]).includes(value)) Object.assign(preferences, { [key]: value });
   }
-  return context;
+  return preferences;
+}
+
+function useStoredSettings() {
+  const [preferences, setPreferences] = useState(defaults);
+  const [isLoading, setLoading] = useState(true);
+  const [saveFailed, setFailed] = useState(false);
+  const pending = useRef(Promise.resolve(defaults));
+  useEffect(() => {
+    let mounted = true;
+    pending.current = restore().catch(() => defaults).then(next => {
+      if (mounted) {
+        setPreferences(next);
+        void i18n.changeLanguage(next.locale);
+        setLoading(false);
+      }
+      return next;
+    });
+    return () => { mounted = false; };
+  }, []);
+  const save = useCallback(async (patch: Partial<UserPreferences>) => {
+    pending.current = pending.current.then(async previous => {
+      const next = { ...previous, ...patch };
+      try {
+        await AsyncStorage.setItem(KEY, JSON.stringify(next));
+        if (i18n.language !== next.locale) await i18n.changeLanguage(next.locale);
+        setPreferences(next);
+        setFailed(false);
+        return next;
+      } catch {
+        setFailed(true);
+        return previous;
+      }
+    });
+    await pending.current;
+  }, []);
+  const updatePreference = useCallback(<K extends keyof UserPreferences,>(key: K, value: UserPreferences[K]) =>
+    save({ [key]: value }), [save]);
+  return { preferences, updatePreference, resetPreferences: () => save(defaults), isLoading, saveFailed };
+}
+
+const SettingsContext = createContext<ReturnType<typeof useStoredSettings> | null>(null);
+export function SettingsProvider({ children }: React.PropsWithChildren) {
+  return <SettingsContext.Provider value={useStoredSettings()}>{children}</SettingsContext.Provider>;
+}
+export function useSettings() {
+  const settings = useContext(SettingsContext);
+  if (!settings) throw new Error('Missing SettingsProvider');
+  return settings;
 }

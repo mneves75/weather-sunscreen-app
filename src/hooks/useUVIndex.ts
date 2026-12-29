@@ -13,13 +13,7 @@ import {
 import { useMemo } from 'react';
 
 export function useUVIndex() {
-  const {
-    uvIndex,
-    isLoadingUV,
-    uvError,
-    refreshUV,
-    currentLocation,
-  } = useWeather();
+  const { uvIndex, loading, refresh, currentLocation } = useWeather();
 
   const { preferences } = useSettings();
   
@@ -51,27 +45,14 @@ export function useUVIndex() {
     return getUVLevelLabel(uvIndex.level, preferences.locale);
   }, [uvIndex, preferences.locale]);
 
-  const hourly = useMemo(() => {
-    if (!uvIndex) return [];
-    return uvIndex.hourly
-      .slice()
-      .sort((a, b) => a.timestamp - b.timestamp);
-  }, [uvIndex]);
-
-  const upcomingHourly = useMemo(() => {
-    if (!hourly.length) return [];
-    const now = Date.now();
-    return hourly.filter(point => point.timestamp >= now - 60 * 60 * 1000);
-  }, [hourly]);
-
-  // Prefer upcoming points, but fall back to the raw set when API data is stale (e.g., overnight).
+  const hourly = uvIndex?.hourly ?? [];
+  const upcomingHourly = hourly.filter(point => point.timestamp >= (uvIndex?.timestamp ?? 0) - 3600000);
   const displayHourly = upcomingHourly.length > 0 ? upcomingHourly : hourly;
 
   return {
     uvIndex,
-    isLoading: isLoadingUV,
-    error: uvError,
-    refresh: refreshUV,
+    isLoading: loading,
+    refresh,
     hasLocation: !!currentLocation,
     
     // Computed values

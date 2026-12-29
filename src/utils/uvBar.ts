@@ -21,7 +21,7 @@ const UV_THRESHOLDS: Array<{ max: number; key: UVColorKey }> = [
  */
 function resolveColorKey(value: number): UVColorKey {
   for (const threshold of UV_THRESHOLDS) {
-    if (value <= threshold.max) {
+    if (Math.round(value) <= threshold.max) {
       return threshold.key;
     }
   }
@@ -47,7 +47,7 @@ export function getUVBarGradient(value: number): { light: string[]; dark: string
 
   for (const threshold of UV_THRESHOLDS) {
     colorKeys.push(threshold.key);
-    if (value <= threshold.max) {
+    if (Math.round(value) <= threshold.max) {
       break;
     }
   }

@@ -81,8 +81,8 @@ describe('DaylightArc', () => {
     jest.useRealTimers();
   });
 
-  it('renders sunrise and sunset times', () => {
-    const { getAllByText, getByText } = render(
+  it('renders sunrise and sunset times', async () => {
+    const { getAllByText, getByText } = await render(
       <DaylightArc
         sunrise={sunrise}
         sunset={sunset}
@@ -98,8 +98,8 @@ describe('DaylightArc', () => {
     expect(getByText('9 • Very High')).toBeTruthy();
   });
 
-  it('exposes accessibility label for daylight description', () => {
-    const { getByLabelText } = render(
+  it('exposes accessibility label for daylight description', async () => {
+    const { getByLabelText } = await render(
       <DaylightArc
         sunrise={sunrise}
         sunset={sunset}

@@ -1,43 +1,11 @@
-import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
-import { useColors } from '@/src/theme';
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { Action, Screen } from '@/src/components/ui/Layout';
 
-import { Text, View } from '@/components/Themed';
-
-export default function NotFoundScreen() {
-  const colors = useColors();
-
-  return (
-    <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
-      <View style={styles.container}>
-        <Text style={styles.title}>This screen doesn't exist.</Text>
-
-        <Link href="/" style={styles.link}>
-          <Text style={[styles.linkText, { color: colors.primary }]}>Go to home screen!</Text>
-        </Link>
-      </View>
-    </>
-  );
+export default function NotFound() {
+  const router = useRouter();
+  const { t } = useTranslation();
+  return <Screen title={t('ui.notFound')}>
+    <Action label={t('ui.goHome')} onPress={() => router.replace('/')} primary />
+  </Screen>;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-  linkText: {
-    fontSize: 14,
-    // color set via inline style for theme awareness
-  },
-});

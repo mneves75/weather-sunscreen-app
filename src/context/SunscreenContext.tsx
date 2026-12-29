@@ -1,294 +1,92 @@
-/**
- * Sunscreen Context
- * Manages sunscreen application state, persistence, and notifications
- */
-
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Notifications from 'expo-notifications';
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { logger } from '../services/LoggerService';
-import { SunscreenTrackerService } from '../services/SunscreenTrackerService';
-import { SunscreenApplication, SunscreenState } from '../types/sunscreen';
+import { emptyTimer, restoreTimer, startTimer } from '../services/SunscreenTrackerService';
+import { replaceReminder } from '../services/NotificationService';
+import type { SunscreenState } from '../types/sunscreen';
+import { useSettings } from './SettingsContext';
 import { useWeather } from './WeatherContext';
 
-const STORAGE_KEY = '@sunscreen_application';
+const KEY = '@sunscreen_application';
 
-interface SunscreenContextValue extends SunscreenState {
-  applySunscreen: (isSwimming?: boolean) => Promise<void>;
-  clearApplication: () => Promise<void>;
-  toggleSwimmingMode: () => void;
-  timeRemaining: number;
-  timeRemainingFormatted: string;
-  isLoading: boolean;
+function useTimer() {
+  const { weatherData } = useWeather();
+  const { preferences, isLoading } = useSettings();
+  const { t } = useTranslation();
+  const [timer, setTimer] = useState<SunscreenState>();
+  const [now, setNow] = useState(Date.now);
+  const [failed, setFailed] = useState(false);
+  const [notificationFailed, setNotificationFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const writing = useRef(false);
+  const deadline = timer?.currentApplication?.reapplyAt;
+  const armed = !!deadline && deadline > now;
+
+  useEffect(() => {
+    let live = true;
+    void AsyncStorage.getItem(KEY).then(raw => restoreTimer(raw)).catch(() => {
+      if (live) setFailed(true);
+      return emptyTimer;
+    }).then(value => { if (live) setTimer(value); });
+    return () => { live = false; };
+  }, []);
+  useEffect(() => {
+    if (!deadline || !armed) return;
+    const update = () => setNow(Date.now());
+    const subscription = AppState.addEventListener('change', update);
+    const timeout = setTimeout(update, Math.max(0, (deadline - Date.now() - 1) % 60000 + 1));
+    return () => { clearTimeout(timeout); subscription.remove(); };
+  }, [deadline, armed, now]);
+
+  const ready = !!timer && !isLoading;
+  const title = t('sunscreen.reapplyNotification.title');
+  const body = t('sunscreen.reapplyNotification.body');
+  useEffect(() => {
+    if (!ready) return;
+    let live = true;
+    const at = preferences.notificationsEnabled && armed ? deadline : undefined;
+    void replaceReminder(at, title, body).then(
+      () => { if (live) setNotificationFailed(false); },
+      () => { if (live) setNotificationFailed(true); },
+    );
+    return () => { live = false; };
+  }, [ready, preferences.notificationsEnabled, armed, deadline, title, body]);
+
+  async function commit(next: SunscreenState) {
+    if (!ready || writing.current) return;
+    writing.current = true;
+    setBusy(true);
+    try {
+      await AsyncStorage.setItem(KEY, JSON.stringify(next));
+      setTimer(next);
+      setNow(Date.now());
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    } finally {
+      writing.current = false;
+      setBusy(false);
+    }
+  }
+
+  const remaining = deadline ? Math.max(0, Math.ceil((deadline - now) / 60000)) : 0;
+  return {
+    ...timer, busy: busy || !ready, failed, notificationFailed, remaining,
+    phase: !ready ? 'restoring' : !deadline ? 'idle' : armed ? 'armed' : 'due',
+    apply: () => weatherData?.uvIndex && commit(startTimer(weatherData, !!timer?.isSwimming)),
+    clear: () => commit(emptyTimer),
+    toggleSwimming: () => { if (!deadline) return commit({ ...emptyTimer, isSwimming: !timer?.isSwimming }); },
+  };
 }
 
-const SunscreenContext = createContext<SunscreenContextValue | undefined>(undefined);
+const SunscreenContext = createContext<ReturnType<typeof useTimer> | null>(null);
+export function SunscreenProvider({ children }: React.PropsWithChildren) {
+  return <SunscreenContext.Provider value={useTimer()}>{children}</SunscreenContext.Provider>;
+}
 
-// Configure notification handler
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: true,
-    shouldSetBadge: false,
-    shouldShowBanner: true,
-    shouldShowList: true,
-  }),
-});
-
-export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { weatherData } = useWeather();
-  const { t, i18n } = useTranslation();
-  const [state, setState] = useState<SunscreenState>({
-    currentApplication: null,
-    alertActive: false,
-    isSwimming: false,
-  });
-  const [isLoading, setIsLoading] = useState(true);
-  const [timeRemaining, setTimeRemaining] = useState(0);
-  const intervalRef = useRef<number | undefined>(undefined);
-
-  // Load persisted state on mount
-  useEffect(() => {
-    loadPersistedState();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Request notification permissions on mount
-  useEffect(() => {
-    requestNotificationPermissions();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Update time remaining every minute
-  useEffect(() => {
-    if (state.currentApplication) {
-      updateTimeRemaining();
-      intervalRef.current = setInterval(updateTimeRemaining, 60000); // Every minute
-
-      return () => {
-        if (intervalRef.current) {
-          clearInterval(intervalRef.current);
-        }
-      };
-    }
-  }, [state.currentApplication]);
-
-  // Check if reapplication is needed
-  useEffect(() => {
-    if (state.currentApplication && !state.alertActive) {
-      const isNeeded = SunscreenTrackerService.isReapplicationNeeded(
-        state.currentApplication.appliedAt,
-        state.currentApplication.reapplyAt
-      );
-
-      if (isNeeded) {
-        triggerReapplicationAlert();
-      }
-    }
-  }, [timeRemaining, state.currentApplication, state.alertActive]);
-
-  const loadPersistedState = async () => {
-    try {
-      const stored = await AsyncStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const parsed: SunscreenState = JSON.parse(stored);
-        setState(parsed);
-        logger.info('Loaded persisted sunscreen state', 'SUNSCREEN', { parsed });
-      }
-    } catch (error) {
-      logger.error('Failed to load persisted state', error as Error, 'SUNSCREEN');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const persistState = async (newState: SunscreenState) => {
-    try {
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newState));
-      logger.info('Persisted sunscreen state', 'SUNSCREEN');
-    } catch (error) {
-      logger.error('Failed to persist state', error as Error, 'SUNSCREEN');
-    }
-  };
-
-  const requestNotificationPermissions = async () => {
-    try {
-      const { status: existingStatus } = await Notifications.getPermissionsAsync();
-      let finalStatus = existingStatus;
-
-      if (existingStatus !== 'granted') {
-        const { status } = await Notifications.requestPermissionsAsync();
-        finalStatus = status;
-      }
-
-      if (finalStatus !== 'granted') {
-        logger.warn('Notification permissions not granted', 'SUNSCREEN');
-      }
-    } catch (error) {
-      logger.error('Failed to request notification permissions', error as Error, 'SUNSCREEN');
-    }
-  };
-
-  const updateTimeRemaining = () => {
-    if (state.currentApplication) {
-      const remaining = SunscreenTrackerService.getTimeRemaining(
-        state.currentApplication.reapplyAt
-      );
-      setTimeRemaining(remaining);
-    } else {
-      setTimeRemaining(0);
-    }
-  };
-
-  const scheduleNotification = async (reapplyAt: number) => {
-    try {
-      // Cancel any existing notifications
-      await Notifications.cancelAllScheduledNotificationsAsync();
-
-      const title = t('sunscreen.reapplyNotification.title', '☀️ Sunscreen Reapplication');
-      const body = t(
-        'sunscreen.reapplyNotification.body',
-        "It's time to reapply your sunscreen for continued protection!"
-      );
-
-      // Schedule new notification      
-      await Notifications.scheduleNotificationAsync({
-        content: {
-          title,
-          body,
-          sound: true,
-          priority: Notifications.AndroidNotificationPriority.HIGH,
-        },
-        trigger: { 
-          type: Notifications.SchedulableTriggerInputTypes.DATE,
-          date: new Date(reapplyAt) 
-        },
-      });
-
-      logger.info('Scheduled reapplication notification', 'SUNSCREEN', { reapplyAt });
-    } catch (error) {
-      logger.error('Failed to schedule notification', error as Error, 'SUNSCREEN');
-    }
-  };
-
-  useEffect(() => {
-    if (!state.currentApplication) {
-      return;
-    }
-
-    scheduleNotification(state.currentApplication.reapplyAt);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.currentApplication?.reapplyAt, i18n.language]);
-
-  const triggerReapplicationAlert = () => {
-    setState((prev) => {
-      const newState = { ...prev, alertActive: true };
-      persistState(newState);
-      return newState;
-    });
-    logger.info('Reapplication alert activated', 'SUNSCREEN');
-  };
-
-  const applySunscreen = useCallback(
-    async (isSwimming = false) => {
-      if (!weatherData) {
-        logger.warn('Cannot apply sunscreen without weather data', 'SUNSCREEN');
-        return;
-      }
-
-      try {
-        const now = Date.now();
-
-        // Calculate reapplication time
-        const calculation = SunscreenTrackerService.calculateReapplicationTime({
-          uvIndex: weatherData.uvIndex?.value || 0,
-          temperature: weatherData.current.temperature,
-          humidity: weatherData.current.humidity,
-          cloudCover: weatherData.current.cloudCover || 0,
-          isSwimming,
-        });
-
-        const reapplyAt = now + calculation.minutes * 60000;
-
-        const application: SunscreenApplication = {
-          appliedAt: now,
-          uvIndex: weatherData.uvIndex?.value || 0,
-          temperature: weatherData.current.temperature,
-          humidity: weatherData.current.humidity,
-          cloudCover: weatherData.current.cloudCover || 0,
-          reapplicationMinutes: calculation.minutes,
-          reapplyAt,
-        };
-
-        const newState: SunscreenState = {
-          currentApplication: application,
-          alertActive: false,
-          isSwimming,
-        };
-
-        setState(newState);
-        await persistState(newState);
-        await scheduleNotification(reapplyAt);
-
-        logger.info('Sunscreen applied', 'SUNSCREEN', { application, calculation });
-      } catch (error) {
-        logger.error('Failed to apply sunscreen', error as Error, 'SUNSCREEN');
-        throw error;
-      }
-    },
-    [weatherData]
-  );
-
-  const clearApplication = useCallback(async () => {
-    try {
-      await Notifications.cancelAllScheduledNotificationsAsync();
-
-      const newState: SunscreenState = {
-        currentApplication: null,
-        alertActive: false,
-        isSwimming: false,
-      };
-
-      setState(newState);
-      await persistState(newState);
-      setTimeRemaining(0);
-
-      logger.info('Sunscreen application cleared', 'SUNSCREEN');
-    } catch (error) {
-      logger.error('Failed to clear application', error as Error, 'SUNSCREEN');
-      throw error;
-    }
-  }, []);
-
-  const toggleSwimmingMode = useCallback(() => {
-    setState((prev) => {
-      const newState = { ...prev, isSwimming: !prev.isSwimming };
-      persistState(newState);
-      return newState;
-    });
-  }, []);
-
-  const timeRemainingFormatted = SunscreenTrackerService.formatTimeRemaining(timeRemaining);
-
-  const value: SunscreenContextValue = {
-    ...state,
-    applySunscreen,
-    clearApplication,
-    toggleSwimmingMode,
-    timeRemaining,
-    timeRemainingFormatted,
-    isLoading,
-  };
-
-  return <SunscreenContext.Provider value={value}>{children}</SunscreenContext.Provider>;
-};
-
-export const useSunscreen = (): SunscreenContextValue => {
-  const context = useContext(SunscreenContext);
-  if (!context) {
-    throw new Error('useSunscreen must be used within SunscreenProvider');
-  }
-  return context;
-};
-
+export function useSunscreen() {
+  const state = useContext(SunscreenContext);
+  if (!state) throw new Error('Missing SunscreenProvider');
+  return state;
+}

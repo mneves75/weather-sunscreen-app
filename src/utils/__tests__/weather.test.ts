@@ -208,6 +208,8 @@ describe('degreesToCardinal', () => {
 
 describe('getWeatherAdvisory', () => {
   const createCondition = (wmoCode: number) => ({
+    id: wmoCode,
+    icon: '01d',
     main: 'Test',
     description: 'Test condition',
     wmoCode,

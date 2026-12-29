@@ -26,10 +26,12 @@ export const UV_GRADIENT = ['#30D158', '#FFD60A', '#FF9F0A', '#FF453A', '#BF5AF2
  * Calculate UV level from UV index value
  */
 export function calculateUVLevel(uvIndex: number): UVLevel {
-  if (uvIndex >= 0 && uvIndex <= 2) return 'low';
-  if (uvIndex >= 3 && uvIndex <= 5) return 'moderate';
-  if (uvIndex >= 6 && uvIndex <= 7) return 'high';
-  if (uvIndex >= 8 && uvIndex <= 10) return 'very-high';
+  const value = Math.round(uvIndex);
+  if (!Number.isFinite(value) || uvIndex < 0) throw new RangeError('Invalid UV index');
+  if (value < 3) return 'low';
+  if (value < 6) return 'moderate';
+  if (value < 8) return 'high';
+  if (value < 11) return 'very-high';
   return 'extreme';
 }
 
@@ -139,26 +141,7 @@ export function getUVLevelLabel(level: UVLevel, locale: string = 'en'): string {
  * Get SPF recommendation based on UV index and skin type
  */
 export function getSPFRecommendation(uvIndex: number, skinType: SkinType): number {
-  const baseSpf: Record<SkinType, number> = {
-    'very-fair': 50,
-    'fair': 30,
-    'medium': 20,
-    'olive': 15,
-    'brown': 15,
-    'black': 15,
-  };
-
-  const spf = baseSpf[skinType];
-
-  // Increase SPF for higher UV levels
-  if (uvIndex >= 8) {
-    return Math.min(spf + 20, 50);
-  }
-  if (uvIndex >= 6) {
-    return Math.min(spf + 10, 50);
-  }
-
-  return spf;
+  return skinType === 'very-fair' || skinType === 'fair' || Math.round(uvIndex) >= 6 ? 50 : 30;
 }
 
 /**
@@ -187,28 +170,6 @@ export function getSkinTypeLabel(skinType: SkinType, locale: string = 'en'): str
   };
   
   return labels[skinType];
-}
-
-/**
- * Get protection time in minutes based on UV index and SPF
- * Formula: Protection time ≈ (SPF × Burn time without protection)
- */
-export function getProtectionTime(uvIndex: number, spf: number, skinType: SkinType): number {
-  // Burn time without protection (in minutes) by skin type
-  const burnTime: Record<SkinType, number> = {
-    'very-fair': 10,
-    'fair': 15,
-    'medium': 20,
-    'olive': 30,
-    'brown': 45,
-    'black': 60,
-  };
-  
-  // Adjust burn time based on UV index
-  const adjustedBurnTime = burnTime[skinType] * (3 / Math.max(uvIndex, 3));
-  
-  // Calculate protection time
-  return Math.floor(adjustedBurnTime * spf * 0.7); // 0.7 factor for realistic protection
 }
 
 /**
@@ -321,4 +282,3 @@ export function getUVRecommendations(
 export function formatUVIndex(uvIndex: number): string {
   return uvIndex.toFixed(1);
 }
-

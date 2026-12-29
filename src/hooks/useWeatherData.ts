@@ -8,13 +8,7 @@ import { convertPressure, convertSpeed, convertTemperature, formatPressure as fo
 import { useCallback } from 'react';
 
 export function useWeatherData() {
-  const {
-    weatherData,
-    isLoadingWeather,
-    weatherError,
-    refreshWeather,
-    currentLocation,
-  } = useWeather();
+  const { weatherData, loading, refresh, currentLocation } = useWeather();
 
   const { preferences } = useSettings();
   
@@ -52,9 +46,8 @@ export function useWeatherData() {
   
   return {
     weatherData,
-    isLoading: isLoadingWeather,
-    error: weatherError,
-    refresh: refreshWeather,
+    isLoading: loading,
+    refresh,
     hasLocation: !!currentLocation,
     
     // Conversion helpers

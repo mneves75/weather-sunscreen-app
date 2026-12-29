@@ -7,10 +7,10 @@ import { MessagesProvider } from '@/src/context/MessagesContext';
 import { SettingsProvider } from '@/src/context/SettingsContext';
 import { SunscreenProvider } from '@/src/context/SunscreenContext';
 import { WeatherProvider } from '@/src/context/WeatherContext';
-// import { initializeBackgroundTasks } from '@/src/services';
 import i18n from '@/src/i18n';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { I18nextProvider } from 'react-i18next';
+import { GlassEffectProvider } from '@/src/components/glass/GlassEffectProvider';
 import { ThemeProvider } from './theme';
 
 interface AppProvidersProps {
@@ -18,15 +18,6 @@ interface AppProvidersProps {
 }
 
 export function AppProviders({ children }: AppProvidersProps) {
-  useEffect(() => {
-    // Initialize background tasks (non-blocking)
-    // initializeBackgroundTasks().catch((error: unknown) => {
-    //   console.warn('Failed to initialize background tasks:', error);
-    // });
-  }, []);
-
-  // ✅ Always render providers immediately (i18n initializes asynchronously)
-  // This fixes "useTheme must be used within a ThemeProvider" error
   return (
     <I18nextProvider i18n={i18n}>
       <ThemeProvider>
@@ -34,10 +25,7 @@ export function AppProviders({ children }: AppProvidersProps) {
           <WeatherProvider>
             <MessagesProvider>
               <SunscreenProvider>
-                {/* Future providers:
-                  - QueryClientProvider (React Query) for caching
-                */}
-                {children}
+                <GlassEffectProvider>{children}</GlassEffectProvider>
               </SunscreenProvider>
             </MessagesProvider>
           </WeatherProvider>
