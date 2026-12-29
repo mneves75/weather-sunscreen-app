@@ -1,5 +1,7 @@
 import { useRouter } from 'expo-router';
-import { AlarmClock, Check, TimerReset } from 'lucide-react-native';
+import AlarmClock from 'lucide-react-native/icons/alarm-clock';
+import Check from 'lucide-react-native/icons/check';
+import TimerReset from 'lucide-react-native/icons/timer-reset';
 import { View, Switch } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSettings } from '@/src/context/SettingsContext';

@@ -18,6 +18,11 @@ const routes = readdirSync(root, { recursive: true }).filter(name => name.endsWi
   '/' + name.replace(/(?:^|\/)index\.html$/, '').replace(/\.html$/, ''));
 const paths = [...new Set([...routes, '/site/'])].sort();
 if (!paths.includes('/uv') || !paths.includes('/') || !paths.includes('/settings')) throw new Error('Incomplete web export');
+for (const name of ['index.html', 'uv.html', 'settings.html']) {
+  if (!/<script\b[^>]*\bsrc=/.test(readFileSync(resolve(root, name), 'utf8'))) {
+    throw new Error(name + ' has no Expo bootstrap script');
+  }
+}
 mkdirSync(output, { recursive: true });
 
 const server = createServer((req, res) => {

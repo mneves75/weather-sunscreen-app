@@ -112,6 +112,9 @@
     "skinTypePrompt": "Selecione seu tipo de pele para recomendações personalizadas de FPS",
     "aboutTitle": "Sobre o Índice UV",
     "aboutDescription": "O índice UV mede a intensidade da radiação ultravioleta do sol. Valores mais altos indicam maior risco de danos à pele e aos olhos.",
+    "glasses": "Use óculos de sol com proteção UV.",
+    "shade": "Procure sombra, principalmente entre 10h e 16h.",
+    "clothing": "Use roupas de proteção e chapéu de aba larga.",
     "spfBanner": "FPS {{value}}+",
     "peakLabel": "Pico: {{time}}",
     "levels": {

@@ -1,10 +1,19 @@
-import { Cloud, CloudFog, CloudLightning, CloudRain, CloudSun, Droplets, Moon, Snowflake, Sun } from 'lucide-react-native';
+import Cloud from 'lucide-react-native/icons/cloud';
+import CloudFog from 'lucide-react-native/icons/cloud-fog';
+import CloudLightning from 'lucide-react-native/icons/cloud-lightning';
+import CloudRain from 'lucide-react-native/icons/cloud-rain';
+import CloudSun from 'lucide-react-native/icons/cloud-sun';
+import Droplets from 'lucide-react-native/icons/droplets';
+import Moon from 'lucide-react-native/icons/moon';
+import Snowflake from 'lucide-react-native/icons/snowflake';
+import Sun from 'lucide-react-native/icons/sun';
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useWeather } from '@/src/context/WeatherContext';
 import { useSettings } from '@/src/context/SettingsContext';
-import { useWeatherData } from '@/src/hooks/useWeatherData';
+import { useWeatherUnits } from '@/src/hooks/useWeatherUnits';
 import { useColors } from '@/src/theme/theme';
 import type { ForecastDay, WeatherCondition } from '@/src/types';
 import { Copy, s } from '../ui/Layout';
@@ -35,8 +44,8 @@ function Horizon() {
 
 export function Conditions() {
   const { t } = useTranslation();
-  const { weatherData: data, getTemperatureWithUnit } = useWeatherData();
-  const { forecast, position } = useWeather();
+  const { getTemperatureWithUnit } = useWeatherUnits();
+  const { weatherData: data, forecast, position } = useWeather();
   const { preferences } = useSettings();
   const c = data?.current;
   const today = forecast?.days[0];
@@ -57,8 +66,8 @@ export function Conditions() {
   </View>;
 }
 
-export function ForecastRow({ day }: { day?: ForecastDay }) {
-  const { getTemperatureWithUnit: temp } = useWeatherData();
+export const ForecastRow = memo(function ForecastRow({ day }: { day?: ForecastDay }) {
+  const { getTemperatureWithUnit: temp } = useWeatherUnits();
   const { t, i18n } = useTranslation();
   const colors = useColors();
   const date = day && new Date(day.date + 'T12:00:00').toLocaleDateString(i18n.language, { day: 'numeric', weekday: 'short' });
@@ -77,7 +86,7 @@ export function ForecastRow({ day }: { day?: ForecastDay }) {
       <Copy tone="small">{day ? temp(day.temperature.min) : ' '}</Copy>
     </View>
   </View>;
-}
+});
 
 const styles = StyleSheet.create({
   hero: { borderRadius: 24, backgroundColor: '#094A46', overflow: 'hidden', minHeight: 228, justifyContent: 'center' },

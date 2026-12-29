@@ -96,7 +96,10 @@ it('keeps a generic offline timer after restart and lets the due notification fi
     const { result } = await renderHook(useSunscreen, { wrapper });
     expect(result.current.phase).toBe('armed');
     const prior = jest.mocked(Notifications.cancelScheduledNotificationAsync).mock.calls.length;
-    await act(async () => { await jest.advanceTimersByTimeAsync(120 * 60_000); });
+    // Flush React after each one-shot timeout, as happens between foreground minute ticks.
+    for (let minute = 0; minute < 120; minute++) {
+      await act(async () => { await jest.advanceTimersByTimeAsync(60_000); });
+    }
     expect(result.current.phase).toBe('due');
     expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledTimes(prior);
   } finally {

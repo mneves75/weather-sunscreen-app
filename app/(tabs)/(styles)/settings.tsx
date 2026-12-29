@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Info, RotateCcw } from 'lucide-react-native';
+import Info from 'lucide-react-native/icons/info';
+import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import { Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Action, Card, Copy, Row, Screen, s } from '@/src/components/ui/Layout';

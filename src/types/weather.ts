@@ -55,12 +55,6 @@ export interface UVIndex {
 
 export type UVLevel = 'low' | 'moderate' | 'high' | 'very-high' | 'extreme';
 
-export interface UVRecommendation {
-  type: 'spf' | 'clothing' | 'timing' | 'shade' | 'sunglasses';
-  message: string;
-  priority: 'low' | 'medium' | 'high';
-}
-
 export interface DaylightData {
   sunrise: string;
   sunset: string;

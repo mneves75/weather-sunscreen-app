@@ -33,7 +33,22 @@ import {
   useGlassEffect,
 } from '@/src/components/glass';
 import { useTheme, useThemeTokens } from '@/src/theme';
-import { Box, CircleCheck, CircleX, Contrast, Eye, EyeOff, Gauge, Heart, House, Info, Layers, Minus, Plus, Settings, TriangleAlert, Zap } from 'lucide-react-native';
+import Box from 'lucide-react-native/icons/box';
+import CircleCheck from 'lucide-react-native/icons/circle-check';
+import CircleX from 'lucide-react-native/icons/circle-x';
+import Contrast from 'lucide-react-native/icons/contrast';
+import Eye from 'lucide-react-native/icons/eye';
+import EyeOff from 'lucide-react-native/icons/eye-off';
+import Gauge from 'lucide-react-native/icons/gauge';
+import Heart from 'lucide-react-native/icons/heart';
+import House from 'lucide-react-native/icons/house';
+import Info from 'lucide-react-native/icons/info';
+import Layers from 'lucide-react-native/icons/layers';
+import Minus from 'lucide-react-native/icons/minus';
+import Plus from 'lucide-react-native/icons/plus';
+import Settings from 'lucide-react-native/icons/settings';
+import TriangleAlert from 'lucide-react-native/icons/triangle-exclamation-point';
+import Zap from 'lucide-react-native/icons/zap';
 
 const glyphs = {
   'cube-outline': Box, 'layers-outline': Layers, home: House, heart: Heart, settings: Settings,

@@ -31,6 +31,7 @@ jest.mock('react-native-svg', () => {
   return {
     __esModule: true,
     default: create,
+    Svg: create,
     Path: create,
     Circle: create,
     Defs: create,

@@ -1,13 +1,20 @@
-import { Cloud, Droplets, Eye, Gauge, Thermometer, Wind } from 'lucide-react-native';
+import Cloud from 'lucide-react-native/icons/cloud';
+import Droplets from 'lucide-react-native/icons/droplets';
+import Eye from 'lucide-react-native/icons/eye';
+import Gauge from 'lucide-react-native/icons/gauge';
+import Thermometer from 'lucide-react-native/icons/thermometer';
+import Wind from 'lucide-react-native/icons/wind';
 import { useTranslation } from 'react-i18next';
 import { Card, Row, Screen } from '@/src/components/ui/Layout';
 import { Conditions } from '@/src/components/weather/Conditions';
-import { useWeatherData } from '@/src/hooks/useWeatherData';
+import { useWeather } from '@/src/context/WeatherContext';
+import { useWeatherUnits } from '@/src/hooks/useWeatherUnits';
 import { formatVisibility, degreesToCardinal } from '@/src/utils/units';
 
 export default function WeatherScreen() {
   const { t } = useTranslation();
-  const { weatherData, getTemperatureWithUnit, formatWindSpeed, speedUnit, formatPressure } = useWeatherData();
+  const { weatherData } = useWeather();
+  const { getTemperatureWithUnit, formatWindSpeed, speedUnit, formatPressure } = useWeatherUnits();
   const c = weatherData?.current;
   return <Screen title={t('weatherDetails.title')} weather back>
     <Conditions />

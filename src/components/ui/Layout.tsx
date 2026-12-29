@@ -1,5 +1,10 @@
 import { type Href, useRouter } from 'expo-router';
-import { ArrowLeft, ChevronRight, LocateFixed, RefreshCw, Sun, type LucideIcon } from 'lucide-react-native';
+import ArrowLeft from 'lucide-react-native/icons/arrow-left';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
+import LocateFixed from 'lucide-react-native/icons/locate-fixed';
+import RefreshCw from 'lucide-react-native/icons/refresh-cw';
+import Sun from 'lucide-react-native/icons/sun';
+import { type LucideIcon } from 'lucide-react-native';
 import React, { type PropsWithChildren, type ReactNode } from 'react';
 import { Linking, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';

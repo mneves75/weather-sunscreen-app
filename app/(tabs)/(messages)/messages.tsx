@@ -1,6 +1,7 @@
 import { FlashList } from '@shopify/flash-list';
 import { useRouter } from 'expo-router';
-import { CheckCheck, Trash2 } from 'lucide-react-native';
+import CheckCheck from 'lucide-react-native/icons/check-check';
+import Trash2 from 'lucide-react-native/icons/trash';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';

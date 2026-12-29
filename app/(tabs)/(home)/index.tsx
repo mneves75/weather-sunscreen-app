@@ -1,5 +1,8 @@
 import { useRouter } from 'expo-router';
-import { CalendarDays, CloudSun, Info, Sun } from 'lucide-react-native';
+import CalendarDays from 'lucide-react-native/icons/calendar-days';
+import CloudSun from 'lucide-react-native/icons/cloud-sun';
+import Info from 'lucide-react-native/icons/info';
+import Sun from 'lucide-react-native/icons/sun';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Action, Card, Copy, Row, Screen, s } from '@/src/components/ui/Layout';
@@ -10,7 +13,7 @@ import { useWeather } from '@/src/context/WeatherContext';
 import { useUVIndex } from '@/src/hooks/useUVIndex';
 
 export default function HomeScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { forecast, loading } = useWeather();
   const { uvIndex, uvLevelLabel, spfRecommendation } = useUVIndex();
   const router = useRouter();
@@ -22,7 +25,7 @@ export default function HomeScreen() {
         <Card style={styles.sun}>
           <View style={s.between}>
             <Copy tone="title">{t('uv.title')}</Copy>
-            <Copy tone="accent">{spfRecommendation ? (i18n.language === 'en' ? 'SPF ' : 'FPS ') + spfRecommendation + '+' : '—'}</Copy>
+            <Copy tone="accent">{spfRecommendation ? t('uv.spfBanner', { value: spfRecommendation }) : '—'}</Copy>
           </View>
           <View style={s.row}>
             <Copy tone="value">{uvIndex?.value ?? '—'}</Copy>

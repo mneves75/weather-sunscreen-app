@@ -1,7 +1,12 @@
 import * as fc from 'fast-check';
+import { act, renderHook } from '@testing-library/react-native';
+import { usePosition } from '@/src/hooks/useLocation';
+import { useWeather, WeatherProvider } from '@/src/context/WeatherContext';
 import type { WeatherResponse } from '@/src/types';
 import { startTimer } from '../SunscreenTrackerService';
-import { WeatherService } from '../WeatherService';
+import { WeatherService, weatherService } from '../WeatherService';
+
+jest.mock('@/src/hooks/useLocation', () => ({ usePosition: jest.fn() }));
 
 const a = { coordinates: { latitude: -23.55, longitude: -46.63 }, city: 'São Paulo' };
 const b = { coordinates: { latitude: 52.52, longitude: 13.41 }, city: 'Berlin' };
@@ -37,6 +42,7 @@ beforeEach(() => {
   global.fetch = fetchMock.mockReset().mockResolvedValue(response());
 });
 afterEach(() => {
+  weatherService.clearCache();
   global.fetch = original;
   jest.useRealTimers();
   jest.restoreAllMocks();
@@ -127,6 +133,51 @@ it('leaves the abort timer armed through body read and clears it on every exit',
   fetchMock.mockResolvedValueOnce({ ok: false, status: 503 } as Response);
   expect((await service.load(b)).source).toBe('live');
   expect(fetchMock).toHaveBeenCalledTimes(4);
+});
+
+it('keeps place B visible when A completes last and avoids reloading after reverse geocoding', async () => {
+  const position = jest.mocked(usePosition);
+  const select = (place: typeof a) => position.mockReturnValue({
+    place, saved: false, phase: 'ready', locate: async () => {},
+  });
+  let finish!: (value: Response) => void;
+  const pending = new Promise<Response>(resolve => { finish = resolve; });
+  fetchMock.mockReturnValueOnce(pending);
+  select(a);
+  const { result, rerender } = await renderHook(useWeather, { wrapper: WeatherProvider });
+  expect(result.current.loading).toBe(true);
+  select(b);
+  await rerender(undefined);
+  expect(fetchMock.mock.calls[0][1]?.signal?.aborted).toBe(true);
+  expect(result.current.weatherData?.location.city).toBe('Berlin');
+  await act(async () => {
+    finish(response({ ...payload, current: { ...payload.current, temperature_2m: 99 } }));
+    await pending;
+  });
+  select({ ...b, city: 'Updated label' });
+  await rerender(undefined);
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+  expect(result.current.weatherData).toMatchObject({ location: { city: 'Updated label' }, current: { temperature: 20 } });
+  expect(result.current.forecast?.location.coordinates).toEqual(b.coordinates);
+});
+
+it('joins only the selected local day across year, month, leap and DST boundaries', async () => {
+  const dates = ['2025-12-31', '2026-01-01', '2026-03-08', '2026-11-01', '2028-02-29'];
+  await fc.assert(fc.asyncProperty(fc.constantFrom(...dates), fc.constantFrom(-28800, -14400, 0, 19800, 45900),
+    fc.integer({ min: -20, max: 45 }), async (date, offset, temperature) => {
+      const before = new Date(Date.parse(date) - 86400000).toISOString().slice(0, 10);
+      const after = new Date(Date.parse(date) + 86400000).toISOString().slice(0, 10);
+      fetchMock.mockResolvedValueOnce(response({
+        ...payload, utc_offset_seconds: offset, current: { ...payload.current, time: date + 'T12:15' },
+        hourly: { time: [before, date, after].map(d => d + 'T12:00'), uv_index: [11, 0, 12],
+          temperature_2m: [80, temperature, 81], relative_humidity_2m: [99, 45, 98] },
+        daily: { ...payload.daily!, time: [date] },
+      }));
+      const { data } = await service.load(a, true);
+      expect(data?.days[0]).toMatchObject({ date, humidity: 45, temperature: { afternoon: temperature } });
+      expect(data?.weather.uvIndex?.value).toBe(0);
+      expect(data?.weather.current.timestamp).toBe(Date.parse(date + 'T12:15Z') - offset * 1000);
+    }), { seed: 20261229, numRuns: 100 });
 });
 
 it('keeps the displayed integer, alert category and reminder deadline consistent', async () => {

@@ -1,2 +1,2 @@
-export { useWeatherData } from './useWeatherData';
+export { useWeatherUnits } from './useWeatherUnits';
 export { useUVIndex } from './useUVIndex';

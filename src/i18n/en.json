@@ -112,6 +112,9 @@
     "skinTypePrompt": "Select your skin type for personalized SPF recommendations",
     "aboutTitle": "About UV Index",
     "aboutDescription": "The UV index measures the strength of ultraviolet radiation from the sun. Higher values indicate greater risk of harm to skin and eyes.",
+    "glasses": "Wear sunglasses that block UV.",
+    "shade": "Seek shade, especially between 10 a.m. and 4 p.m.",
+    "clothing": "Wear protective clothing and a wide-brimmed hat.",
     "spfBanner": "SPF {{value}}+",
     "peakLabel": "Peak: {{time}}",
     "levels": {

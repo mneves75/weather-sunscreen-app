@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { FlashList } from '@shopify/flash-list';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -13,7 +14,8 @@ import { getUVLevelLabel } from '@/src/utils/uv';
 export default function UVScreen() {
   const { t } = useTranslation();
   const { forecast, weatherData, loading } = useWeather();
-  const { uvIndex, recommendations, displayHourly: hourly, locale } = useUVIndex();
+  const { uvIndex, spfRecommendation, locale } = useUVIndex();
+  const hourly = useMemo(() => uvIndex?.hourly.filter(point => point.timestamp > uvIndex.timestamp - 3600000) ?? [], [uvIndex]);
   const { preferences } = useSettings();
   const today = forecast?.days[0];
   const daylight = today?.daylight;
@@ -23,7 +25,10 @@ export default function UVScreen() {
       {uvIndex ? <>
         <UVIndexBar value={uvIndex.value} max={Math.max(11, uvIndex.value)} showLabel showScale />
         <Copy>{t('ui.advice')}</Copy>
-        {recommendations.map(item => <Copy key={item.type}>{item.message}</Copy>)}
+        <Copy tone="accent">{t('uv.spfBanner', { value: spfRecommendation })}</Copy>
+        {uvIndex.value >= 3 && <Copy>{t('uv.glasses')}</Copy>}
+        {uvIndex.value >= 6 && <Copy>{t('uv.shade')}</Copy>}
+        {uvIndex.value >= 8 && <Copy>{t('uv.clothing')}</Copy>}
       </> : <Copy>{t(loading ? 'common.loading' : 'ui.missingUV')}</Copy>}
       <Row title={t('settings.skinType')} value={t('skinTypes.' + (preferences.skinType === 'very-fair' ? 'veryFair' : preferences.skinType))} to="/settings" />
     </Card>

@@ -1,6 +1,8 @@
 import { Tabs } from 'expo-router';
-import { NativeTabs } from 'expo-router/unstable-native-tabs';
-import { Bell, House, Settings } from 'lucide-react-native';
+import { NativeTabs } from 'expo-router/native-tabs';
+import Bell from 'lucide-react-native/icons/bell';
+import House from 'lucide-react-native/icons/house';
+import Settings from 'lucide-react-native/icons/settings';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet } from 'react-native';
 import { useColors } from '@/src/theme/theme';

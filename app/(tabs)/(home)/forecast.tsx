@@ -1,15 +1,16 @@
+import { memo } from 'react';
 import { FlashList } from '@shopify/flash-list';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { Card, Copy, Screen } from '@/src/components/ui/Layout';
 import { ForecastRow } from '@/src/components/weather/Conditions';
 import { useWeather } from '@/src/context/WeatherContext';
-import { useWeatherData } from '@/src/hooks/useWeatherData';
+import { useWeatherUnits } from '@/src/hooks/useWeatherUnits';
 import type { ForecastDay } from '@/src/types';
 
-function Day({ day }: { day: ForecastDay }) {
+const Day = memo(function Day({ day }: { day: ForecastDay }) {
   const { t } = useTranslation();
-  const { formatWindSpeed } = useWeatherData();
+  const { formatWindSpeed } = useWeatherUnits();
   return <Card style={styles.item}>
     <ForecastRow day={day} />
     <View style={styles.facts}>
@@ -18,14 +19,17 @@ function Day({ day }: { day: ForecastDay }) {
       <Copy tone="label">{Number.isFinite(day.wind.speed) ? formatWindSpeed(day.wind.speed) : '—'}</Copy>
     </View>
   </Card>;
-}
+});
+
+const renderDay = ({ item }: { item: ForecastDay }) => <Day day={item} />;
+const dayKey = (item: ForecastDay) => item.date;
 
 export default function ForecastScreen() {
   const { t } = useTranslation();
   const { forecast, loading, refresh } = useWeather();
   return <Screen title={t('ui.forecast')} back weather list>
-    <FlashList data={forecast?.days ?? []} keyExtractor={item => item.date}
-      renderItem={({ item }) => <Day day={item} />} refreshing={loading && !!forecast}
+    <FlashList data={forecast?.days ?? []} keyExtractor={dayKey}
+      renderItem={renderDay} refreshing={loading && !!forecast}
       onRefresh={() => void refresh()}
       ListEmptyComponent={<Card><Copy>{t(loading ? 'common.loading' : 'forecast.noData')}</Copy></Card>} />
   </Screen>;
