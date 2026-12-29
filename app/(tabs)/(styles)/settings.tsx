@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Info from 'lucide-react-native/icons/info';
 import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Action, Card, Copy, Row, Screen, Toggle, s } from '@/src/components/ui/Layout';
 import { useSettings } from '@/src/context/SettingsContext';
@@ -15,10 +15,15 @@ function Choice<T extends string>({ title, values, selected, change }: {
   return <View style={s.column}>
     <Copy tone="label">{title}</Copy>
     <View style={s.wrap}>
-      {values.map(([value, label]) => <Action key={value} label={label} selected={selected === value} onPress={() => change(value)} />)}
+      {values.map(([value, label]) => <Action key={value} label={label} selected={selected === value}
+        style={styles.choice} onPress={() => change(value)} />)}
     </View>
   </View>;
 }
+
+const styles = StyleSheet.create({
+  choice: { flexGrow: 1, flexBasis: '30%', minWidth: 76, paddingHorizontal: 8 },
+});
 
 export default function Settings() {
   const { t } = useTranslation();

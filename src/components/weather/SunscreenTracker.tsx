@@ -36,7 +36,9 @@ export function SunscreenTracker() {
       </> : <Toggle label={t('sunscreen.swimmingMode')} disabled={timer.busy}
         value={!!timer.isSwimming} change={timer.toggleSwimming} />}
     </View>
-    <Copy tone="label">{t(timer.isSwimming ? 'ui.swimming' : 'ui.label')}</Copy>
+    <View style={styles.guidance}>
+      <Copy tone="label">{t(timer.isSwimming ? 'ui.swimming' : 'ui.label')}</Copy>
+    </View>
     {timer.failed && <Copy>{t('ui.saveFailed')}</Copy>}
     {timer.notificationFailed && <Copy>{t('ui.noNotification')}</Copy>}
     <Action primary label={t(current ? 'sunscreen.reapply' : 'sunscreen.apply')}
@@ -50,5 +52,6 @@ export function SunscreenTracker() {
 }
 
 const styles = StyleSheet.create({
+  guidance: { minHeight: 60 },
   state: { minHeight: 64, justifyContent: 'center', gap: 4 },
 });

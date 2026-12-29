@@ -22,19 +22,19 @@ export function Copy({ children, tone = 'body', invert = false, numeric = false 
     style={[s.copy, s[tone], numeric && s.numeric, { color }]}>{children}</Text>;
 }
 
-export function Action({ label, onPress, icon: Icon, primary, compact, disabled, selected }: {
+export function Action({ label, onPress, icon: Icon, primary, compact, disabled, selected, style }: {
   label: string; onPress: () => void; icon?: LucideIcon; primary?: boolean; compact?: boolean;
-  disabled?: boolean; selected?: boolean;
+  disabled?: boolean; selected?: boolean; style?: ViewStyle;
 }) {
   const { colors, isDark } = useTheme();
   const filled = primary || selected;
   const color = filled ? isDark ? '#062521' : '#fff' : colors.primary;
   return <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label}
     accessibilityState={{ disabled, selected }}
-    style={({ pressed }) => [s.action, compact && s.compact,
+    style={({ pressed }) => [s.action, compact && s.compact, style,
       { backgroundColor: filled ? colors.primary : colors.surfaceVariant }, pressed && s.pressed, disabled && s.disabled]}>
     {Icon && <Icon size={21} color={color} />}
-    {!compact && <Text style={[s.button, { color }]}>{label}</Text>}
+    {!compact && <Text style={[s.button, primary && s.primaryLabel, { color }]}>{label}</Text>}
   </Pressable>;
 }
 
@@ -128,7 +128,7 @@ function WeatherPage({ extra, children, list, fallback, title, back }: ScreenPro
         <Copy tone="small">{t(position.saved ? 'ui.saved' : 'ui.current')}</Copy>
         {!!position.place?.city && <Copy tone="accent">{position.place.city}</Copy>}
       </View>
-      <Action label={t('ui.useLocation')} onPress={position.locate} icon={LocateFixed}
+      <Action label={t('ui.useLocation')} onPress={position.locate} icon={LocateFixed} style={s.locate}
         disabled={position.phase === 'requesting'} />
     </View>}
     {blocked ? <>
@@ -157,6 +157,8 @@ export const s = StyleSheet.create({
   switch: Platform.select({ web: { width: 48, height: 24 }, default: {} }),
   status: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
   placeholder: { width: 76, height: 14, borderRadius: 6 },
+  locate: { width: '52%', maxWidth: 220, paddingHorizontal: 8, minHeight: 50 },
+  primaryLabel: { minWidth: 144, textAlign: 'left' },
   numeric: { minWidth: '46%', textAlign: 'right' },
   copy: { flexShrink: 1, fontVariant: ['tabular-nums'] },
   body: { fontSize: 16, lineHeight: 23 },
