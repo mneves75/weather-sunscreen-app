@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Prevented late requests and geocoding from overwriting a newer fix. Reused nearby saved locations and released late watcher subscriptions.
 - Preserved an offline timer and earlier reminders. Stopped clearing unrelated notifications and cancelling the scheduled alert at expiry.
 - Updated Expo's static HTML template. Added cold-load browser checks, interaction measurements and bounded state model checks.
+- Kept zero wind readings distinct from missing wind data. Avoided requesting a system-wide accuracy change on Android.
+- Stacked location and settings controls for large text. Verified the selected simulator, foreground app and visible localized heading before saving a store screenshot.
 
 ## [1.2.1] - 2025-10-16
 

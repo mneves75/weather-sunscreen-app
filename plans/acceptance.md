@@ -49,7 +49,7 @@ The five passes ran in this order.
 4. **Review animations.** Remove the 900 ms JavaScript animation loop. An arriving forecast can no longer reset the entrance state and hide an already loaded card.
 5. **Emil design engineering.** Preserve keyboard focus indicators, constrain hover feedback to suitable pointers and respect reduced motion. Keep inactive switches distinguishable from the background.
 
-An additional iPhone run at the Accessibility Large text size exposed a Portuguese label split inside “localização”. The location action moves below the city on narrow screens and at larger font scales. Larger settings choices each get a full row. Text retains the system scale.
+An additional iPhone run at the Accessibility Large text size exposed a Portuguese label split inside “localização”. The location action moves below the city on narrow screens and at larger font scales. Its width grew from 190 to 366 points. Settings choices each got a 329-point row. Applying the native iOS large-title scaling to page headings kept “Configurações” on one line at that text size. Its height went from 150 to 49 points.
 
 ### Where a language model helps
 
@@ -83,6 +83,24 @@ TLA-ts and Everystate each exited 12 on `CompletionSchedules` at state 10 after 
 The Release app at `7138d6f` restored the reminder after a restart. In a disposable iOS simulator, the test moved both saved timestamps together while the app was stopped, preserving the 120-minute interval and leaving 55 seconds. The restarted app displayed one minute. At expiry the [system banner appeared over the foreground app](ios-reminder.png). The accessibility dump omitted the system overlay, so the screenshot is the evidence. Clear persisted across a cold launch with location permission revoked. This did not exercise physical hardware or delivery while the app is suspended.
 
 On Android the timer survived a restart without a position. The operating system showed zero scheduled alarms before opt-in, one after opt-in, one with a new deadline after reapplying, then zero after Clear. This checks ownership and replacement. Alarm counts do not establish delivery.
+
+### Testing the location provider
+
+With network positioning off, 14 emulator console updates returned success but Android reported no position for any provider. The UI displayed the unavailable state and a working reminder. On the same installed APK, the Android GPS test provider registered a synthetic position. Weather, UV and the neighborhood appeared without an additional device settings prompt. This isolates the missing test input. It does not measure satellite acquisition time or prove that the accuracy change alone fixed a device.
+
+The forecast screen displayed humidity and wind in Portuguese. A raw string search failed on the escaped slash in the accessibility dump. Decoding the JSON and reading the actual labels succeeded. Screenshot checks also rejected the wrong foreground screen and accepted the visible localized heading.
+
+### Test pruning
+
+Before pruning, seven suites passed 62 cases. The private app had no runtime references to either of the following helpers at baseline or in the candidate. Searches covered the app, source, scripts, dynamic names and exports. The utilities were exported through an internal barrel. Neither belongs to a public package.
+
+| Previous case | Reason for removal or change |
+| --- | --- |
+| `computes sun angle in degrees` | Only the test called `getSunAngle`. The chart uses normalized daylight progress. Removed the unused calculation and case. |
+| `getWeatherAdvisory` cases for storms, heat, cold, priority, null and translation keys | These six cases guarded a classifier that no screen or rule engine called. Removed the unused helper, dependent keys and tests. The active alert rules remain covered through the inbox. |
+| `formats ISO time to short string` | The expectation repeated the formatting and whitespace regex. A fixed local wall time now expects `5:30am`. Mapping only that test to a disposable formatter with normalization removed produced `5:30 AM` and Jest exited 1. |
+
+All 55 remaining cases passed in seven suites. Existing boundary cases for active daylight, direction and UV utilities remain. No speed comparison can isolate the effect of removing seven cases because the runner load and test composition varied.
 
 ## Regression coverage and limits
 

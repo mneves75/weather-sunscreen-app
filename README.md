@@ -4,6 +4,8 @@ Check the weather and UV index, compare the next ten days and set a sunscreen re
 
 [App Store](https://apps.apple.com/br/app/weather-sunscreen/id6753883444) · [Privacy](assets/app_store/common/privacy-policy.md) · [Release history](CHANGELOG.md) · [Measurements](progress.md)
 
+This branch contains the 1.4.0 candidate. The published store version and the candidate have different minimum iOS versions. Check the [release criteria and device evidence](plans/acceptance.md) before submission.
+
 ## Run locally
 
 Use Node 26 with npm. The lockfile pins Expo SDK 58, React Native 0.88.2, React 19.3 and Jest 30. Run commands at the repository root.

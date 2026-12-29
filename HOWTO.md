@@ -35,6 +35,8 @@ Add `[measure-native]` before a push to enable clean iOS and Android jobs. The A
 4. Turn off connectivity, restart, inspect the remaining time and reconnect. Check that language, readings and alert counts update without stale data replacing a newer request.
 5. Compare App Store privacy declarations, policy and support links with the actual shipped service. Verify localized copy, screenshots, signing, the next build number and release notes. Check the final revision and independent review before merging, tagging or submitting.
 
+For a GPS-only emulator, check the OS provider's last location before interpreting a failed forecast. The console can accept a synthetic fix that never reaches a provider. For screenshot automation, parse accessibility JSON before comparing text, including units containing a slash. Require the expected foreground app and heading.
+
 ## Release and recovery
 
 The App Store record is [6753883444](https://apps.apple.com/br/app/weather-sunscreen/id6753883444). Verify the current storefront version, the latest uploaded build and App Store Connect readiness before choosing the next number. A simulator build or an uploaded build does not establish a live release. Verify the released version through the store. If a build has a regression, stop an available phased release and submit a corrected build with a higher number. Preserve stored preferences and timers.

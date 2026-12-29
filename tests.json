@@ -8,7 +8,7 @@
     "xcode": "27.3",
     "version": "1.2.1"
   },
-  "phase": "qualification",
+  "phase": "release held",
   "approval": "Approved after baseline traces. Release contingent on verification.",
   "release": "blocked",
   "changes": {
@@ -2660,11 +2660,11 @@
     ]
   },
   "targets": {
-    "runtime100x": "unverified",
-    "memory100x": "unverified",
+    "runtime100x": "unmet. See single mapping benchmark and per-route browser timings",
+    "memory100x": "unmet in the measured JS heap. Native baseline unavailable",
     "tests100x": "unmet",
     "appBytes50Percent": "met on the matched browser sample and three public forecast probes. Full mobile sessions not measured",
-    "productionSourceReduction50Percent": "met for app, src and components excluding tests, 23952 to 7406 physical lines",
+    "productionSourceReduction50Percent": "met on measured app source only, 23952 to 7204 physical lines, excluding tests",
     "weatherApiBytes50Percent": "met for three matched live samples"
   },
   "implementation": {
@@ -2748,13 +2748,13 @@
           "name": "Presentation",
           "checker": "tla",
           "status": 0,
-          "states": 5
+          "states": 8
         },
         {
           "name": "Presentation",
           "checker": "everystate",
           "status": 0,
-          "states": 5
+          "states": 8
         },
         {
           "name": "Refresh",
@@ -2796,13 +2796,13 @@
           "name": "Startup",
           "checker": "tla",
           "status": 0,
-          "states": 6
+          "states": 22
         },
         {
           "name": "Startup",
           "checker": "everystate",
           "status": 0,
-          "states": 6
+          "states": 22
         },
         {
           "name": "Timer",
@@ -2832,13 +2832,13 @@
           "name": "Watch",
           "checker": "tla",
           "status": 0,
-          "states": 12
+          "states": 23
         },
         {
           "name": "Watch",
           "checker": "everystate",
           "status": 0,
-          "states": 12
+          "states": 23
         },
         {
           "name": "UV",
@@ -2853,7 +2853,7 @@
           "states": 9
         }
       ],
-      "revision": "849fc56",
+      "revision": "434fbca",
       "negativeControl": {
         "model": "Reminder",
         "mutation": "Expire discards the pending alert without setting fired",
@@ -2861,7 +2861,65 @@
         "step": 10,
         "tlaExit": 12,
         "everystateExit": 12
-      }
+      },
+      "negativeControls": [
+        {
+          "name": "Watch",
+          "checker": "tla",
+          "status": 12,
+          "states": 21,
+          "violation": "NoOverlap"
+        },
+        {
+          "name": "Watch",
+          "checker": "everystate",
+          "status": 12,
+          "states": 21,
+          "violation": "NoOverlap"
+        },
+        {
+          "name": "Startup",
+          "checker": "tla",
+          "status": 12,
+          "states": 22,
+          "violation": "CoreBeforeData"
+        },
+        {
+          "name": "Startup",
+          "checker": "everystate",
+          "status": 12,
+          "states": 22,
+          "violation": "CoreBeforeData"
+        },
+        {
+          "name": "Presentation",
+          "checker": "tla",
+          "status": 12,
+          "states": 8,
+          "violation": "VisibleAfterEntrance"
+        },
+        {
+          "name": "Presentation",
+          "checker": "everystate",
+          "status": 12,
+          "states": 8,
+          "violation": "VisibleAfterEntrance"
+        },
+        {
+          "name": "Reminder",
+          "checker": "tla",
+          "status": 12,
+          "states": 53,
+          "violation": "CompletionSchedules"
+        },
+        {
+          "name": "Reminder",
+          "checker": "everystate",
+          "status": 12,
+          "states": 53,
+          "violation": "CompletionSchedules"
+        }
+      ]
     },
     "cleanInstall": {
       "exit": 0,
@@ -2929,10 +2987,10 @@
       "androidHermesBytes": 6060335
     },
     "latest": {
-      "revision": "d4e9aa4",
+      "revision": "ae8908a",
       "strictTypecheckExit": 0,
       "actionlintExit": 0,
-      "sourceCommit": "6181db2",
+      "sourceCommit": "ae8908a",
       "smoke": {
         "revision": "c2aec23",
         "passed": 17
@@ -3208,11 +3266,1675 @@
         }
       },
       "pending": [
-        "native Release builds and simulator checks",
-        "local warm Jest and cold browser comparison",
+        "authenticated review of App Privacy and support URLs",
+        "production verification on hardware",
         "independent release acceptance",
-        "store privacy declaration"
-      ]
+        "store submission and live confirmation"
+      ],
+      "jest": {
+        "revision": "d7f3d2d",
+        "exit": 0,
+        "passed": 55,
+        "suites": 7,
+        "skipped": 0,
+        "daylightMutation": "expected 5:30am, received 5:30 AM, Jest exit 1",
+        "warmBenchmark": {
+          "command": "./node_modules/.bin/jest --ci --json with --runInBand or --maxWorkers=2",
+          "runs": [
+            {
+              "mode": "serial",
+              "ms": 560,
+              "total": 55,
+              "passed": 55,
+              "suites": 7,
+              "skipped": 0
+            },
+            {
+              "mode": "pair",
+              "ms": 539,
+              "total": 55,
+              "passed": 55,
+              "suites": 7,
+              "skipped": 0
+            },
+            {
+              "mode": "pair",
+              "ms": 561,
+              "total": 55,
+              "passed": 55,
+              "suites": 7,
+              "skipped": 0
+            },
+            {
+              "mode": "serial",
+              "ms": 515,
+              "total": 55,
+              "passed": 55,
+              "suites": 7,
+              "skipped": 0
+            },
+            {
+              "mode": "serial",
+              "ms": 560,
+              "total": 55,
+              "passed": 55,
+              "suites": 7,
+              "skipped": 0
+            },
+            {
+              "mode": "pair",
+              "ms": 556,
+              "total": 55,
+              "passed": 55,
+              "suites": 7,
+              "skipped": 0
+            }
+          ],
+          "serialMedianMs": 560,
+          "twoWorkersMedianMs": 556,
+          "warmupMs": 738,
+          "earlier62Tests": [
+            {
+              "mode": "warmup",
+              "ms": 4139,
+              "total": 62,
+              "passed": 62,
+              "suites": 7,
+              "skipped": 0
+            },
+            {
+              "mode": "serial",
+              "ms": 1835,
+              "total": 62,
+              "passed": 62,
+              "suites": 7,
+              "skipped": 0
+            },
+            {
+              "mode": "pair",
+              "ms": 2153,
+              "total": 62,
+              "passed": 62,
+              "suites": 7,
+              "skipped": 0
+            },
+            {
+              "mode": "pair",
+              "ms": 2183,
+              "total": 62,
+              "passed": 62,
+              "suites": 7,
+              "skipped": 0
+            },
+            {
+              "mode": "serial",
+              "ms": 2941,
+              "total": 62,
+              "passed": 62,
+              "suites": 7,
+              "skipped": 0
+            },
+            {
+              "mode": "serial",
+              "ms": 2509,
+              "total": 62,
+              "passed": 62,
+              "suites": 7,
+              "skipped": 0
+            },
+            {
+              "mode": "pair",
+              "ms": 2417,
+              "total": 62,
+              "passed": 62,
+              "suites": 7,
+              "skipped": 0
+            }
+          ],
+          "limits": "Shared runner load and test composition changed. The fastest sample does not establish a stable speedup."
+        },
+        "finalRun": {
+          "revision": "ae8908a",
+          "exit": 0,
+          "passed": 55,
+          "skipped": 0,
+          "suites": 7
+        }
+      },
+      "forecast": {
+        "baseline": "896b3c821d63412968c103f551492ef026c79c70",
+        "node": "v26.15.0",
+        "iterations": 100,
+        "samples": {
+          "before": [
+            1889.1974999999998,
+            1727.9487499999993,
+            1642.40542,
+            1664.8795800000016,
+            1650.7500000000007
+          ],
+          "after": [
+            36.33291999999983,
+            35.11041000000091,
+            31.636669999999185,
+            31.14541000000031,
+            35.007499999999254
+          ]
+        },
+        "checksum": 48120,
+        "unit": "microseconds per mapping",
+        "speedup": 47.55779704349174,
+        "revision": "5a03f43",
+        "scope": "Shared fields on one identical ten-day UTC fixture. No network, UI, native bridges or disk."
+      },
+      "browser": {
+        "revision": "ae8908a",
+        "chrome": "159.0.8154.113",
+        "coldVisits": 77,
+        "standardVisits": 68,
+        "clicks": 116,
+        "failed": 0,
+        "shifts": {
+          "standard": 0,
+          "allCold": 0,
+          "interactions": 2,
+          "afterRecentInput": 2,
+          "interactionOrigins": [
+            [
+              390,
+              "Portuguese",
+              1
+            ],
+            [
+              1440,
+              "Portuguese",
+              1
+            ]
+          ]
+        },
+        "minimumObservedTarget": 48,
+        "matched": {
+          "pages": 60,
+          "received": {
+            "before": 104462694,
+            "after": 26541152,
+            "reductionPercent": 74.59
+          },
+          "sumWithHeaderEstimates": {
+            "before": 104736236,
+            "after": 26902682,
+            "reductionPercent": 74.31
+          },
+          "shifts": [
+            66,
+            0
+          ]
+        },
+        "totalReceived": {
+          "before": 118718502,
+          "after": 30194480,
+          "reductionPercent": 74.57
+        },
+        "canonical": [
+          {
+            "path": "/",
+            "bytes": {
+              "before": 1781976,
+              "after": 453896,
+              "reductionPercent": 74.53
+            },
+            "fcpMs": {
+              "before": 7132,
+              "after": 2668,
+              "reductionPercent": 62.59
+            },
+            "lcpMs": {
+              "before": 7136,
+              "after": 2668,
+              "reductionPercent": 62.61
+            },
+            "shifts": [
+              3,
+              0
+            ],
+            "calls": [
+              4,
+              1
+            ]
+          },
+          {
+            "path": "/uv",
+            "bytes": {
+              "before": 2644872,
+              "after": 457131,
+              "reductionPercent": 82.72
+            },
+            "fcpMs": {
+              "before": 7088,
+              "after": 2696,
+              "reductionPercent": 61.96
+            },
+            "lcpMs": {
+              "before": 7848,
+              "after": 2696,
+              "reductionPercent": 65.65
+            },
+            "shifts": [
+              1,
+              0
+            ],
+            "calls": [
+              5,
+              1
+            ]
+          },
+          {
+            "path": "/forecast",
+            "bytes": {
+              "before": 1323206,
+              "after": 454997,
+              "reductionPercent": 65.61
+            },
+            "fcpMs": {
+              "before": 7168,
+              "after": 2768,
+              "reductionPercent": 61.38
+            },
+            "lcpMs": {
+              "before": 7168,
+              "after": 2768,
+              "reductionPercent": 61.38
+            },
+            "shifts": [
+              0,
+              0
+            ],
+            "calls": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/weather",
+            "bytes": {
+              "before": 1323206,
+              "after": 455174,
+              "reductionPercent": 65.6
+            },
+            "fcpMs": {
+              "before": 7088,
+              "after": 2688,
+              "reductionPercent": 62.08
+            },
+            "lcpMs": {
+              "before": 7088,
+              "after": 2688,
+              "reductionPercent": 62.08
+            },
+            "shifts": [
+              0,
+              0
+            ],
+            "calls": [
+              0,
+              1
+            ]
+          },
+          {
+            "path": "/settings",
+            "bytes": {
+              "before": 1781976,
+              "after": 456270,
+              "reductionPercent": 74.4
+            },
+            "fcpMs": {
+              "before": 7112,
+              "after": 2712,
+              "reductionPercent": 61.87
+            },
+            "lcpMs": {
+              "before": 7160,
+              "after": 2712,
+              "reductionPercent": 62.12
+            },
+            "shifts": [
+              0,
+              0
+            ],
+            "calls": [
+              4,
+              1
+            ]
+          },
+          {
+            "path": "/site/",
+            "bytes": {
+              "before": 1951058,
+              "after": 47637,
+              "reductionPercent": 97.56
+            },
+            "fcpMs": {
+              "before": 3024,
+              "after": 188,
+              "reductionPercent": 93.78
+            },
+            "lcpMs": {
+              "before": 9876,
+              "after": 188,
+              "reductionPercent": 98.1
+            },
+            "shifts": [
+              1,
+              0
+            ],
+            "calls": [
+              0,
+              0
+            ]
+          }
+        ],
+        "latency": [
+          {
+            "width": 390,
+            "clicks": 40,
+            "medianMs": {
+              "before": 51,
+              "after": 65,
+              "reductionPercent": -27.45
+            },
+            "p95Ms": {
+              "before": 53,
+              "after": 79,
+              "reductionPercent": -49.06
+            },
+            "postGcBytes": {
+              "before": 18846512,
+              "after": 11299688,
+              "reductionPercent": 40.04
+            },
+            "firstWarm": 10187256,
+            "round20": {
+              "width": 390,
+              "cycles": 20,
+              "bytes": 11299688,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            }
+          },
+          {
+            "width": 1440,
+            "clicks": 40,
+            "medianMs": {
+              "before": 51,
+              "after": 65,
+              "reductionPercent": -27.45
+            },
+            "p95Ms": {
+              "before": 53,
+              "after": 67,
+              "reductionPercent": -26.42
+            },
+            "postGcBytes": {
+              "before": 18811112,
+              "after": 11262532,
+              "reductionPercent": 40.13
+            },
+            "firstWarm": 10151500,
+            "round20": {
+              "width": 1440,
+              "cycles": 20,
+              "bytes": 11262532,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            }
+          }
+        ],
+        "pointerToTwoFrames": [
+          {
+            "width": 390,
+            "presses": 40,
+            "medianMs": 32,
+            "p95Ms": 33
+          },
+          {
+            "width": 1440,
+            "presses": 40,
+            "medianMs": 32,
+            "p95Ms": 33
+          }
+        ],
+        "detail": "plans/candidate-browser.json"
+      },
+      "retention": [
+        {
+          "revision": "7138d6f",
+          "shifts": 0,
+          "failures": 0,
+          "pressToTwoFrames": [
+            {
+              "width": 390,
+              "presses": 400,
+              "medianMs": 31,
+              "p95Ms": 33
+            },
+            {
+              "width": 1440,
+              "presses": 400,
+              "medianMs": 32,
+              "p95Ms": 33
+            }
+          ],
+          "samples": [
+            {
+              "width": 390,
+              "cycles": 0,
+              "bytes": 8270292,
+              "documents": 1,
+              "nodes": 340,
+              "jsEventListeners": 208
+            },
+            {
+              "width": 390,
+              "cycles": 1,
+              "bytes": 10141488,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 288
+            },
+            {
+              "width": 390,
+              "cycles": 5,
+              "bytes": 10773404,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 10,
+              "bytes": 11344576,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 15,
+              "bytes": 11451468,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 20,
+              "bytes": 11305208,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 40,
+              "bytes": 11916320,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 60,
+              "bytes": 12229944,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 80,
+              "bytes": 12433492,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 100,
+              "bytes": 12557204,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 150,
+              "bytes": 12396068,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 200,
+              "bytes": 12754632,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 0,
+              "bytes": 8241104,
+              "documents": 1,
+              "nodes": 340,
+              "jsEventListeners": 208
+            },
+            {
+              "width": 1440,
+              "cycles": 1,
+              "bytes": 10146816,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 288
+            },
+            {
+              "width": 1440,
+              "cycles": 5,
+              "bytes": 10740064,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 10,
+              "bytes": 10965656,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 15,
+              "bytes": 11151644,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 20,
+              "bytes": 11260848,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 40,
+              "bytes": 11619732,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 60,
+              "bytes": 11936992,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 80,
+              "bytes": 12136180,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 100,
+              "bytes": 12272000,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 150,
+              "bytes": 12762672,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 200,
+              "bytes": 12779712,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            }
+          ]
+        },
+        {
+          "revision": "ae8908a",
+          "shifts": 0,
+          "failures": 0,
+          "pressToTwoFrames": [
+            {
+              "width": 390,
+              "presses": 400,
+              "medianMs": 32,
+              "p95Ms": 33
+            },
+            {
+              "width": 1440,
+              "presses": 400,
+              "medianMs": 32,
+              "p95Ms": 33
+            }
+          ],
+          "samples": [
+            {
+              "width": 390,
+              "cycles": 0,
+              "bytes": 8277516,
+              "historyLength": 2,
+              "documents": 1,
+              "nodes": 340,
+              "jsEventListeners": 208
+            },
+            {
+              "width": 390,
+              "cycles": 1,
+              "bytes": 10182852,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 288
+            },
+            {
+              "width": 390,
+              "cycles": 5,
+              "bytes": 10785096,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 10,
+              "bytes": 10999068,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 15,
+              "bytes": 11190140,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 20,
+              "bytes": 11293948,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 40,
+              "bytes": 11706920,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 60,
+              "bytes": 11971984,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 80,
+              "bytes": 12165832,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 100,
+              "bytes": 12296500,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 150,
+              "bytes": 12467636,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 390,
+              "cycles": 200,
+              "bytes": 12485908,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 0,
+              "bytes": 8235904,
+              "historyLength": 2,
+              "documents": 1,
+              "nodes": 340,
+              "jsEventListeners": 208
+            },
+            {
+              "width": 1440,
+              "cycles": 1,
+              "bytes": 10150364,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 288
+            },
+            {
+              "width": 1440,
+              "cycles": 5,
+              "bytes": 10744468,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 10,
+              "bytes": 10969316,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 15,
+              "bytes": 11157068,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 20,
+              "bytes": 11262028,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 40,
+              "bytes": 11996108,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 60,
+              "bytes": 11939548,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 80,
+              "bytes": 12136780,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 100,
+              "bytes": 12275312,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 150,
+              "bytes": 12765792,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            },
+            {
+              "width": 1440,
+              "cycles": 200,
+              "bytes": 12781600,
+              "historyLength": 3,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289
+            }
+          ],
+          "heapSnapshotScope": "Chrome HeapProfiler at cycles 20 and 200. Category self sizes include code and native nodes. They are not additive to Runtime.getHeapUsage. No allocation site or leak inferred.",
+          "snapshotSummary": [
+            {
+              "width": 390,
+              "cycles": 20,
+              "code": {
+                "count": 68423,
+                "bytes": 5619772
+              },
+              "native": {
+                "count": 46483,
+                "bytes": 4132237
+              },
+              "object": {
+                "count": 48335,
+                "bytes": 1434084
+              },
+              "closure": {
+                "count": 22740,
+                "bytes": 666632
+              },
+              "array": {
+                "count": 9325,
+                "bytes": 815808
+              }
+            },
+            {
+              "width": 390,
+              "cycles": 200,
+              "code": {
+                "count": 72583,
+                "bytes": 6719092
+              },
+              "native": {
+                "count": 49398,
+                "bytes": 4529157
+              },
+              "object": {
+                "count": 48808,
+                "bytes": 1447012
+              },
+              "closure": {
+                "count": 22829,
+                "bytes": 669096
+              },
+              "array": {
+                "count": 9426,
+                "bytes": 818252
+              }
+            },
+            {
+              "width": 1440,
+              "cycles": 20,
+              "code": {
+                "count": 68313,
+                "bytes": 5618324
+              },
+              "native": {
+                "count": 46000,
+                "bytes": 4104698
+              },
+              "object": {
+                "count": 48368,
+                "bytes": 1434676
+              },
+              "closure": {
+                "count": 22633,
+                "bytes": 663632
+              },
+              "array": {
+                "count": 9344,
+                "bytes": 812304
+              }
+            },
+            {
+              "width": 1440,
+              "cycles": 200,
+              "code": {
+                "count": 72479,
+                "bytes": 6723520
+              },
+              "native": {
+                "count": 48920,
+                "bytes": 4438898
+              },
+              "object": {
+                "count": 48843,
+                "bytes": 1447684
+              },
+              "closure": {
+                "count": 22722,
+                "bytes": 666096
+              },
+              "array": {
+                "count": 9445,
+                "bytes": 814748
+              }
+            }
+          ],
+          "result": "History length 3, 514 nodes and 289 listeners across both widths at samples 5 through 200. JS heap continued to grow. No native memory claim."
+        },
+        {
+          "revision": "ae8908a",
+          "method": "Separate Chrome run, 200 round trips per width. Cumulative responses, bytes received and estimates from requestWillBeSent. The latter can include intents with no transfer.",
+          "interactions": 800,
+          "failures": 0,
+          "shifts": 0,
+          "samples": [
+            {
+              "width": 390,
+              "cycles": 0,
+              "bytes": 8265780,
+              "documents": 1,
+              "nodes": 340,
+              "jsEventListeners": 208,
+              "weatherCalls": 1,
+              "responses": 10,
+              "receivedBytes": 453896,
+              "requestHeaderEstimateBytes": 5161
+            },
+            {
+              "width": 390,
+              "cycles": 1,
+              "bytes": 10187252,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 288,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 6818
+            },
+            {
+              "width": 390,
+              "cycles": 5,
+              "bytes": 10779388,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 9938
+            },
+            {
+              "width": 390,
+              "cycles": 10,
+              "bytes": 11004604,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 13838
+            },
+            {
+              "width": 390,
+              "cycles": 15,
+              "bytes": 11193468,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 17738
+            },
+            {
+              "width": 390,
+              "cycles": 20,
+              "bytes": 11297620,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 21638
+            },
+            {
+              "width": 390,
+              "cycles": 40,
+              "bytes": 11659308,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 37238
+            },
+            {
+              "width": 390,
+              "cycles": 60,
+              "bytes": 11975148,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 52838
+            },
+            {
+              "width": 390,
+              "cycles": 80,
+              "bytes": 12174980,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 68438
+            },
+            {
+              "width": 390,
+              "cycles": 100,
+              "bytes": 12309764,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 84038
+            },
+            {
+              "width": 390,
+              "cycles": 150,
+              "bytes": 12567888,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 123038
+            },
+            {
+              "width": 390,
+              "cycles": 200,
+              "bytes": 12819736,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 162038
+            },
+            {
+              "width": 1440,
+              "cycles": 0,
+              "bytes": 8236824,
+              "documents": 1,
+              "nodes": 340,
+              "jsEventListeners": 208,
+              "weatherCalls": 1,
+              "responses": 10,
+              "receivedBytes": 453896,
+              "requestHeaderEstimateBytes": 5161
+            },
+            {
+              "width": 1440,
+              "cycles": 1,
+              "bytes": 10497576,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 288,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 6818
+            },
+            {
+              "width": 1440,
+              "cycles": 5,
+              "bytes": 10743668,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 9938
+            },
+            {
+              "width": 1440,
+              "cycles": 10,
+              "bytes": 11384132,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 13838
+            },
+            {
+              "width": 1440,
+              "cycles": 15,
+              "bytes": 11156652,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 17738
+            },
+            {
+              "width": 1440,
+              "cycles": 20,
+              "bytes": 11255740,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 21638
+            },
+            {
+              "width": 1440,
+              "cycles": 40,
+              "bytes": 11613572,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 37238
+            },
+            {
+              "width": 1440,
+              "cycles": 60,
+              "bytes": 11930120,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 52838
+            },
+            {
+              "width": 1440,
+              "cycles": 80,
+              "bytes": 12457728,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 68438
+            },
+            {
+              "width": 1440,
+              "cycles": 100,
+              "bytes": 12267400,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 84038
+            },
+            {
+              "width": 1440,
+              "cycles": 150,
+              "bytes": 12756500,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 123038
+            },
+            {
+              "width": 1440,
+              "cycles": 200,
+              "bytes": 12449972,
+              "documents": 1,
+              "nodes": 514,
+              "jsEventListeners": 289,
+              "weatherCalls": 1,
+              "responses": 12,
+              "receivedBytes": 456197,
+              "requestHeaderEstimateBytes": 162038
+            }
+          ]
+        }
+      ],
+      "hostedReplay": {
+        "revision": "3073809",
+        "url": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52619428938",
+        "webJob": 162829846261,
+        "androidJob": 162829846132,
+        "webExit": 0,
+        "androidExit": 0,
+        "webSeconds": 272,
+        "androidSeconds": 569,
+        "fullBrowser": {
+          "revision": "3073809",
+          "chrome": "159.0.8154.58",
+          "coldVisits": 77,
+          "standardVisits": 68,
+          "clicks": 116,
+          "failed": 0,
+          "shifts": {
+            "standard": 0,
+            "allCold": 0,
+            "interactions": 2,
+            "afterRecentInput": 2,
+            "interactionOrigins": [
+              [
+                390,
+                "Portuguese",
+                1
+              ],
+              [
+                1440,
+                "Portuguese",
+                1
+              ]
+            ]
+          },
+          "minimumObservedTarget": 48,
+          "matched": {
+            "pages": 60,
+            "received": {
+              "before": 104462694,
+              "after": 26576606,
+              "reductionPercent": 74.56
+            },
+            "sumWithHeaderEstimates": {
+              "before": 104736236,
+              "after": 26925906,
+              "reductionPercent": 74.29
+            },
+            "shifts": [
+              66,
+              0
+            ]
+          },
+          "totalReceived": {
+            "before": 118718502,
+            "after": 30234862,
+            "reductionPercent": 74.53
+          },
+          "canonical": [
+            {
+              "path": "/",
+              "bytes": {
+                "before": 1781976,
+                "after": 454512,
+                "reductionPercent": 74.49
+              },
+              "fcpMs": {
+                "before": 7132,
+                "after": 2864,
+                "reductionPercent": 59.84
+              },
+              "lcpMs": {
+                "before": 7136,
+                "after": 2864,
+                "reductionPercent": 59.87
+              },
+              "shifts": [
+                3,
+                0
+              ],
+              "calls": [
+                4,
+                1
+              ]
+            },
+            {
+              "path": "/uv",
+              "bytes": {
+                "before": 2644872,
+                "after": 457748,
+                "reductionPercent": 82.69
+              },
+              "fcpMs": {
+                "before": 7088,
+                "after": 2704,
+                "reductionPercent": 61.85
+              },
+              "lcpMs": {
+                "before": 7848,
+                "after": 2704,
+                "reductionPercent": 65.55
+              },
+              "shifts": [
+                1,
+                0
+              ],
+              "calls": [
+                5,
+                1
+              ]
+            },
+            {
+              "path": "/forecast",
+              "bytes": {
+                "before": 1323206,
+                "after": 455626,
+                "reductionPercent": 65.57
+              },
+              "fcpMs": {
+                "before": 7168,
+                "after": 2740,
+                "reductionPercent": 61.77
+              },
+              "lcpMs": {
+                "before": 7168,
+                "after": 2740,
+                "reductionPercent": 61.77
+              },
+              "shifts": [
+                0,
+                0
+              ],
+              "calls": [
+                0,
+                1
+              ]
+            },
+            {
+              "path": "/weather",
+              "bytes": {
+                "before": 1323206,
+                "after": 455790,
+                "reductionPercent": 65.55
+              },
+              "fcpMs": {
+                "before": 7088,
+                "after": 2704,
+                "reductionPercent": 61.85
+              },
+              "lcpMs": {
+                "before": 7088,
+                "after": 2704,
+                "reductionPercent": 61.85
+              },
+              "shifts": [
+                0,
+                0
+              ],
+              "calls": [
+                0,
+                1
+              ]
+            },
+            {
+              "path": "/settings",
+              "bytes": {
+                "before": 1781976,
+                "after": 456836,
+                "reductionPercent": 74.36
+              },
+              "fcpMs": {
+                "before": 7112,
+                "after": 2724,
+                "reductionPercent": 61.7
+              },
+              "lcpMs": {
+                "before": 7160,
+                "after": 2724,
+                "reductionPercent": 61.96
+              },
+              "shifts": [
+                0,
+                0
+              ],
+              "calls": [
+                4,
+                1
+              ]
+            },
+            {
+              "path": "/site/",
+              "bytes": {
+                "before": 1951058,
+                "after": 47637,
+                "reductionPercent": 97.56
+              },
+              "fcpMs": {
+                "before": 3024,
+                "after": 224,
+                "reductionPercent": 92.59
+              },
+              "lcpMs": {
+                "before": 9876,
+                "after": 224,
+                "reductionPercent": 97.73
+              },
+              "shifts": [
+                1,
+                0
+              ],
+              "calls": [
+                0,
+                0
+              ]
+            }
+          ],
+          "latency": [
+            {
+              "width": 390,
+              "clicks": 40,
+              "medianMs": {
+                "before": 51,
+                "after": 64,
+                "reductionPercent": -25.49
+              },
+              "p95Ms": {
+                "before": 53,
+                "after": 67,
+                "reductionPercent": -26.42
+              },
+              "postGcBytes": {
+                "before": 18846512,
+                "after": 11294096,
+                "reductionPercent": 40.07
+              },
+              "firstWarm": 10132752,
+              "round20": {
+                "width": 390,
+                "cycles": 20,
+                "bytes": 11294096,
+                "documents": 1,
+                "nodes": 514,
+                "jsEventListeners": 289
+              }
+            },
+            {
+              "width": 1440,
+              "clicks": 40,
+              "medianMs": {
+                "before": 51,
+                "after": 64,
+                "reductionPercent": -25.49
+              },
+              "p95Ms": {
+                "before": 53,
+                "after": 65,
+                "reductionPercent": -22.64
+              },
+              "postGcBytes": {
+                "before": 18811112,
+                "after": 11642192,
+                "reductionPercent": 38.11
+              },
+              "firstWarm": 10153280,
+              "round20": {
+                "width": 1440,
+                "cycles": 20,
+                "bytes": 11642192,
+                "documents": 1,
+                "nodes": 514,
+                "jsEventListeners": 289
+              }
+            }
+          ]
+        }
+      },
+      "devices": {
+        "ios": {
+          "release": "1.4.0 (3)",
+          "platform": "iOS 27.3 simulator, iPhone 18 Pro",
+          "minimumOS": "16.4",
+          "reminderRevision": "7138d6f",
+          "verified": [
+            "denied with timer",
+            "synthetic position and live weather",
+            "direct UV and settings navigation",
+            "save and restore",
+            "accelerated saved deadline, foreground system banner",
+            "clear persisted after restart",
+            "Portuguese persisted",
+            "localized capture through Fastlane"
+          ],
+          "evidence": "plans/ios-reminder.png",
+          "forecastRevision": "d7f3d2d",
+          "locationControlWidthPt": [
+            190.33,
+            366
+          ],
+          "largeThemeChoiceWidthPt": 329.33,
+          "measurementLimits": "The first deep link showed an OS prompt. A later direct tap reached the screen. A plain-text assertion missed JSON-escaped km/h. Parsed accessibility labels verified wind and humidity.",
+          "finalAccessibility": {
+            "revision": "ae8908a",
+            "title": "Configurações",
+            "contentSize": "accessibility-large",
+            "titleHeightPt": [
+              150.33,
+              49
+            ],
+            "themeButtonWidthPt": 329.33
+          },
+          "capture": {
+            "positive": [
+              "localized UV",
+              "settings via Fastlane",
+              "forecast with humidity and wind"
+            ],
+            "negative": [
+              "wrong visible title",
+              "no selected device"
+            ]
+          }
+        },
+        "android": {
+          "platform": "Android API 36 ARM64 emulator",
+          "alarmRevision": "7138d6f",
+          "observedAlarmCounts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "stages": [
+            "before consent",
+            "after consent",
+            "reapply with changed deadline",
+            "clear"
+          ],
+          "restoredAfterRestart": true,
+          "positionRevision": "5a03f43",
+          "gpsConsole": "14 accepted geo fix events, all providers lacked a recorded location, app showed the retry state. Android GPS hardware unverified.",
+          "gpsTestProvider": "Same installed binary. OS test provider recorded a position. Current conditions, UV and neighborhood appeared with no accuracy prompt."
+        },
+        "unverified": [
+          "physical devices",
+          "background delivery on hardware",
+          "native peak memory comparison",
+          "battery",
+          "production signing and installation"
+        ]
+      },
+      "exports": {
+        "revision": "ae8908a",
+        "web": {
+          "exit": 0,
+          "modules": 1056,
+          "staticPaths": 33
+        },
+        "ios": {
+          "exit": 0,
+          "hermesBytes": 3372045
+        },
+        "android": {
+          "exit": 0,
+          "hermesBytes": 3476434
+        }
+      },
+      "nativeBuilds": {
+        "ios": {
+          "revision": "ae8908a",
+          "releaseSimulatorExit": 0,
+          "signed": false,
+          "scope": "Unsigned Release simulator app. Not a store archive."
+        },
+        "android": {
+          "revision": "d7f3d2d",
+          "releaseArm64Exit": 0,
+          "apkBytes": 33384837,
+          "scope": "The APK build began at d7f3d2d, the iOS-only title change landed during the build. Separate Hermes exports measured at ae8908a."
+        }
+      }
     },
     "release": {
       "production": false,
@@ -3221,31 +4943,38 @@
       "build": "3",
       "appStoreId": "6753883444",
       "privacyPolicyDNS": "NXDOMAIN at 2026-12-29 check",
-      "storePrivacyAnswers": "Review provider retention before submitting"
+      "storePrivacyAnswers": "Review provider retention before submitting",
+      "securityGate": "held",
+      "merge": false,
+      "tag": false,
+      "upload": false,
+      "versionLookup": "https://itunes.apple.com/lookup?id=6753883444&country=br",
+      "supportAndPrivacy": "Replace unreachable URLs, reconcile provider retention with store disclosures. App Store Connect web sign-in is required."
     },
     "complexity": {
-      "revision": "6181db2",
+      "revision": "ae8908a",
       "command": "cccc --no-cache --min 0 --exclude '**/__tests__/**' app src",
       "file_count": 72,
-      "function_count": 431,
+      "function_count": 421,
       "parse_error_count": 0,
       "parse_error_file_count": 0,
       "cognitive": {
-        "sum": 758,
+        "sum": 754,
         "max": 27,
         "median": 0,
         "p90": 5,
         "p95": 9
       },
       "cyclomatic": {
-        "sum": 1242,
+        "sum": 1229,
         "max": 27,
         "median": 1,
         "p90": 7,
         "p95": 11
       },
-      "productionPhysicalLines": 7406,
-      "functionsAboveFive": 34
+      "productionPhysicalLines": 7204,
+      "functionsAboveFive": 42,
+      "measurement": "app, src and components, excluding tests. Both counts above five include nested functions. The earlier candidate count of 34 counted only top-level functions."
     },
     "dependencies": {
       "outdatedAsOf": "2026-12-29",
@@ -3354,7 +5083,47 @@
           "allCold": 43,
           "afterAction": 2
         }
+      },
+      {
+        "revision": "3073809",
+        "run": 52619428938,
+        "visits": 77,
+        "actions": 116,
+        "failures": 0,
+        "shifts": {
+          "standard": 0,
+          "allCold": 0,
+          "afterAction": 2
+        },
+        "receivedOn60Matched": 26576606
+      },
+      {
+        "revision": "5a03f43",
+        "run": "local",
+        "visits": 77,
+        "actions": 116,
+        "failures": 0,
+        "shifts": {
+          "standard": 0,
+          "allCold": 0,
+          "afterAction": 2
+        },
+        "receivedOn60Matched": 26582042
+      },
+      {
+        "revision": "ae8908a",
+        "run": "local",
+        "visits": 77,
+        "actions": 116,
+        "failures": 0,
+        "shifts": {
+          "standard": 0,
+          "allCold": 0,
+          "afterAction": 2
+        },
+        "receivedOn60Matched": 26541152
       }
     ]
-  }
+  },
+  "baselineScope": "source and checks describe the original app. See implementation.latest for candidate results and remaining checks."
 }
