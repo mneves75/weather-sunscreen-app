@@ -1,5 +1,7 @@
 # Google Play Store Screenshots Guide
 
+> For version 1.4.0, capture the installed Release build with synthetic locations. Verify both consent states, Home, UV, the ten-day forecast, Messages and Settings. The [current metadata](google-play-metadata.md) supersedes old examples.
+
 ## Required Screenshots
 
 ### Phone Screenshots (Required)
@@ -43,7 +45,7 @@
 1. **Main Weather Dashboard** - Current conditions and UV index
 2. **Detailed Weather View** - Temperature, humidity, wind, precipitation
 3. **UV Protection Recommendations** - Sunscreen advice based on UV levels
-4. **Weather Forecast** - 7-day outlook with weather patterns
+4. **Weather Forecast** - 10-day outlook with weather patterns
 5. **Location Services** - Weather accuracy for current location
 6. **Weather Alerts** - Severe weather notifications
 7. **Settings & Themes** - Personalization options
@@ -69,7 +71,7 @@ adb shell screencap -p > screenshot.png
 ### Method 2: Using Development Build on Device
 ```bash
 # Build and install
-bun run android
+npm run android -- --variant release
 
 # Take screenshots directly from device
 # Power + Volume Down simultaneously
@@ -93,7 +95,7 @@ npx maestro test maestro/flows/ios-launch.yaml
 phone-01.png  # Main dashboard
 phone-02.png  # Detailed weather view
 phone-03.png  # UV recommendations
-phone-04.png  # 7-day forecast
+phone-04.png  # 10-day forecast
 ...
 
 tablet-7inch-01.png  # 7-inch tablet screenshots
@@ -161,7 +163,7 @@ done
 2. **Display Location**: Show accurate location services integration
 3. **UV Index Focus**: Highlight the unique UV protection features
 4. **Alert Examples**: Include notification screenshots if available
-5. **Data Sources**: WeatherKit integration or service attribution
+5. Show attribution to Open-Meteo
 
 ### Visual Consistency
 - Use consistent time of day across screenshots (afternoon recommended)

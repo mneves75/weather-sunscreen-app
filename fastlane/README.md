@@ -1,9 +1,9 @@
-# Store screenshots
+# Store automation
 
-The [Fastfile](Fastfile) defines screenshot lanes. It has no build, upload or release lane. See the [release checklist](../HOWTO.md).
+The [Fastfile](Fastfile) defines screenshot lanes. Follow [the capture guide](../HOWTO_SCREENSHOTS.md) and run `bundle check` with the frozen [Gemfile](../Gemfile) before using them.
 
-- The iOS screenshot lane currently prints manual instructions. Success there does not produce screenshots. Use a Release simulator or device and verify the captured images in both supported languages.
-- The Android lane uses Screengrab for `com.mneves.weather_sunscreen_app` and requires an instrumentation test APK. It can clear existing screenshots and app data. Use only a disposable test device and an empty output directory.
-- The [Maestro flow](../.maestro/reminder.yaml) checks denied location and reminder restoration. It does not produce a localized store image set.
+- The iOS lane checks the expected title on the selected simulator and saves one original PNG. Provide a screen name, the simulator UDID and the language of the current app.
+- The Android lane requires a separate test APK with screenshot instrumentation for `com.mneves.weather_sunscreen_app`. It has no instruction to clear package data or previous screenshots.
+- The combined lane requires both setups. The [Maestro flow](../.maestro/reminder.yaml) covers the offline timer separately.
 
-Ruby dependencies are tracked in the [Gemfile](../Gemfile) and its lockfile. Run `bundle check` before using the lanes. Never infer publication from a successful screenshot command.
+These lanes have no upload or store submission step. Use the [release checklist](../HOWTO.md).
