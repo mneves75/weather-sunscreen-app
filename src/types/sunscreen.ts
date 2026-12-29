@@ -10,13 +10,7 @@ export interface SunscreenApplication {
   /** Timestamp when sunscreen was applied */
   appliedAt: number;
   /** UV index at time of application */
-  uvIndex: number;
-  /** Temperature at time of application (Celsius) */
-  temperature: number;
-  /** Humidity percentage at time of application */
-  humidity: number;
-  /** Cloud cover percentage at time of application */
-  cloudCover: number;
+  uvIndex: number | null;
   /** Calculated reapplication time in minutes */
   reapplicationMinutes: number;
   /** Timestamp when reapplication is needed */

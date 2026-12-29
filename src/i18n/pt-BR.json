@@ -340,6 +340,43 @@
       "body": "Confira o rótulo e reaplique o protetor agora."
     }
   },
+  "alertText": {
+    "high": {
+      "title": "UV muito alto",
+      "body": "Índice UV {{current}}. Procure sombra e use protetor com FPS {{spf}} ou maior.",
+      "actionLabel": "Ver recomendações"
+    },
+    "extreme": {
+      "title": "UV extremo",
+      "body": "Índice UV {{current}}. Evite o sol direto e use protetor com FPS {{spf}} ou maior.",
+      "actionLabel": "Ver cuidados"
+    },
+    "heat": {
+      "title": "Calor intenso",
+      "body": "Faz {{temperature}}°C. Beba água e evite o sol direto.",
+      "actionLabel": "Ver clima"
+    },
+    "cold": {
+      "title": "Temperatura baixa",
+      "body": "Faz {{temperature}}°C. Agasalhe-se e proteja a pele exposta.",
+      "actionLabel": "Ver clima"
+    },
+    "rain": {
+      "title": "Previsão de chuva",
+      "body": "{{precipitationProbability}}% de chance de chuva. Leve um guarda-chuva.",
+      "actionLabel": "Ver previsão"
+    },
+    "wind": {
+      "title": "Vento forte",
+      "body": "Vento a {{windSpeed}} km/h. Tenha cuidado ao ar livre.",
+      "actionLabel": "Ver clima"
+    },
+    "fog": {
+      "title": "Visibilidade baixa",
+      "body": "Visibilidade de {{visibility}} m. Acenda os faróis e reduza a velocidade.",
+      "actionLabel": "Ver clima"
+    }
+  },
   "ui": {
     "current": "Localização atual",
     "now": "Agora",
@@ -349,7 +386,8 @@
     "reminder": "Lembrete de reaplicação",
     "label": "Siga o rótulo. Reaplique pelo menos a cada duas horas e antes após nadar, suar ou usar a toalha.",
     "timer": "Contagem em andamento",
-    "disabled": "Lembretes desativados. Ative nos Ajustes.",
+    "genericTimer": "Sem leitura atual de UV. O lembrete usa um intervalo geral.",
+    "enableReminder": "Ativar lembretes nos Ajustes",
     "webTimer": "Na web, consulte a contagem aqui.",
     "noNotification": "Notificações indisponíveis. Confira os ajustes do aparelho.",
     "saveFailed": "Não foi possível salvar. Tente novamente.",
@@ -359,7 +397,9 @@
     "missingUV": "Sem leitura de UV atual. Tente novamente em instantes.",
     "offline": "Dados indisponíveis. Verifique a conexão e tente novamente.",
     "locate": "Use a localização para ver a previsão e o índice UV da sua região.",
-    "privacy": "O app envia as coordenadas ao Open-Meteo para a previsão e salva o último local neste dispositivo.",
+    "privacy": "O último local fica neste aparelho. O Open-Meteo recebe coordenadas aproximadas e pode manter registros com o IP e o local por até 90 dias.",
+    "policy": "Política de privacidade",
+    "counts": "{{unread}} não lidas de {{total}}",
     "reminders": "Lembretes de reaplicação",
     "alerts": "Alertas de tempo",
     "empty": "Novos alertas aparecem aqui quando você consulta o tempo. Escolha os alertas nos Ajustes.",
@@ -387,6 +427,6 @@
     "tap": "Ver detalhes",
     "show": "Mostrar",
     "inbox": "Alertas no app",
-    "swimming": "Use um lembrete de 40 min em atividades aquáticas. Siga o rótulo e reaplique após nadar."
+    "swimming": "Use um lembrete de até 40 min em atividades aquáticas. Siga o rótulo e reaplique após nadar."
   }
 }

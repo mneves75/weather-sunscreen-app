@@ -23,6 +23,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   const [themeMode, setThemeModeState] = useState<ThemeMode>('system');
   const [highContrast, setHighContrastState] = useState<boolean>(false);
 
+  const [ready, setReady] = useState(false);
   const modeEdited = useRef(false);
   const contrastEdited = useRef(false);
   const pending = useRef(Promise.resolve());
@@ -45,6 +46,8 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
         }
       } catch (error) {
         logger.error('Failed to load theme preference', error as Error, 'THEME');
+      } finally {
+        setReady(true);
       }
     }
 
@@ -129,7 +132,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   return (
     <ThemeContext.Provider value={value}>
-      {children}
+      {ready && children}
     </ThemeContext.Provider>
   );
 }

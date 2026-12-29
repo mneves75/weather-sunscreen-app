@@ -28,7 +28,7 @@ function useTimer() {
     void AsyncStorage.getItem(KEY).then(raw => restoreTimer(raw)).catch(() => {
       if (live) setFailed(true);
       return emptyTimer;
-    }).then(value => { if (live) setTimer(value); });
+    }).then(value => { if (live) { setTimer(value); setNow(Date.now()); } });
     return () => { live = false; };
   }, []);
   useEffect(() => {
@@ -45,13 +45,13 @@ function useTimer() {
   useEffect(() => {
     if (!ready) return;
     let live = true;
-    const at = preferences.notificationsEnabled && armed ? deadline : undefined;
+    const at = preferences.notificationsEnabled ? deadline : undefined;
     void replaceReminder(at, title, body).then(
       () => { if (live) setNotificationFailed(false); },
       () => { if (live) setNotificationFailed(true); },
     );
     return () => { live = false; };
-  }, [ready, preferences.notificationsEnabled, armed, deadline, title, body]);
+  }, [ready, preferences.notificationsEnabled, deadline, title, body]);
 
   async function commit(next: SunscreenState) {
     if (!ready || writing.current) return;
@@ -74,7 +74,7 @@ function useTimer() {
   return {
     ...timer, busy: busy || !ready, failed, notificationFailed, remaining,
     phase: !ready ? 'restoring' : !deadline ? 'idle' : armed ? 'armed' : 'due',
-    apply: () => weatherData?.uvIndex && commit(startTimer(weatherData, !!timer?.isSwimming)),
+    apply: () => commit(startTimer(weatherData, !!timer?.isSwimming)),
     clear: () => commit(emptyTimer),
     toggleSwimming: () => { if (!deadline) return commit({ ...emptyTimer, isSwimming: !timer?.isSwimming }); },
   };

@@ -15,7 +15,7 @@ export default function HomeScreen() {
   const { uvIndex, uvLevelLabel, spfRecommendation } = useUVIndex();
   const router = useRouter();
   const { width } = useWindowDimensions();
-  return <Screen title={t('ui.today')} weather extra={<Action label={t('ui.about')} onPress={() => router.push('/modal')} compact icon={Info} />}>
+  return <Screen title={t('ui.today')} weather fallback={<SunscreenTracker />} extra={<Action label={t('ui.about')} onPress={() => router.push('/modal')} compact icon={Info} />}>
     <Conditions />
     <View style={width >= 720 ? styles.wide : s.column}>
       <View style={styles.column}>

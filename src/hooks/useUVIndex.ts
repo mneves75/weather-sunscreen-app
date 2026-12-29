@@ -6,14 +6,13 @@ import { useSettings } from '@/src/context/SettingsContext';
 import { useWeather } from '@/src/context/WeatherContext';
 import {
     getSPFRecommendation,
-    getUVLevelColor,
     getUVLevelLabel,
     getUVRecommendations,
 } from '@/src/utils';
 import { useMemo } from 'react';
 
 export function useUVIndex() {
-  const { uvIndex, loading, refresh, currentLocation } = useWeather();
+  const { uvIndex } = useWeather();
 
   const { preferences } = useSettings();
   
@@ -33,39 +32,16 @@ export function useUVIndex() {
     );
   }, [uvIndex, preferences.skinType, preferences.locale]);
   
-  // Get UV level color
-  const uvLevelColor = useMemo(() => {
-    if (!uvIndex) return null;
-    return getUVLevelColor(uvIndex.level);
-  }, [uvIndex]);
-  
   // Get UV level label
   const uvLevelLabel = useMemo(() => {
     if (!uvIndex) return '';
     return getUVLevelLabel(uvIndex.level, preferences.locale);
   }, [uvIndex, preferences.locale]);
 
-  const hourly = uvIndex?.hourly ?? [];
-  const upcomingHourly = hourly.filter(point => point.timestamp >= (uvIndex?.timestamp ?? 0) - 3600000);
-  const displayHourly = upcomingHourly.length > 0 ? upcomingHourly : hourly;
+  const displayHourly = useMemo(() => {
+    if (!uvIndex) return [];
+    return uvIndex.hourly.filter(point => point.timestamp > uvIndex.timestamp - 3600000);
+  }, [uvIndex]);
 
-  return {
-    uvIndex,
-    isLoading: loading,
-    refresh,
-    hasLocation: !!currentLocation,
-    
-    // Computed values
-    spfRecommendation,
-    recommendations,
-    uvLevelColor,
-    uvLevelLabel,
-    hourly,
-    upcomingHourly,
-    displayHourly,
-
-    // User preferences
-    skinType: preferences.skinType,
-    locale: preferences.locale,
-  };
+  return { uvIndex, spfRecommendation, recommendations, uvLevelLabel, displayHourly, locale: preferences.locale };
 }

@@ -10,6 +10,8 @@ export default function About() {
       <Copy tone="title">Weather Sunscreen</Copy>
       <Copy>{t('settings.versionLabel', { version: Constants.expoConfig?.version })}</Copy>
       <Copy>{t('ui.privacy')}</Copy>
+      <Action label={t('ui.policy')} onPress={() => void Linking.openURL(
+        'https://github.com/mneves75/weather-sunscreen-app/blob/main/assets/app_store/common/privacy-policy.md')} />
       <Action label={t('ui.source')} onPress={() => void Linking.openURL('https://open-meteo.com/')} />
       <Copy>{t('ui.advice')}</Copy>
       <Copy>{t('ui.label')}</Copy>

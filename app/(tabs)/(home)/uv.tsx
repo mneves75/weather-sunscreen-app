@@ -13,12 +13,12 @@ import { getUVLevelLabel } from '@/src/utils/uv';
 export default function UVScreen() {
   const { t } = useTranslation();
   const { forecast, weatherData, loading } = useWeather();
-  const { uvIndex, recommendations, hourly, locale } = useUVIndex();
+  const { uvIndex, recommendations, displayHourly: hourly, locale } = useUVIndex();
   const { preferences } = useSettings();
   const today = forecast?.days[0];
   const daylight = today?.daylight;
   const timeZone = weatherData?.location.timezone;
-  return <Screen title={t('uv.title')} back weather>
+  return <Screen title={t('uv.title')} back weather fallback={<SunscreenTracker />}>
     <Card>
       {uvIndex ? <>
         <UVIndexBar value={uvIndex.value} max={Math.max(11, uvIndex.value)} showLabel showScale />

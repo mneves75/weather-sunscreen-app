@@ -135,12 +135,15 @@ function forecastDays(daily: OpenMeteoDailyData | undefined, days: Map<string, H
   return result;
 }
 
+function rounded(value: number | null) {
+  return value != null && Number.isFinite(value) ? Math.round(value) : undefined;
+}
+
 export function mapWeather(data: WeatherResponse, location: Location) {
   const c = data.current;
   const offset = (data.utc_offset_seconds ?? 0) * 1000;
   const timestamp = Date.parse(c.time + 'Z') - offset;
-  if (![timestamp, c.temperature_2m, c.weather_code, c.relative_humidity_2m, c.wind_speed_10m,
-    c.apparent_temperature, c.visibility, c.wind_direction_10m, c.pressure_msl, c.cloud_cover].every(Number.isFinite)) {
+  if (![timestamp, c.temperature_2m, c.weather_code].every(Number.isFinite)) {
     throw new Error('Invalid weather observation');
   }
   const { days, uvIndex } = indexHours(data.hourly, c.time, offset);
@@ -149,13 +152,13 @@ export function mapWeather(data: WeatherResponse, location: Location) {
     current: {
       timestamp,
       temperature: Math.round(c.temperature_2m),
-      feelsLike: Math.round(c.apparent_temperature),
-      humidity: Math.round(c.relative_humidity_2m),
-      pressure: Math.round(c.pressure_msl),
-      windSpeed: Math.round(c.wind_speed_10m),
-      windDirection: Math.round(c.wind_direction_10m),
-      visibility: Math.round(c.visibility),
-      cloudCover: Math.round(c.cloud_cover),
+      feelsLike: rounded(c.apparent_temperature),
+      humidity: rounded(c.relative_humidity_2m),
+      pressure: rounded(c.pressure_msl),
+      windSpeed: rounded(c.wind_speed_10m),
+      windDirection: rounded(c.wind_direction_10m),
+      visibility: rounded(c.visibility),
+      cloudCover: rounded(c.cloud_cover),
       condition: condition(c.weather_code, c.is_day === 1),
     },
   };

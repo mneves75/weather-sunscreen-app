@@ -5,7 +5,7 @@ import { AppState, Platform } from 'react-native';
 import type { Coordinates, Location as Place } from '@/src/types/weather';
 
 const LAST_LOCATION = '@WeatherSunscreen:lastLocation';
-type Phase = 'restoring' | 'requesting' | 'denied' | 'unavailable' | 'ready';
+type Phase = 'restoring' | 'undetermined' | 'requesting' | 'denied' | 'unavailable' | 'ready';
 type Position = { place: Place | null; phase: Phase; saved: boolean };
 
 function valid(point?: Coordinates): point is Coordinates {
@@ -57,7 +57,6 @@ export function usePosition() {
     let revision = 0;
     let operation = 0;
     let acquiring = false;
-    let watching = false;
     let subscription: Location.LocationSubscription | undefined;
     let place: Place | null = null;
     let saved = false;
@@ -75,7 +74,8 @@ export function usePosition() {
     };
     const accept = async ({ coords }: Location.LocationObject) => {
       if (disposed || !valid(coords)) return;
-      if (!saved && place && !hasSignificantChange(place.coordinates, coords)) {
+      if (place && !hasSignificantChange(place.coordinates, coords)) {
+        saved = false;
         publish('ready');
         return;
       }
@@ -98,8 +98,7 @@ export function usePosition() {
       writes = writes.then(() => AsyncStorage.setItem(LAST_LOCATION, value)).catch(() => {});
     };
     async function watch(id: number) {
-      if (watching || subscription || Platform.OS === 'web') return;
-      watching = true;
+      if (subscription || Platform.OS === 'web') return;
       try {
         const token = await Location.watchPositionAsync({
           accuracy: Location.Accuracy.Balanced, distanceInterval: 150, timeInterval: 60_000,
@@ -108,8 +107,6 @@ export function usePosition() {
         else subscription = token;
       } catch {
         // The initial foreground reading remains usable without continuous updates.
-      } finally {
-        watching = false;
       }
     }
     async function acquire(explicit = false) {
@@ -122,9 +119,10 @@ export function usePosition() {
         const permission = await (explicit ? Location.requestForegroundPermissionsAsync() :
           Location.getForegroundPermissionsAsync());
         if (disposed || id !== operation) return;
-        if (!permission.granted && permission.status !== 'granted') return publish('denied');
-        if (!await Location.hasServicesEnabledAsync()) return publish('unavailable');
+        if (!permission.granted && permission.status !== 'granted') return publish(permission.status === 'undetermined' ? 'undetermined' : 'denied');
+        const enabled = await Location.hasServicesEnabledAsync();
         if (disposed || id !== operation) return;
+        if (!enabled) return publish('unavailable');
         const timeout = new Promise<never>((_, reject) => {
           deadline = setTimeout(() => reject(new Error('Location timed out')), 12_000);
         });

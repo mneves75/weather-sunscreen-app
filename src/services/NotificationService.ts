@@ -21,9 +21,27 @@ export async function enableNotifications() {
   return current.granted || (current.canAskAgain && (await Notifications.requestPermissionsAsync()).granted);
 }
 
+// Versions before 1.4 scheduled without a stable ID. Match only exact former app copy.
+async function retireLegacyReminders() {
+  const pending = await Notifications.getAllScheduledNotificationsAsync();
+  for (const { identifier, content } of pending) {
+    if (identifier === REMINDER) continue;
+    const en = content.title === '☀️ Sunscreen Reapplication' &&
+      content.body === "It's time to reapply your sunscreen for continued protection!";
+    const pt = content.title === '☀️ Reaplicar Protetor Solar' &&
+      content.body === 'É hora de reaplicar o protetor solar para manter a proteção!';
+    if (en || pt) await Notifications.cancelScheduledNotificationAsync(identifier);
+  }
+}
+
+let reconciled = false;
 let tail = Promise.resolve();
 export function replaceReminder(deadline: number | undefined, title: string, body: string) {
   const task = tail.then(async () => {
+    if (!reconciled) {
+      await retireLegacyReminders();
+      reconciled = true;
+    }
     await Notifications.cancelScheduledNotificationAsync(REMINDER);
     if (!deadline || deadline <= Date.now()) return;
     const permission = await Notifications.getPermissionsAsync();

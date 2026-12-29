@@ -10,21 +10,33 @@ const INBOX = '@WeatherSunscreen:messages';
 const RULES = '@WeatherSunscreen:alertRules';
 type Inbox = { messages: Message[]; rules: AlertRule[] };
 
+function parseArray<T>(raw: string | null, fallback: T[]): T[] {
+  if (raw === null) return fallback;
+  try {
+    const data = JSON.parse(raw);
+    return Array.isArray(data) ? data : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 async function readInbox(): Promise<Inbox> {
   const [items, alerts] = await Promise.all([AsyncStorage.getItem(INBOX), AsyncStorage.getItem(RULES)]);
-  const messages = items ? JSON.parse(items) : [];
-  const rules = alerts ? JSON.parse(alerts) : defaultRules;
-  if (!Array.isArray(messages) || !Array.isArray(rules)) throw new Error('Invalid inbox');
+  // Leave malformed storage untouched on read. A later user action can rebuild the usable records.
+  const messages = parseArray<Message>(items, []);
+  const rules = parseArray<AlertRule>(alerts, defaultRules).filter(rule => rule?.message &&
+    typeof rule.message.title === 'string' && typeof rule.message.body === 'string' &&
+    Array.isArray(rule.conditions) && rule.conditions.every(condition => condition?.field));
   return {
     messages: messages.filter(m => m && typeof m.id === 'string' && typeof m.title === 'string' &&
-      typeof m.body === 'string' && (!m.expiresAt || m.expiresAt > Date.now())).slice(0, 500),
+      typeof m.body === 'string' && m.timestamp > Date.now() - 30 * 86400000 && (!m.expiresAt || m.expiresAt > Date.now())).slice(0, 500),
     rules,
   };
 }
 
 function useInbox() {
   const { preferences, isLoading } = useSettings();
-  const { source, weatherData, forecast } = useWeather();
+  const { source, weatherData, forecast, position } = useWeather();
   const [inbox, setInbox] = useState<Inbox>();
   const [failed, setFailed] = useState(false);
   const pending = useRef<Promise<Inbox | undefined>>(Promise.resolve(undefined));
@@ -55,7 +67,7 @@ function useInbox() {
 
   useEffect(() => { void mutate(); }, [mutate]);
   useEffect(() => {
-    if (isLoading || source !== 'live' || !weatherData || !(preferences.weatherAlerts || preferences.uvAlerts)) return;
+    if (isLoading || (position.saved && position.phase === 'requesting') || source !== 'live' || !weatherData || !(preferences.weatherAlerts || preferences.uvAlerts)) return;
     const rain = forecast?.days[0]?.precipitation.probability;
     void mutate(current => {
       const alerts = evaluateAlerts(current.rules, weatherData, rain, preferences, current.messages);
@@ -63,13 +75,13 @@ function useInbox() {
         rules: alerts.rules, messages: [...alerts.messages, ...current.messages].slice(0, 500),
       } : current;
     });
-  }, [source, weatherData, forecast, preferences, isLoading, mutate]);
+  }, [source, weatherData, forecast, position.saved, position.phase, preferences, isLoading, mutate]);
 
   const messages = inbox?.messages ?? [];
   const unreadCount = messages.filter(m => !m.isRead).length;
   useEffect(() => {
-    if (inbox && preferences.notificationsEnabled) void updateBadge(unreadCount).catch(() => {});
-  }, [!!inbox, preferences.notificationsEnabled, unreadCount]);
+    if (inbox && !isLoading) void updateBadge(preferences.notificationsEnabled ? unreadCount : 0).catch(() => {});
+  }, [!!inbox, isLoading, preferences.notificationsEnabled, unreadCount]);
 
   const markAsRead = useCallback((ids: string[]) => mutate(before => {
     const selected = new Set(ids);

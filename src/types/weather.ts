@@ -26,13 +26,13 @@ export interface WeatherData {
   location: Location;
   current: {
     temperature: number;
-    feelsLike: number;
-    humidity: number;
-    pressure: number;
-    windSpeed: number;
-    windDirection: number;
-    visibility: number;
-    cloudCover: number;
+    feelsLike?: number;
+    humidity?: number;
+    pressure?: number;
+    windSpeed?: number;
+    windDirection?: number;
+    visibility?: number;
+    cloudCover?: number;
     condition: WeatherCondition;
     timestamp: number;
   };
@@ -117,13 +117,13 @@ export interface WeatherUnits {
 // Open-Meteo API Response Types
 export interface OpenMeteoCurrentWeather {
   temperature_2m: number;
-  relative_humidity_2m: number;
-  apparent_temperature: number;
-  pressure_msl: number;
-  wind_speed_10m: number;
-  wind_direction_10m: number;
-  visibility: number;
-  cloud_cover: number;
+  relative_humidity_2m: number | null;
+  apparent_temperature: number | null;
+  pressure_msl: number | null;
+  wind_speed_10m: number | null;
+  wind_direction_10m: number | null;
+  visibility: number | null;
+  cloud_cover: number | null;
   weather_code: number;
   is_day: 1 | 0;
   time: string;

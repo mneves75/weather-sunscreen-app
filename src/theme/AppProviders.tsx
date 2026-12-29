@@ -4,7 +4,7 @@
  */
 
 import { MessagesProvider } from '@/src/context/MessagesContext';
-import { SettingsProvider } from '@/src/context/SettingsContext';
+import { SettingsProvider, useSettings } from '@/src/context/SettingsContext';
 import { SunscreenProvider } from '@/src/context/SunscreenContext';
 import { WeatherProvider } from '@/src/context/WeatherContext';
 import i18n from '@/src/i18n';
@@ -17,6 +17,11 @@ interface AppProvidersProps {
   children: React.ReactNode;
 }
 
+function Restored({ children }: AppProvidersProps) {
+  const { isLoading } = useSettings();
+  return isLoading ? null : children;
+}
+
 export function AppProviders({ children }: AppProvidersProps) {
   return (
     <I18nextProvider i18n={i18n}>
@@ -25,7 +30,7 @@ export function AppProviders({ children }: AppProvidersProps) {
           <WeatherProvider>
             <MessagesProvider>
               <SunscreenProvider>
-                <GlassEffectProvider>{children}</GlassEffectProvider>
+                <GlassEffectProvider><Restored>{children}</Restored></GlassEffectProvider>
               </SunscreenProvider>
             </MessagesProvider>
           </WeatherProvider>

@@ -7,22 +7,27 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { Action, Card, Copy, Screen, s } from '@/src/components/ui/Layout';
 import { useMessages } from '@/src/context/MessagesContext';
 import { useColors } from '@/src/theme/theme';
-import type { MessageCategory } from '@/src/types';
+import type { MessageCategory, MessageSeverity } from '@/src/types';
 
 export default function Messages() {
   const { t, i18n } = useTranslation();
   const colors = useColors();
   const router = useRouter();
-  const { messages, failed, ready, markAsRead, deleteMessages, retry } = useMessages();
+  const { messages, unreadCount, failed, ready, markAsRead, deleteMessages, retry } = useMessages();
   const [filter, setFilter] = useState<MessageCategory | 'all'>('all');
+  const [severity, setSeverity] = useState<MessageSeverity>();
   const [unread, setUnread] = useState(false);
   const [query, setQuery] = useState('');
   const [ids, setIds] = useState<string[] | null>(null);
   const [confirm, setConfirm] = useState<string[]>();
   const choices = [['all', 'all'], ['weather-alert', 'weather'], ['uv-alert', 'uv'], ['system', 'system'], ['info', 'info']] as const;
+  function resetSelection() {
+    setIds(null);
+    setConfirm(undefined);
+  }
   const visible = messages.filter(item => (filter === 'all' || filter === item.category) &&
-    (!unread || !item.isRead) && (item.title + ' ' + item.body).toLowerCase().includes(query.toLowerCase().trim()));
-  const targets = ids ?? visible.map(item => item.id);
+    (!severity || item.severity === severity) && (!unread || !item.isRead) && (item.title + ' ' + item.body).toLowerCase().includes(query.toLowerCase().trim()));
+  const targets = visible.filter(item => !ids || ids.includes(item.id)).map(item => item.id);
   const toggle = (id: string) => setIds(previous => previous?.includes(id) ?
     previous.filter(item => item !== id) : [...(previous ?? []), id]);
   const panel = <View style={styles.panel}>
@@ -33,18 +38,22 @@ export default function Messages() {
       <Action label={t('settings.title')} onPress={() => router.push('/settings')} />
     </Card>}
     {messages.length > 0 && <>
-      <TextInput value={query} onChangeText={setQuery} accessibilityLabel={t('messages.filters')}
+      <Copy tone="label">{t('ui.counts', { unread: unreadCount, total: messages.length })}</Copy>
+      <TextInput value={query} onChangeText={text => { resetSelection(); setQuery(text); }} accessibilityLabel={t('messages.filters')}
         placeholder={t('messages.filters')} placeholderTextColor={colors.onSurfaceVariant}
         style={[styles.search, { color: colors.onSurface, backgroundColor: colors.surface }]} />
       <View style={s.wrap}>
         {choices.map(([key, label]) => <Action key={key} label={t('messages.categories.' + label)}
-          selected={filter === key} onPress={() => { setFilter(key); setIds(null); }} />)}
-        <Action label={t('ui.unread')} selected={unread} onPress={() => setUnread(!unread)} />
+          selected={filter === key} onPress={() => { setFilter(key); resetSelection(); }} />)}
+        {(['info', 'warning', 'critical'] as const).map(key => <Action key={key}
+          label={t('messages.severity.' + key)} selected={severity === key}
+          onPress={() => { resetSelection(); setSeverity(severity === key ? undefined : key); }} />)}
+        <Action label={t('ui.unread')} selected={unread} onPress={() => { resetSelection(); setUnread(!unread); }} />
       </View>
       {confirm ? <Card>
         <Copy>{t('messages.actions.deleteAllConfirm')} ({confirm.length})</Copy>
         <Action label={t('ui.confirm')} onPress={async () => {
-          await deleteMessages(confirm); setConfirm(undefined); setIds(null);
+          await deleteMessages(confirm.filter(id => targets.includes(id))); setConfirm(undefined); setIds(null);
         }} />
         <Action label={t('common.cancel')} onPress={() => setConfirm(undefined)} />
       </Card> : <View style={s.wrap}>

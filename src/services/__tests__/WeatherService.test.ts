@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import type { WeatherResponse } from '@/src/types';
 import { startTimer } from '../SunscreenTrackerService';
 import { WeatherService } from '../WeatherService';
@@ -59,6 +59,9 @@ it('shares a flight and joins the matching calendar day in the observation zone'
   await service.load({ ...a, city: 'New label' });
   expect(fetchMock).toHaveBeenCalledTimes(1);
   expect(data?.weather.location.city).toBeUndefined();
+  expect(Object.isFrozen(data?.weather.current)).toBe(true);
+  expect(Object.isFrozen(data?.days[0].temperature)).toBe(true);
+  expect(Object.isFrozen(a.coordinates)).toBe(false);
   await service.load(a, true);
   service.clearCache();
   await service.load(a);
@@ -100,6 +103,9 @@ it('distinguishes no UV from zero including partial hourly and daily products', 
     expect(data?.weather.uvIndex?.value).toBe(uv === 0 ? 0 : undefined);
     expect(data?.days[0].uvIndex?.max).toBe(uv === 0 ? 0 : undefined);
   }
+  fetchMock.mockResolvedValueOnce(response({ ...payload, current: { ...payload.current, pressure_msl: null, visibility: null } }));
+  const partial = await service.load(a, true);
+  expect(partial.data?.weather.current).toMatchObject({ temperature: 20, pressure: undefined, visibility: undefined });
   fetchMock.mockResolvedValueOnce(response({ ...payload, current: { ...payload.current, temperature_2m: NaN } }));
   service.clearCache();
   expect((await service.load(b)).source).toBe('offline');

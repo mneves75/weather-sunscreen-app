@@ -104,12 +104,14 @@ export const UVIndexBar: React.FC<UVIndexBarProps> = ({
             backgroundColor: trackBackground,
           },
         ]}
+        accessible
+        accessibilityLabel={t('uv.index', 'UV Index')}
         accessibilityRole="progressbar"
         accessibilityValue={{
           min: 0,
           max,
           now: clampedValue,
-          text: t('uv.index', 'UV Index'),
+          text: clampedValue.toFixed(0) + ' · ' + uvLabel,
         }}
         accessibilityHint={t('uv.protection', 'Protection recommended')}
       >

@@ -340,6 +340,43 @@
       "body": "Check your sunscreen label and reapply now."
     }
   },
+  "alertText": {
+    "high": {
+      "title": "High UV",
+      "body": "UV index {{current}}. Seek shade and use SPF {{spf}}+ sunscreen.",
+      "actionLabel": "View recommendations"
+    },
+    "extreme": {
+      "title": "Extreme UV",
+      "body": "UV index {{current}}. Avoid direct sunlight and use SPF {{spf}}+ sunscreen.",
+      "actionLabel": "View precautions"
+    },
+    "heat": {
+      "title": "Extreme heat",
+      "body": "It’s {{temperature}}°C. Stay hydrated and avoid direct sun.",
+      "actionLabel": "View weather"
+    },
+    "cold": {
+      "title": "Freezing temperatures",
+      "body": "It’s {{temperature}}°C. Dress warmly and protect exposed skin.",
+      "actionLabel": "View weather"
+    },
+    "rain": {
+      "title": "Rain expected",
+      "body": "{{precipitationProbability}}% chance of rain. Take an umbrella.",
+      "actionLabel": "View forecast"
+    },
+    "wind": {
+      "title": "Strong wind",
+      "body": "Wind speed is {{windSpeed}} km/h. Take care outdoors.",
+      "actionLabel": "View weather"
+    },
+    "fog": {
+      "title": "Poor visibility",
+      "body": "Visibility is {{visibility}} m. Use headlights and slow down.",
+      "actionLabel": "View weather"
+    }
+  },
   "ui": {
     "current": "Current location",
     "now": "Now",
@@ -349,7 +386,8 @@
     "reminder": "Reapplication timer",
     "label": "Follow the label. Reapply at least every two hours and sooner after swimming, sweating or towel drying.",
     "timer": "Timer running",
-    "disabled": "Reminders are off. You can enable them in Settings.",
+    "genericTimer": "No live UV reading. This timer uses a general reminder.",
+    "enableReminder": "Turn on reminders in Settings",
     "webTimer": "On the web, check the timer here.",
     "noNotification": "Notifications unavailable. Check device settings.",
     "saveFailed": "Couldn’t save. Try again.",
@@ -359,7 +397,9 @@
     "missingUV": "No current UV reading. Check again shortly.",
     "offline": "Weather unavailable. Check your connection and try again.",
     "locate": "Use your location for a local forecast and UV readings.",
-    "privacy": "The app sends coordinates to Open-Meteo for the forecast and saves the last place on this device.",
+    "privacy": "Your last location stays on this device. Open-Meteo receives approximate coordinates and may keep logs with your IP address and location for up to 90 days.",
+    "policy": "Privacy policy",
+    "counts": "{{unread}} unread of {{total}}",
     "reminders": "Reapplication reminders",
     "alerts": "Weather alerts",
     "empty": "New alerts appear here when you check the weather. Choose alerts in Settings.",
@@ -387,6 +427,6 @@
     "tap": "See details",
     "show": "Show",
     "inbox": "In-app alerts",
-    "swimming": "Use a 40 min reminder for water activities. Follow the label and reapply after swimming."
+    "swimming": "Use a reminder of 40 min or less for water activities. Follow the label and reapply after swimming."
   }
 }

@@ -43,8 +43,7 @@ const classify = body('src/utils/uv.ts', 'calculateUVLevel');
 // Domain below is finite and nonnegative. The invalid-input exception is outside it.
 const valid = classify.filter(row => !row.includes('throw new RangeError'));
 if (valid.length + 1 !== classify.length) throw new Error('Review UV domain restriction');
-const interval = body('src/services/SunscreenTrackerService.ts', 'startTimer').find(row => row.startsWith('const minutes ='));
-if (!interval) throw new Error('Review interval extraction');
+const interval = body('src/services/SunscreenTrackerService.ts', 'reminderMinutes');
 const tenths = Array.from({ length: 121 }, (_, i) => i).join(' | ');
 const models = {
   UV: [
@@ -54,10 +53,11 @@ const models = {
     'export const consistent = () => classify(observed / 10) === (observed < 25 ? "low" : observed < 55 ? "moderate" : observed < 75 ? "high" : observed < 105 ? "very-high" : "extreme");',
   ],
   Deadline: [
-    'let due = 120;',
-    'export const apply = (uv: 0 | 2 | 3 | 5 | 6 | 7 | 8 | 10 | 11 | 12, isSwimming: boolean) => {',
-    interval, 'due = minutes;', '};',
-    'export const withinBounds = () => due > 0 && due <= 120;',
+    'function minutes(uv: number, humidity: number, isSwimming: boolean): number {', ...interval, '}',
+    'let due = 120;', 'let swimming = false;',
+    'export const apply = (uv: 0 | 2 | 3 | 5 | 6 | 7 | 8 | 10 | 11 | 12, humidity: 0 | 60 | 61 | 80 | 81 | 100, isSwimming: boolean) => {',
+    'swimming = isSwimming;', 'due = minutes(uv, humidity, isSwimming);', '};',
+    'export const withinBounds = () => due >= 30 && due <= (swimming ? 40 : 120);',
   ],
 };
 for (const [name, lines] of Object.entries(models)) {

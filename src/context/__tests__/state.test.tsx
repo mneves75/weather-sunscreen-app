@@ -1,0 +1,185 @@
+import React from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { act, renderHook } from '@testing-library/react-native';
+import * as Location from 'expo-location';
+import * as Notifications from 'expo-notifications';
+import { SettingsProvider, useSettings } from '../SettingsContext';
+import { SunscreenProvider, useSunscreen } from '../SunscreenContext';
+import { MessagesProvider, useMessages } from '../MessagesContext';
+import { usePosition } from '@/src/hooks/useLocation';
+import { useWeather } from '../WeatherContext';
+
+jest.mock('../WeatherContext', () => ({ useWeather: jest.fn() }));
+jest.mock('expo-location', () => ({
+  Accuracy: { Balanced: 3 }, getForegroundPermissionsAsync: jest.fn(), getCurrentPositionAsync: jest.fn(),
+  hasServicesEnabledAsync: jest.fn(), watchPositionAsync: jest.fn(), reverseGeocodeAsync: jest.fn(),
+}));
+jest.mock('expo-notifications', () => ({
+  setNotificationHandler: jest.fn(), getAllScheduledNotificationsAsync: jest.fn(async () => []), setBadgeCountAsync: jest.fn(async () => true),
+  getPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  cancelScheduledNotificationAsync: jest.fn(async () => {}),
+  scheduleNotificationAsync: jest.fn(async () => 'weather-sunscreen.reapply'),
+  SchedulableTriggerInputTypes: { DATE: 'date' },
+}));
+
+const key = '@WeatherSunscreen:settings';
+const observation = {
+  source: 'live', position: { saved: false, phase: 'ready' },
+  weatherData: { current: { condition: { main: 'Clear' }, temperature: 22, cloudCover: 80, humidity: 76, windSpeed: 2, visibility: 5000 },
+    uvIndex: { value: 9, level: 'very-high' } },
+  forecast: { days: [{ precipitation: { probability: 89 } }] },
+};
+
+beforeEach(async () => {
+  jest.clearAllMocks();
+  await AsyncStorage.clear();
+  jest.mocked(useWeather).mockReturnValue(observation as ReturnType<typeof useWeather>);
+  await AsyncStorage.setItem(key, JSON.stringify({ notificationsEnabled: true, weatherAlerts: true, uvAlerts: true }));
+});
+afterEach(() => { jest.restoreAllMocks(); });
+
+it('serializes two edits through a pending hydration and does not publish a failed write', async () => {
+  const { result } = await renderHook(useSettings, { wrapper: SettingsProvider });
+  await act(async () => {
+    await Promise.all([result.current.updatePreference('locale', 'pt-BR'), result.current.updatePreference('temperatureUnit', 'fahrenheit')]);
+  });
+  const saved = JSON.parse((await AsyncStorage.getItem(key))!);
+  expect(saved).toMatchObject({ locale: 'pt-BR', temperatureUnit: 'fahrenheit', notificationsEnabled: true });
+  expect(result.current.preferences).toEqual(saved);
+  jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('full'));
+  await act(async () => { await result.current.updatePreference('locale', 'en'); });
+  expect(result.current.saveFailed).toBe(true);
+  expect(result.current.preferences).toEqual(saved);
+});
+
+it('arms exactly one saved timer, re-localizes it and leaves other notifications alone', async () => {
+  jest.mocked(Notifications.getAllScheduledNotificationsAsync).mockResolvedValueOnce([
+    { identifier: 'earlier', content: { title: '☀️ Reaplicar Protetor Solar',
+      body: 'É hora de reaplicar o protetor solar para manter a proteção!' } },
+    { identifier: 'other', content: { title: 'A different app feature' } },
+  ] as Notifications.NotificationRequest[]);
+  const wrapper = ({ children }: React.PropsWithChildren) =>
+    <SettingsProvider><SunscreenProvider>{children}</SunscreenProvider></SettingsProvider>;
+  const { result } = await renderHook(() => ({ timer: useSunscreen(), settings: useSettings() }), { wrapper });
+  let release!: () => void;
+  const write = new Promise<void>(resolve => { release = resolve; });
+  jest.spyOn(AsyncStorage, 'setItem').mockReturnValueOnce(write);
+  await act(async () => { void result.current.timer.apply(); });
+  expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+  await act(async () => { release(); await write; });
+  expect(result.current.timer.phase).toBe('armed');
+  const calls = jest.mocked(Notifications.scheduleNotificationAsync).mock.calls;
+  expect(calls).toHaveLength(1);
+  expect(calls[0][0].identifier).toBe('weather-sunscreen.reapply');
+  expect(calls[0][0].trigger).toMatchObject({ date: new Date(result.current.timer.currentApplication!.reapplyAt) });
+  await act(async () => { await result.current.settings.updatePreference('locale', 'pt-BR'); });
+  expect(calls).toHaveLength(2);
+  expect(calls[1][0].content.title).toContain('reaplicar');
+  await act(async () => { await result.current.timer.clear(); });
+  expect(result.current.timer.phase).toBe('idle');
+  expect(calls).toHaveLength(2);
+  expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('earlier');
+  expect(Notifications.cancelScheduledNotificationAsync).not.toHaveBeenCalledWith('other');
+  expect(JSON.parse((await AsyncStorage.getItem('@sunscreen_application'))!).currentApplication).toBeNull();
+});
+
+it('keeps a generic offline timer after restart and lets the due notification fire', async () => {
+  jest.useFakeTimers();
+  try {
+    jest.mocked(useWeather).mockReturnValue({ weatherData: null } as ReturnType<typeof useWeather>);
+    const wrapper = ({ children }: React.PropsWithChildren) =>
+      <SettingsProvider><SunscreenProvider>{children}</SunscreenProvider></SettingsProvider>;
+    const first = await renderHook(useSunscreen, { wrapper });
+    await act(async () => { await first.result.current.apply(); });
+    expect(first.result.current.currentApplication).toMatchObject({ uvIndex: null, reapplicationMinutes: 120 });
+    await first.unmount();
+    const { result } = await renderHook(useSunscreen, { wrapper });
+    expect(result.current.phase).toBe('armed');
+    const prior = jest.mocked(Notifications.cancelScheduledNotificationAsync).mock.calls.length;
+    await act(async () => { await jest.advanceTimersByTimeAsync(120 * 60_000); });
+    expect(result.current.phase).toBe('due');
+    expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledTimes(prior);
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
+it('evaluates real rain and UV once and keeps unread counts consistent across mutations', async () => {
+  const wrapper = ({ children }: React.PropsWithChildren) =>
+    <SettingsProvider><MessagesProvider>{children}</MessagesProvider></SettingsProvider>;
+  const { result, rerender } = await renderHook(useMessages, { wrapper });
+  expect(result.current.unreadCount).toBe(2);
+  expect(result.current.messages.map(m => m.category).sort()).toEqual(['uv-alert', 'weather-alert']);
+  expect(result.current.messages.find(m => m.category === 'weather-alert')?.body).toContain('89%');
+  const ids = result.current.messages.map(item => item.id);
+  await act(async () => { await Promise.all([result.current.markAsRead([ids[0]]), result.current.deleteMessages([ids[1]])]); });
+  jest.mocked(useWeather).mockReturnValue({ ...observation, weatherData: { ...observation.weatherData } } as ReturnType<typeof useWeather>);
+  await rerender(undefined);
+  expect(result.current.messages).toHaveLength(1);
+  expect(result.current.unreadCount).toBe(0);
+  expect(JSON.parse((await AsyncStorage.getItem('@WeatherSunscreen:messages'))!)).toEqual(result.current.messages);
+});
+
+it('does not emit alerts when disabled or stale', async () => {
+  const wrapper = ({ children }: React.PropsWithChildren) =>
+    <SettingsProvider><MessagesProvider>{children}</MessagesProvider></SettingsProvider>;
+  jest.mocked(useWeather).mockReturnValue({ ...observation, source: 'stale' } as ReturnType<typeof useWeather>);
+  const first = await renderHook(useMessages, { wrapper });
+  expect(first.result.current.ready).toBe(true);
+  expect(first.result.current.messages).toEqual([]);
+  await first.unmount();
+  jest.mocked(useWeather).mockReturnValue({ ...observation, position: { saved: true, phase: 'requesting' } } as ReturnType<typeof useWeather>);
+  const restoring = await renderHook(useMessages, { wrapper });
+  expect(restoring.result.current.messages).toEqual([]);
+  await restoring.unmount();
+  await AsyncStorage.setItem(key, '{}');
+  jest.mocked(useWeather).mockReturnValue(observation as ReturnType<typeof useWeather>);
+  const second = await renderHook(useMessages, { wrapper });
+  expect(second.result.current.ready).toBe(true);
+  expect(second.result.current.messages).toEqual([]);
+});
+
+it('keeps the original coordinates and city for a stationary fix after restoration', async () => {
+  const coords = { latitude: 1, longitude: 20 };
+  await AsyncStorage.setItem('@WeatherSunscreen:lastLocation', JSON.stringify({ coords, details: { city: 'A' } }));
+  jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue({ granted: true } as Location.PermissionResponse);
+  jest.mocked(Location.hasServicesEnabledAsync).mockResolvedValue(true);
+  jest.mocked(Location.getCurrentPositionAsync).mockResolvedValue({ coords: { ...coords, latitude: 1.0001 } } as Location.LocationObject);
+  jest.mocked(Location.watchPositionAsync).mockResolvedValueOnce({ remove: jest.fn() });
+  const { result } = await renderHook(usePosition);
+  expect(result.current).toMatchObject({ saved: false, phase: 'ready', place: { city: 'A', coordinates: coords } });
+  expect(Location.reverseGeocodeAsync).not.toHaveBeenCalled();
+});
+
+it('removes a watcher that arrived after unmount and rejects stale geocodes', async () => {
+  const fix = (latitude: number) => ({ coords: { latitude, longitude: 20 } }) as Location.LocationObject;
+  jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue({ granted: true } as Location.PermissionResponse);
+  jest.mocked(Location.hasServicesEnabledAsync).mockResolvedValue(true);
+  jest.mocked(Location.getCurrentPositionAsync).mockResolvedValue(fix(1));
+  let finish!: (value: Location.LocationSubscription) => void;
+  let first!: (value: Location.LocationGeocodedAddress[]) => void;
+  jest.mocked(Location.reverseGeocodeAsync).mockImplementationOnce(() => new Promise(resolve => { first = resolve; }))
+    .mockResolvedValueOnce([{ city: 'B' } as Location.LocationGeocodedAddress]);
+  jest.mocked(Location.watchPositionAsync).mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+  const { result, unmount } = await renderHook(usePosition);
+  const listener = jest.mocked(Location.watchPositionAsync).mock.calls[0][1];
+  await act(async () => { listener(fix(2)); });
+  await act(async () => { first([{ city: 'A' } as Location.LocationGeocodedAddress]); });
+  expect(result.current.place?.city).toBe('B');
+  expect(result.current.place?.coordinates.latitude).toBe(2);
+  await unmount();
+  const remove = jest.fn();
+  await act(async () => { finish({ remove }); });
+  expect(remove).toHaveBeenCalledTimes(1);
+});
+
+it('does not automatically reenter GPS acquisition after a failed attempt', async () => {
+  jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue({ granted: true } as Location.PermissionResponse);
+  jest.mocked(Location.hasServicesEnabledAsync).mockResolvedValue(true);
+  jest.mocked(Location.getCurrentPositionAsync).mockRejectedValue(new Error('GPS unavailable'));
+  const { result, rerender } = await renderHook(usePosition);
+  await rerender(undefined);
+  expect(result.current.phase).toBe('unavailable');
+  expect(Location.getCurrentPositionAsync).toHaveBeenCalledTimes(1);
+  expect(Location.watchPositionAsync).not.toHaveBeenCalled();
+});

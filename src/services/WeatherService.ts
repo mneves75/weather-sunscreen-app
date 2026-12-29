@@ -13,6 +13,14 @@ export function locationKey({ latitude, longitude }: Coordinates) {
   return latitude + ',' + longitude;
 }
 
+// Freeze the new, privately owned snapshot once. Cache hits share the same tree without cloning.
+function immutable<T extends object>(value: T): T {
+  for (const item of Object.values(value)) {
+    if (item && typeof item === 'object' && !Object.isFrozen(item)) immutable(item);
+  }
+  return Object.freeze(value);
+}
+
 // One active location, one in-flight request, one completed snapshot. Never cache a fallback.
 export class WeatherService {
   private flight?: Flight;
@@ -47,7 +55,7 @@ export class WeatherService {
     const controller = new AbortController();
     const result = fetchWeather(location.coordinates, controller.signal)
       .then((payload): Snapshot => {
-        const data = mapWeather(payload, { coordinates: location.coordinates, timezone: payload.timezone });
+        const data = immutable(mapWeather(payload, { coordinates: { latitude, longitude }, timezone: payload.timezone }));
         if (!controller.signal.aborted) this.last = { key, at: Date.now(), data };
         return { source: 'live', data };
       })

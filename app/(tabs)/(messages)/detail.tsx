@@ -16,7 +16,7 @@ export default function MessageDetail() {
     if (item && !item.isRead) void markAsRead([item.id]);
   }, [item, markAsRead]);
   const target = item?.actionUrl;
-  return <Screen title={t('messages.detail')} back>
+  return <Screen title={t('messages.detail.title')} back>
     <Card>
       {failed && <Copy>{t('ui.saveFailed')}</Copy>}
       {item ? <>

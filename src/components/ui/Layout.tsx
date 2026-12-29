@@ -54,8 +54,8 @@ export function Row({ title, value, to, icon: Icon }: {
     style={({ pressed }) => [s.row, pressed && s.pressed]}>{content}</Pressable> : <View style={s.row}>{content}</View>;
 }
 
-export function Screen({ title, children, back, weather, extra, list }: PropsWithChildren<{
-  title: string; back?: boolean; weather?: boolean; extra?: ReactNode; list?: boolean;
+export function Screen({ title, children, back, weather, extra, list, fallback }: PropsWithChildren<{
+  title: string; back?: boolean; weather?: boolean; fallback?: ReactNode; extra?: ReactNode; list?: boolean;
 }>) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -74,13 +74,13 @@ export function Screen({ title, children, back, weather, extra, list }: PropsWit
   </View>;
   const blocked = weather && !weatherData && !loading;
   const body = blocked ?
-    <Card style={s.welcome}>
+    <><Card style={s.welcome}>
       <Sun size={48} color={colors.primary} />
       <Copy tone="title">{t(available ? 'ui.offline' : position.phase === 'unavailable' ? 'location.errorMessage' : 'ui.locate')}</Copy>
       {!available && <Copy>{t('ui.privacy')}</Copy>}
       <Action primary label={t(available ? 'common.retry' : 'location.allowLocation')} onPress={retry} icon={available ? RefreshCw : LocateFixed} />
       {permission && <Action label={t('location.openSettings')} onPress={() => void Linking.openSettings()} />}
-    </Card> : children;
+    </Card>{fallback}</> : children;
   const status = weather && (source === 'stale' || position.saved) && <View style={s.status}>
     {source === 'stale' && <Copy>{t('ui.stale')}</Copy>}
     {position.saved && <Row title={t('ui.saved')} value={position.place?.city} />}

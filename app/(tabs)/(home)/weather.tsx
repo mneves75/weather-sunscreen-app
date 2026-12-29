@@ -12,12 +12,12 @@ export default function WeatherScreen() {
   return <Screen title={t('weatherDetails.title')} weather back>
     <Conditions />
     <Card>
-      <Row icon={Thermometer} title={t('weather.feelsLike')} value={c ? getTemperatureWithUnit(c.feelsLike) : '—'} />
-      <Row icon={Droplets} title={t('weather.humidity')} value={c ? c.humidity + '%' : '—'} />
-      <Row icon={Wind} title={t('weather.wind')} value={c ? formatWindSpeed(c.windSpeed) + ' ' + t(degreesToCardinal(c.windDirection)) : '—'} />
-      <Row icon={Gauge} title={t('weather.pressure')} value={c ? formatPressure(c.pressure) : '—'} />
-      <Row icon={Eye} title={t('weather.visibility')} value={c ? formatVisibility(c.visibility, speedUnit === 'mph' ? 'imperial' : 'metric') : '—'} />
-      <Row icon={Cloud} title={t('weather.cloudCover')} value={c ? c.cloudCover + '%' : '—'} />
+      <Row icon={Thermometer} title={t('weather.feelsLike')} value={c?.feelsLike != null ? getTemperatureWithUnit(c.feelsLike) : '—'} />
+      <Row icon={Droplets} title={t('weather.humidity')} value={c?.humidity != null ? c.humidity + '%' : '—'} />
+      <Row icon={Wind} title={t('weather.wind')} value={c?.windSpeed != null ? formatWindSpeed(c.windSpeed) + (c.windDirection == null ? '' : ' ' + t(degreesToCardinal(c.windDirection))) : '—'} />
+      <Row icon={Gauge} title={t('weather.pressure')} value={c?.pressure != null ? formatPressure(c.pressure) : '—'} />
+      <Row icon={Eye} title={t('weather.visibility')} value={c?.visibility != null ? formatVisibility(c.visibility, speedUnit === 'mph' ? 'imperial' : 'metric') : '—'} />
+      <Row icon={Cloud} title={t('weather.cloudCover')} value={c?.cloudCover != null ? c.cloudCover + '%' : '—'} />
     </Card>
   </Screen>;
 }

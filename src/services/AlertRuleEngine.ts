@@ -1,121 +1,27 @@
 import type { AlertRule, AlertRuleCondition, Message, UserPreferences, WeatherData } from '@/src/types';
 import { getSPFRecommendation } from '@/src/utils/uv';
 
-const defaults: Omit<AlertRule, 'id'>[] = [
-  {
-    name: 'High UV Alert',
-    type: 'uv',
-    enabled: true,
-    conditions: [
-      { field: 'current', operator: 'gte', value: 8 },
-    ],
-    message: {
-      title: 'High UV Alert',
-      body: 'UV index is {{current}}. {{riskLevel}}. Apply SPF {{spf}}+ sunscreen.',
-      severity: 'warning',
-      actionLabel: 'View Recommendations',
-      actionUrl: '/uv',
-    },
-    cooldownMinutes: 180,
-  },
-  {
-    name: 'Extreme UV Alert',
-    type: 'uv',
-    enabled: true,
-    conditions: [
-      { field: 'current', operator: 'gte', value: 11 },
-    ],
-    message: {
-      title: 'Extreme UV Alert',
-      body: 'UV index is {{current}} - EXTREME. Avoid sun exposure. Apply SPF 50+ and reapply every 2 hours.',
-      severity: 'critical',
-      actionLabel: 'View Safety Tips',
-      actionUrl: '/uv',
-    },
-    cooldownMinutes: 120,
-  },
-  {
-    name: 'High Temperature Warning',
-    type: 'weather',
-    enabled: true,
-    conditions: [
-      { field: 'temperature', operator: 'gte', value: 35 },
-    ],
-    message: {
-      title: 'Extreme Heat Warning',
-      body: 'Temperature is {{temperature}}°C. Stay hydrated and avoid direct sun exposure.',
-      severity: 'warning',
-      actionLabel: 'View Weather',
-      actionUrl: '/weather',
-    },
-    cooldownMinutes: 240,
-  },
-  {
-    name: 'Freezing Temperature Warning',
-    type: 'weather',
-    enabled: true,
-    conditions: [
-      { field: 'temperature', operator: 'lte', value: 0 },
-    ],
-    message: {
-      title: 'Freezing Temperature Alert',
-      body: 'Temperature is {{temperature}}°C. Protect exposed skin and dress warmly.',
-      severity: 'warning',
-      actionLabel: 'View Weather',
-      actionUrl: '/weather',
-    },
-    cooldownMinutes: 240,
-  },
-  {
-    name: 'Rain Alert',
-    type: 'weather',
-    enabled: true,
-    conditions: [
-      { field: 'precipitationProbability', operator: 'gte', value: 70 },
-    ],
-    message: {
-      title: 'Rain Expected',
-      body: '{{precipitationProbability}}% chance of rain. Don\'t forget your umbrella!',
-      severity: 'info',
-      actionLabel: 'View Forecast',
-      actionUrl: '/forecast',
-    },
-    cooldownMinutes: 360,
-  },
-  {
-    name: 'High Wind Warning',
-    type: 'weather',
-    enabled: true,
-    conditions: [
-      { field: 'windSpeed', operator: 'gte', value: 50 },
-    ],
-    message: {
-      title: 'High Wind Warning',
-      body: 'Wind speed is {{windSpeed}} km/h. Be cautious outdoors.',
-      severity: 'warning',
-      actionLabel: 'View Details',
-      actionUrl: '/weather',
-    },
-    cooldownMinutes: 180,
-    },
-  {
-    name: 'Poor Visibility Warning',
-    type: 'weather',
-    enabled: true,
-    conditions: [
-      { field: 'visibility', operator: 'lt', value: 1000 },
-    ],
-    message: {
-      title: 'Poor Visibility',
-      body: 'Visibility is {{visibility}}m. Drive carefully and use headlights.',
-      severity: 'warning',
-      actionLabel: 'View Weather',
-      actionUrl: '/weather',
-    },
-    cooldownMinutes: 180,
-  },
-];
-export const defaultRules = defaults.map((rule, index) => ({ ...rule, id: 'weather-' + index }));
+import en from '@/src/i18n/en.json';
+import pt from '@/src/i18n/pt-BR.json';
+
+// Names are persisted in pre-1.4 rule sets. Keep them stable across language changes.
+const definitions = [
+  ['high', 'High UV Alert', 'current', 'gte', 8, 'warning', '/uv', 180],
+  ['extreme', 'Extreme UV Alert', 'current', 'gte', 11, 'critical', '/uv', 120],
+  ['heat', 'High Temperature Warning', 'temperature', 'gte', 35, 'warning', '/weather', 240],
+  ['cold', 'Freezing Temperature Warning', 'temperature', 'lte', 0, 'warning', '/weather', 240],
+  ['rain', 'Rain Alert', 'precipitationProbability', 'gte', 70, 'info', '/forecast', 360],
+  ['wind', 'High Wind Warning', 'windSpeed', 'gte', 50, 'warning', '/weather', 180],
+  ['fog', 'Poor Visibility Warning', 'visibility', 'lt', 1000, 'warning', '/weather', 180],
+] as const;
+
+export const defaultRules: AlertRule[] = definitions.map(
+  ([key, name, field, operator, value, severity, actionUrl, cooldownMinutes], index) => ({
+    name, id: 'weather-' + index, enabled: true, type: actionUrl === '/uv' ? 'uv' : 'weather',
+    conditions: [{ field, operator, value }], cooldownMinutes,
+    message: { ...en.alertText[key], severity, actionUrl },
+  }),
+);
 
 function matches(condition: AlertRuleCondition, values: Record<string, string | number | undefined>) {
   const actual = values[condition.field];
@@ -150,9 +56,12 @@ export function evaluateAlerts(rules: AlertRule[], weather: WeatherData, rain: n
     const match = (item: AlertRuleCondition) => matches(item, values);
     if (!(rule.conditionLogic === 'or' ? rule.conditions.some(match) : rule.conditions.every(match))) return rule;
 
+    const key = definitions.find(([, name]) => name === rule.name)?.[0];
+    const text = key ? (preferences.locale === 'pt-BR' ? pt : en).alertText[key] : rule.message;
     messages.push({
       ...rule.message, id: rule.id + '-' + now, timestamp: now, isRead: false,
-      title: interpolate(rule.message.title), body: interpolate(rule.message.body),
+      title: interpolate(text.title), body: interpolate(text.body), actionLabel: text.actionLabel,
+      language: preferences.locale, expiresAt: now + 30 * 86400000,
       category: rule.type === 'uv' ? 'uv-alert' : 'weather-alert',
       data: { ruleId: rule.id, ruleName: rule.name, precipitationProbability: rain, uvIndex: uv?.value },
     });

@@ -50,7 +50,7 @@ export function Conditions() {
       <Copy invert tone="label">{position.place?.city || t('ui.current')}{time ? '   ·   ' + time : ''}</Copy>
       <Text adjustsFontSizeToFit numberOfLines={1} style={styles.temp}>{c ? getTemperatureWithUnit(c.temperature) : '—'}</Text>
       <Copy tone="title" invert>{c ? t(c.condition.description) : t('common.loading')}</Copy>
-      <Copy invert tone="label">{c ? t('weatherCard.feelsLike', { value: getTemperatureWithUnit(c.feelsLike) }) : ' '}</Copy>
+      <Copy invert tone="label">{c?.feelsLike != null ? t('weatherCard.feelsLike', { value: getTemperatureWithUnit(c.feelsLike) }) : ' '}</Copy>
       <Copy invert tone="label">{today ? '↑ ' + getTemperatureWithUnit(today.temperature.max) + '     ↓ ' +
         getTemperatureWithUnit(today.temperature.min) : ' '}</Copy>
     </View>

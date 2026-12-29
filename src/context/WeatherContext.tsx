@@ -8,16 +8,17 @@ type Reading = { key: string; busy: boolean; snapshot?: Snapshot };
 function useConditions() {
   const position = usePosition();
   const { place } = position;
-  const key = place ? locationKey(place.coordinates) : '';
+  const point = place?.coordinates;
+  const key = point ? locationKey(point) : '';
   const [reading, setReading] = useState<Reading>();
   const request = useRef(0);
   const refresh = useCallback(async (force = true) => {
-    if (!place) return;
+    if (!point) return;
     const id = ++request.current;
     setReading(previous => ({ key, busy: true, snapshot: previous?.key === key ? previous.snapshot : undefined }));
-    const snapshot = await weatherService.load(place, force);
+    const snapshot = await weatherService.load({ coordinates: point }, force);
     if (id === request.current) setReading({ key, busy: false, snapshot });
-  }, [place, key]);
+  }, [point, key]);
 
   useEffect(() => {
     if (!key) return;
