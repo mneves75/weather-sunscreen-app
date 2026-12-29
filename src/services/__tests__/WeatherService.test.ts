@@ -3,7 +3,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import { usePosition } from '@/src/hooks/useLocation';
 import { useWeather, WeatherProvider } from '@/src/context/WeatherContext';
 import type { WeatherResponse } from '@/src/types';
-import { startTimer } from '../SunscreenTrackerService';
+import { restoreTimer, startTimer } from '../SunscreenTrackerService';
 import { WeatherService, weatherService } from '../WeatherService';
 
 jest.mock('@/src/hooks/useLocation', () => ({ usePosition: jest.fn() }));
@@ -178,6 +178,34 @@ it('joins only the selected local day across year, month, leap and DST boundarie
       expect(data?.weather.uvIndex?.value).toBe(0);
       expect(data?.weather.current.timestamp).toBe(Date.parse(date + 'T12:15Z') - offset * 1000);
     }), { seed: 20261229, numRuns: 100 });
+});
+
+it('never extends a reminder with cloud cover or storage restoration across all 720 baseline combinations', async () => {
+  const { data } = await service.load(a);
+  const weather = data!.weather;
+  const startedAt = 123456;
+  let checked = 0;
+  for (const value of [0, 2, 3, 5, 6, 7, 8, 10, 11, 12]) {
+    for (const isSwimming of [true, false]) {
+      let previous = isSwimming ? 40 : 120;
+      for (const humidity of [0, 60, 61, 80, 81, 100]) {
+        let clearMinutes: number | undefined;
+        for (const cloudCover of [0, 50, 51, 75, 76, 100]) {
+          const state = startTimer({ ...weather, current: { ...weather.current, humidity, cloudCover },
+            uvIndex: { ...weather.uvIndex!, value } }, isSwimming, startedAt);
+          const { reapplicationMinutes, reapplyAt } = state.currentApplication!;
+          clearMinutes ??= reapplicationMinutes;
+          if (reapplicationMinutes !== clearMinutes || reapplicationMinutes < 30 || reapplicationMinutes > previous ||
+              restoreTimer(JSON.stringify(state), startedAt + 1).currentApplication?.reapplyAt !== reapplyAt) {
+            throw new Error(JSON.stringify({ value, humidity, cloudCover, isSwimming, state, clearMinutes, previous }));
+          }
+          previous = reapplicationMinutes;
+          checked++;
+        }
+      }
+    }
+  }
+  expect(checked).toBe(720);
 });
 
 it('keeps the displayed integer, alert category and reminder deadline consistent', async () => {

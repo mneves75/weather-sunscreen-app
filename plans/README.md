@@ -1,15 +1,15 @@
 # Implementation order for Weather Sunscreen
 
-Prepared at `896b3c8` on 29 December 2026. The current phase covers diagnosis and design. Code changes require the requested approval after reviewing the [traces](verification.md). The [status record](../tests.json) distinguishes measured outcomes from goals.
+Prepared at `896b3c8` on 29 December 2026. Marcus approved implementation after seeing the [traces](verification.md). Read the [candidate checks and negative controls](acceptance.md) and [status record](../tests.json) alongside the historical plans.
 
 These four plans prioritize observable failures. Compare the saved location, recorded requests, exact values returned by the mapper, drawn controls and pending notification list. A faster response is useful only when they agree.
 
 | Order | Scope and verification | Status | Effort | Prerequisite |
 | --- | --- | --- | --- | --- |
-| 1 | [Restore a reproducible baseline and map regressions](001-baseline.md) | Failure reproduced | Medium | Approval |
-| 2 | [Correct readings and reminders](002-readings.md) | Calculation failures reproduced | Medium | Reproducible install and failing replays |
-| 3 | [Make the newest position win and cut transfer](003-refresh.md) | Race reproduced, query experiment only | Medium | Data contract in step 2 |
-| 4 | [Restore visible, stable screens and verify release](004-interface.md) | Break UI findings open | Large | Reliable state transitions and fixtures |
+| 1 | [Restore a reproducible baseline and map regressions](001-baseline.md) | Baseline recorded | Medium | Approval received |
+| 2 | [Correct readings and reminders](002-readings.md) | Implementation and property checks | Medium | Reproducible install and failing replays |
+| 3 | [Make the newest position win and cut transfer](003-refresh.md) | Implementation and matched wire checks | Medium | Data contract in step 2 |
+| 4 | [Restore visible, stable screens and verify release](004-interface.md) | Browser and device acceptance | Large | Reliable state transitions and fixtures |
 
 For each change, fetch origin and check the relevant paths with `git diff 896b3c8..HEAD -- <paths>`. Reconcile any drift before reusing the line numbers. Use conventional commits on the working branch and submit a reviewable change for each verified unit. Keep the performance inputs and the failure controls fixed. Record the measured result, including rejections. The [hillclimb workflow](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md) requires a green regression check before accepting a change.
 

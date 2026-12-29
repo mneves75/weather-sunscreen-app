@@ -82,11 +82,14 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
   if (slow) await client.send('Network.emulateNetworkConditions', { offline: false, latency: 150,
     downloadThroughput: 200000, uploadThroughput: 93750, connectionType: 'cellular3g' });
   const stats = { path, width, scenario, receivedBytes: 0, requestHeaderEstimateBytes: 0, hits: 0, weatherCalls: 0,
-    errors: [], assets: [] };
+    errors: [], injectedFailures: [], assets: [] };
   const files = new Map();
   page.on('pageerror', error => stats.errors.push(String(error).slice(0, 250)));
   page.on('console', message => {
-    if (message.type() === 'error') stats.errors.push(message.text().slice(0, 220));
+    if (message.type() !== 'error') return;
+    const injected = scenario === 'offline' && message.location().url.startsWith('https://api.open-meteo.com/') &&
+      message.text().includes('ERR_INTERNET_DISCONNECTED');
+    (injected ? stats.injectedFailures : stats.errors).push(message.text().slice(0, 220));
   });
   client.on('Network.requestWillBeSent', ({ requestId, request }) => {
     if (!request.url.startsWith('http')) return;
@@ -135,7 +138,13 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
   await page.waitForTimeout(fast ? 150 : 850);
   Object.assign(stats, await page.evaluate(() => ({
     ...window.probe, fcp: Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0),
-    overflow: document.documentElement.scrollWidth - innerWidth, body: document.body.innerText.slice(0, 480),
+    overflow: document.documentElement.scrollWidth - innerWidth, body: document.body.innerText.slice(0, 1600),
+    controls: [...document.querySelectorAll('[role="button"],[role="link"],[role="switch"],[role="tab"]')].flatMap(node => {
+      const r = node.getBoundingClientRect();
+      if (!r.width || !r.height || node.closest('[aria-hidden="true"]')) return [];
+      return [{ label: (node.getAttribute('aria-label') || node.innerText || '').slice(0, 64),
+        rect: [r.x, r.y, r.width, r.height].map(n => Math.round(n)) }];
+    }),
     transparent: [...document.querySelectorAll('[role="button"],[role="link"]')].filter(node => {
       for (let el = node; el; el = el.parentElement) if (Number(getComputedStyle(el).opacity) === 0) return true;
       return false;
@@ -150,6 +159,15 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
     report.failures.push([width, path, scenario, 'load']);
   if (path === '/' && ['normal', 'early'].includes(scenario) && (!stats.body.includes('20°C') || stats.weatherCalls !== 1))
     report.failures.push([width, path, scenario, 'reading']);
+  if (path === '/' && ['denied','offline','missing'].includes(scenario)) {
+    const expected = { denied: 'Allow Location', offline: 'Weather unavailable', missing: 'No current UV reading' };
+    if (!stats.body.includes(expected[scenario]) || !stats.body.includes('Apply Sunscreen') ||
+        stats.body.includes('SPF 50+') || (scenario === 'denied' && stats.weatherCalls !== 0))
+      report.failures.push([width, path, scenario, 'fallback']);
+  }
+  if (path === '/' && scenario === 'stress' && (!stats.body.includes('-19°C') || !stats.body.includes('Low')))
+    report.failures.push([width, path, scenario, 'classification']);
+  if (stats.body.includes('returned an object') || stats.body.includes('NaN')) report.failures.push([width, path, scenario, 'invalid text']);
   report.cold.push(structuredClone(stats));
   return { context, page, client, stats };
 }
@@ -168,16 +186,16 @@ async function act(page, name, click, after = 1100) {
 
 async function navigate(profile) {
   const { context, page, stats } = await open('/', profile, 'early');
-  const exact = label => page.getByText(label, { exact: true }).first().click();
+  const exact = label => page.getByText(label, { exact: true }).filter({ visible: true }).first().click();
   const button = label => page.getByRole('button', { name: label, exact: true }).first().click();
   try {
     for (const label of ["Details", 'UV & SPF', '10-day forecast']) {
       await act(page, label, () => exact(label));
       await act(page, 'Back', () => button('Back'));
     }
-    await act(page, 'Apply', () => exact('Apply Sunscreen'));
-    await act(page, 'Reapply', () => exact('Reapply Now'));
-    await act(page, 'Clear', () => exact('Clear'));
+    await act(page, 'Apply', () => button('Apply Sunscreen'));
+    await act(page, 'Reapply', () => button('Reapply Now'));
+    await act(page, 'Clear', () => button('Clear'));
     await act(page, 'Settings', () => exact('Settings'));
     await act(page, 'Fahrenheit', () => exact('°F'));
     await act(page, 'Home', () => exact('Home'));
@@ -192,8 +210,8 @@ async function navigate(profile) {
   finally { await context.close(); }
 }
 
-async function memory() {
-  const { context, page, client } = await open('/', profiles[0], 'normal', false);
+async function memory(profile) {
+  const { context, page, client } = await open('/', profile, 'normal', false);
   await client.send('Performance.enable');
   try {
     for (let i = 0; i <= 20; ++i) {
@@ -204,7 +222,7 @@ async function memory() {
         await client.send('HeapProfiler.collectGarbage');
         const heap = await client.send('Runtime.getHeapUsage');
         const dom = await client.send('Memory.getDOMCounters');
-        report.memory.push({ cycles: i, bytes: heap.usedSize, ...dom });
+        report.memory.push({ width: profile[0], cycles: i, bytes: heap.usedSize, ...dom });
       }
     }
   } finally { await context.close(); }
@@ -226,7 +244,7 @@ try {
   await Promise.all([visit(), visit(), visit()]);
   if (!fast) {
     for (const size of profiles) await navigate(size);
-    await memory();
+    for (const size of profiles) await memory(size);
   }
 } finally {
   writeFileSync(output + '/report.json', JSON.stringify(report, null, 2) + '\n');
