@@ -7,16 +7,17 @@ Marcus approved implementation after reviewing the traces. Production depends on
 - Expo SDK 58.1.5, React Native 0.88.2 and Jest 30.5.2 pass Expo dependency alignment. Both native directories generated from app configuration. Strict TypeScript passes.
 - Replaced four calls with one location-scoped observation. Removed the unreferenced AI and translation clients. No LLM receives a location, reminder, weather observation or skin preference.
 - Added scoped notification replacement, a saved-state commit before showing edits, a single GPS owner and a visible recovery path. Unified decimal UV levels. No UV guidance when the value is missing or stale.
-- Two independent checkers agree on 22 predicates in 13 revised models. TLA-ts also completed 121 UV states and five timer states at de269af. See [the runner](scripts/check-models.mjs). These are bounded checks.
-- A clean install from the final lockfile installed 1,256 packages in 13.43 s. The top-level dependency tree and SDK check both passed. A targeted run at 24b15dd passed eight weather checks including 340 generated examples.
-- A real HTTP comparison including request and response headers and gzip bodies used 3,366 versus 7,307 bytes and 3,365 versus 7,303 bytes in São Paulo. Berlin used 3,096 versus 6,867 bytes. No compared fields differed. These are API bytes, excluding TLS and DNS.
-- The first full run caught an incomplete SVG test double and timer advancement across a single React commit. The first Expo export exited successfully but omitted required SDK 58 document assets. Its blank pages are rejected by the updated checker. The fixes require a fresh build and replay.
-- The first native export produced 5,944,847 iOS and 6,060,335 Android Hermes bytes. CocoaPods completed. Native binaries and browser verification remain open.
-- The [current storefront](https://apps.apple.com/br/app/weather-sunscreen/id6753883444) linked to a domain returning NXDOMAIN. The [updated notice](assets/app_store/common/privacy-policy.md) covers [provider retention](https://open-meteo.com/en/terms). Verify [App Privacy answers](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/) and supported OS versions before submission.
+- TLA-ts and Everystate agree on all 22 predicates in 13 revised finite models. The final reminder model reached 53 distinct states in each checker. The two calculations extracted from TypeScript cover 121 UV and nine deadline states. [The deliberate expiry failure](plans/acceptance.md) still fails in both checkers.
+- A clean install from the npm lockfile restored 1,256 packages in 13.43 s. All direct packages match the selected versions. Twelve have newer releases outside the selected SDK and toolchain combination. See [the exact comparison](tests.json).
+- The three Open-Meteo probes cut HTTP request and response data by 53.92–54.91% with no differences in the compared fields. The sample excludes DNS and TLS. Device-wide traffic remains unmeasured.
+- The first run caught a stale SVG mock and an invalid timer advancement. The first web export omitted the bootstrap script and produced a blank page. The regression check rejected it. The corrected [hosted run](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52607479345/job/162788895420) passed 62 tests across seven suites and 17 smoke visits.
+- At `849fc56` the [browser job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52613010120/job/162807826760) completed 77 visits and 116 actions. In 60 matched cold loads Chrome received 26,564,744 bytes compared with 104,462,694. A small shift remained where a short skeleton became a UV label. The next revision reserves the full row height. See [the review record](docs/handoffs/2026-12-29-1749-spec-axis-review-findings.md).
+- At `6181db2` the measured app source contains 7,406 lines in 72 files, down 69.1%. The cognitive complexity sum is 758 versus 1,642, with a maximum of 27 versus 52 and zero parse errors. Tests, third-party docs and generated files are excluded.
+- The App Store still shows [version 1.0](https://apps.apple.com/br/app/weather-sunscreen/id6753883444). The listed privacy host returned NXDOMAIN. The [proposed policy](assets/app_store/common/privacy-policy.md) covers [provider retention](https://open-meteo.com/en/terms). The App Privacy declaration requires authenticated verification. The new SDK requires iOS 16.4.
 
 ## Recorded baseline
 
-**29 December 2026 · Baseline 896b3c8 · Awaiting the requested pre-edit approval**
+**29 December 2026 · Baseline 896b3c8 · Evidence recorded before approval**
 
 The weather and UV cards can disappear even after the responses succeed. A moving user can get an older location's data. A reminder can be set for 210 minutes. Hold the release until these cases are resolved. Independent review and replay expanded the initial 16 counterexamples to 19. No app source, dependency declarations, tests, CI, store version or production settings have changed.
 
@@ -42,4 +43,4 @@ The weather and UV cards can disappear even after the responses succeed. A movin
 - [Measurements, complexity coverage and exact failing type locations](tests.json)
 - [All cold paths, browser metrics, shifts and interaction target sizes](plans/layout-shifts.json)
 
-The first UI pass exposed failures with late data, a long Portuguese city name, negative temperatures, no position and unavailable external icons. The other four passes wait for those fixes, in the requested order. No 100× improvement or 50% source reduction has been demonstrated.
+The first UI pass exposed late data, a long Brazilian city name, negative temperatures, no position and unavailable external icons. See the candidate results above for the fixes and remaining limits.

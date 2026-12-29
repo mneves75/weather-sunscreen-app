@@ -8,7 +8,7 @@
     "xcode": "27.3",
     "version": "1.2.1"
   },
-  "phase": "implementation",
+  "phase": "qualification",
   "approval": "Approved after baseline traces. Release contingent on verification.",
   "release": "blocked",
   "changes": {
@@ -2663,8 +2663,8 @@
     "runtime100x": "unverified",
     "memory100x": "unverified",
     "tests100x": "unmet",
-    "appBytes50Percent": "unverified",
-    "productionSourceReduction50Percent": "met, preliminary 23952 to 7787 lines at e9b5cd1",
+    "appBytes50Percent": "met on the matched browser sample and three public forecast probes. Full mobile sessions not measured",
+    "productionSourceReduction50Percent": "met for app, src and components excluding tests, 23952 to 7406 physical lines",
     "weatherApiBytes50Percent": "met for three matched live samples"
   },
   "implementation": {
@@ -2772,13 +2772,13 @@
           "name": "Reminder",
           "checker": "tla",
           "status": 0,
-          "states": 52
+          "states": 53
         },
         {
           "name": "Reminder",
           "checker": "everystate",
           "status": 0,
-          "states": 52
+          "states": 53
         },
         {
           "name": "Sources",
@@ -2850,10 +2850,18 @@
           "name": "Deadline",
           "checker": "tla",
           "status": 0,
-          "states": 5
+          "states": 9
         }
       ],
-      "revision": "de269af"
+      "revision": "849fc56",
+      "negativeControl": {
+        "model": "Reminder",
+        "mutation": "Expire discards the pending alert without setting fired",
+        "invariant": "CompletionSchedules",
+        "step": 10,
+        "tlaExit": 12,
+        "everystateExit": 12
+      }
     },
     "cleanInstall": {
       "exit": 0,
@@ -2921,21 +2929,289 @@
       "androidHermesBytes": 6060335
     },
     "latest": {
-      "revision": "24b15dd",
+      "revision": "d4e9aa4",
       "strictTypecheckExit": 0,
-      "weatherService": {
-        "exit": 0,
-        "passed": 8,
-        "skipped": 0,
-        "generatedExamples": 340,
-        "seconds": 3.077
+      "actionlintExit": 0,
+      "sourceCommit": "6181db2",
+      "smoke": {
+        "revision": "c2aec23",
+        "passed": 17
+      },
+      "hosted": {
+        "revision": "849fc56",
+        "url": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52613010120/job/162807826760",
+        "result": "success",
+        "browser": {
+          "revision": "849fc56",
+          "chrome": "159.0.8154.58",
+          "coldVisits": 77,
+          "standardVisits": 68,
+          "clicks": 116,
+          "failed": 0,
+          "shifts": {
+            "standard": 36,
+            "allCold": 43,
+            "interactions": 2,
+            "afterRecentInput": 2,
+            "interactionOrigins": [
+              [
+                390,
+                "Portuguese",
+                1
+              ],
+              [
+                1440,
+                "Portuguese",
+                1
+              ]
+            ]
+          },
+          "minimumObservedTarget": 48,
+          "matched": {
+            "pages": 60,
+            "received": {
+              "before": 104462694,
+              "after": 26564744,
+              "reductionPercent": 74.57
+            },
+            "sumWithHeaderEstimates": {
+              "before": 104736236,
+              "after": 26914044,
+              "reductionPercent": 74.3
+            },
+            "shifts": [
+              66,
+              28
+            ]
+          },
+          "totalReceived": {
+            "before": 118718502,
+            "after": 30221424,
+            "reductionPercent": 74.54
+          },
+          "canonical": [
+            {
+              "path": "/",
+              "bytes": {
+                "before": 1781976,
+                "after": 454316,
+                "reductionPercent": 74.5
+              },
+              "fcpMs": {
+                "before": 7132,
+                "after": 2972,
+                "reductionPercent": 58.33
+              },
+              "lcpMs": {
+                "before": 7136,
+                "after": 2972,
+                "reductionPercent": 58.35
+              },
+              "shifts": [
+                3,
+                1
+              ],
+              "calls": [
+                4,
+                1
+              ]
+            },
+            {
+              "path": "/uv",
+              "bytes": {
+                "before": 2644872,
+                "after": 457552,
+                "reductionPercent": 82.7
+              },
+              "fcpMs": {
+                "before": 7088,
+                "after": 2768,
+                "reductionPercent": 60.95
+              },
+              "lcpMs": {
+                "before": 7848,
+                "after": 2768,
+                "reductionPercent": 64.73
+              },
+              "shifts": [
+                1,
+                0
+              ],
+              "calls": [
+                5,
+                1
+              ]
+            },
+            {
+              "path": "/forecast",
+              "bytes": {
+                "before": 1323206,
+                "after": 455429,
+                "reductionPercent": 65.58
+              },
+              "fcpMs": {
+                "before": 7168,
+                "after": 2804,
+                "reductionPercent": 60.88
+              },
+              "lcpMs": {
+                "before": 7168,
+                "after": 2804,
+                "reductionPercent": 60.88
+              },
+              "shifts": [
+                0,
+                0
+              ],
+              "calls": [
+                0,
+                1
+              ]
+            },
+            {
+              "path": "/weather",
+              "bytes": {
+                "before": 1323206,
+                "after": 455536,
+                "reductionPercent": 65.57
+              },
+              "fcpMs": {
+                "before": 7088,
+                "after": 2768,
+                "reductionPercent": 60.95
+              },
+              "lcpMs": {
+                "before": 7088,
+                "after": 2768,
+                "reductionPercent": 60.95
+              },
+              "shifts": [
+                0,
+                0
+              ],
+              "calls": [
+                0,
+                1
+              ]
+            },
+            {
+              "path": "/settings",
+              "bytes": {
+                "before": 1781976,
+                "after": 456638,
+                "reductionPercent": 74.37
+              },
+              "fcpMs": {
+                "before": 7112,
+                "after": 2780,
+                "reductionPercent": 60.91
+              },
+              "lcpMs": {
+                "before": 7160,
+                "after": 2780,
+                "reductionPercent": 61.17
+              },
+              "shifts": [
+                0,
+                1
+              ],
+              "calls": [
+                4,
+                1
+              ]
+            },
+            {
+              "path": "/site/",
+              "bytes": {
+                "before": 1951058,
+                "after": 47637,
+                "reductionPercent": 97.56
+              },
+              "fcpMs": {
+                "before": 3024,
+                "after": 200,
+                "reductionPercent": 93.39
+              },
+              "lcpMs": {
+                "before": 9876,
+                "after": 200,
+                "reductionPercent": 97.97
+              },
+              "shifts": [
+                1,
+                0
+              ],
+              "calls": [
+                0,
+                0
+              ]
+            }
+          ],
+          "latency": [
+            {
+              "width": 390,
+              "clicks": 40,
+              "medianMs": {
+                "before": 51,
+                "after": 63,
+                "reductionPercent": -23.53
+              },
+              "p95Ms": {
+                "before": 53,
+                "after": 64,
+                "reductionPercent": -20.75
+              },
+              "postGcBytes": {
+                "before": 18846512,
+                "after": 11583372,
+                "reductionPercent": 38.54
+              },
+              "firstWarm": 10520312,
+              "round20": {
+                "width": 390,
+                "cycles": 20,
+                "bytes": 11583372,
+                "documents": 1,
+                "nodes": 510,
+                "jsEventListeners": 281
+              }
+            },
+            {
+              "width": 1440,
+              "clicks": 40,
+              "medianMs": {
+                "before": 51,
+                "after": 63,
+                "reductionPercent": -23.53
+              },
+              "p95Ms": {
+                "before": 53,
+                "after": 68,
+                "reductionPercent": -28.3
+              },
+              "postGcBytes": {
+                "before": 18811112,
+                "after": 11525716,
+                "reductionPercent": 38.73
+              },
+              "firstWarm": 10582984,
+              "round20": {
+                "width": 1440,
+                "cycles": 20,
+                "bytes": 11525716,
+                "documents": 1,
+                "nodes": 510,
+                "jsEventListeners": 281
+              }
+            }
+          ]
+        }
       },
       "pending": [
-        "Jest regressions",
-        "web replay",
-        "revised deadline model",
-        "iOS and Android Release",
-        "store review"
+        "native Release builds and simulator checks",
+        "local warm Jest and cold browser comparison",
+        "independent release acceptance",
+        "store privacy declaration"
       ]
     },
     "release": {
@@ -2946,6 +3222,139 @@
       "appStoreId": "6753883444",
       "privacyPolicyDNS": "NXDOMAIN at 2026-12-29 check",
       "storePrivacyAnswers": "Review provider retention before submitting"
-    }
+    },
+    "complexity": {
+      "revision": "6181db2",
+      "command": "cccc --no-cache --min 0 --exclude '**/__tests__/**' app src",
+      "file_count": 72,
+      "function_count": 431,
+      "parse_error_count": 0,
+      "parse_error_file_count": 0,
+      "cognitive": {
+        "sum": 758,
+        "max": 27,
+        "median": 0,
+        "p90": 5,
+        "p95": 9
+      },
+      "cyclomatic": {
+        "sum": 1242,
+        "max": 27,
+        "median": 1,
+        "p90": 7,
+        "p95": 11
+      },
+      "productionPhysicalLines": 7406,
+      "functionsAboveFive": 34
+    },
+    "dependencies": {
+      "outdatedAsOf": "2026-12-29",
+      "policy": "Keep the Expo SDK 58 compatible combination and matching React Native preset. Newer major toolchains and registry releases differ from this supported matrix.",
+      "direct": [
+        {
+          "name": "@react-native-async-storage/async-storage",
+          "current": "2.2.0",
+          "wanted": "2.2.0",
+          "latest": "3.2.1"
+        },
+        {
+          "name": "@react-native/jest-preset",
+          "current": "0.88.2",
+          "wanted": "0.88.2",
+          "latest": "0.89.1"
+        },
+        {
+          "name": "react",
+          "current": "19.3.0",
+          "wanted": "19.3.0",
+          "latest": "19.3.1"
+        },
+        {
+          "name": "react-dom",
+          "current": "19.3.0",
+          "wanted": "19.3.0",
+          "latest": "19.3.1"
+        },
+        {
+          "name": "react-native",
+          "current": "0.88.2",
+          "wanted": "0.88.2",
+          "latest": "0.89.1"
+        },
+        {
+          "name": "react-native-gesture-handler",
+          "current": "3.3.0",
+          "wanted": "3.3.0",
+          "latest": "3.5.1"
+        },
+        {
+          "name": "react-native-reanimated",
+          "current": "4.7.1",
+          "wanted": "4.7.1",
+          "latest": "4.8.1"
+        },
+        {
+          "name": "react-native-svg",
+          "current": "15.16.0",
+          "wanted": "15.16.0",
+          "latest": "15.16.2"
+        },
+        {
+          "name": "react-native-web",
+          "current": "0.21.4",
+          "wanted": "0.21.4",
+          "latest": "0.22.0"
+        },
+        {
+          "name": "react-native-worklets",
+          "current": "0.13.3",
+          "wanted": "0.13.3",
+          "latest": "0.15.0"
+        },
+        {
+          "name": "react-server-dom-webpack",
+          "current": "19.3.0",
+          "wanted": "19.3.0",
+          "latest": "19.3.1"
+        },
+        {
+          "name": "typescript",
+          "current": "6.0.3",
+          "wanted": "6.0.3",
+          "latest": "7.1.2"
+        }
+      ]
+    },
+    "replays": [
+      {
+        "revision": "7885f12",
+        "result": "two Settings clicks failed on an occluded heading, incomplete memory loop",
+        "run": 52609137709
+      },
+      {
+        "revision": "c2aec23",
+        "run": 52611810099,
+        "visits": 77,
+        "actions": 116,
+        "failures": 0,
+        "shifts": {
+          "standard": 44,
+          "allCold": 51,
+          "afterAction": 6
+        }
+      },
+      {
+        "revision": "849fc56",
+        "run": 52613010120,
+        "visits": 77,
+        "actions": 116,
+        "failures": 0,
+        "shifts": {
+          "standard": 36,
+          "allCold": 43,
+          "afterAction": 2
+        }
+      }
+    ]
   }
 }
