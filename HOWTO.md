@@ -1,241 +1,34 @@
-# How To - Weather Sunscreen App
+# Weather Sunscreen operations
 
-Practical guides for developers working with the Weather Sunscreen App.
+## Local development
 
-## Internationalization (i18n) - v1.2.0
+Start with [Quick start](QUICKSTART.md). The Expo configuration and package version must agree. The iOS store identifier is `com.mneves.weather-suncreen-app`. The spelling matches the public listing. A Java package cannot contain hyphens. The Android configuration uses the historical identifier `com.mneves.weather_sunscreen_app`. Verify Play ownership and signing before any Play submission.
 
-### Using Type-Safe i18n Keys
+Use the installed Expo CLI. Keep generated iOS and Android projects out of Git. First generate them with `npx expo prebuild --no-install`, then run `pod install --project-directory=ios` for local iOS builds. SDK 58 in this checkout generates a minimum iOS deployment target of 16.4. Confirm the audience impact when updating the store.
 
-All weather-related content now uses type-safe i18n keys to prevent typos at compile time:
+## Preflight
 
-```typescript
-import { I18N_KEYS } from '@/src/types/i18n';
-import { useTranslation } from 'react-i18next';
-
-export function MyComponent() {
-  const { t } = useTranslation();
-
-  // Type-safe: TypeScript validates the key at compile time
-  const advisory = getWeatherAdvisory(condition, temp);
-  const advisoryText = t(advisory); // Returns localized string
-
-  const humidity = getHumidityLevel(65);
-  const humidityLabel = t(humidity); // e.g., "Comfortable"
-}
+```sh
+./init.sh install
+npx expo install --check
+./init.sh check
+./init.sh browser
+npm run check:models
+npm run measure:wire
 ```
 
-### Adding New Translations
+The browser replay requires local Chrome. Use TLA-ts 0.0.36 and everystate 0.4.14 for comparison with the recorded checks. Set `TLA_BIN` if the CLI is outside PATH. The model runner rejects missing predicates, tool failures, vacuous state counts and disagreements between checkers. See [model scope](plans/verification.md).
 
-1. **Add key to `src/types/i18n.ts`:**
-```typescript
-export const I18N_KEYS = {
-  weather: {
-    advisories: {
-      thunderstorm: 'weather.advisories.thunderstorm',
-      myNewAdvisory: 'weather.advisories.myNewAdvisory', // NEW
-    }
-  }
-} as const;
+## Device acceptance
 
-export type AdvisoryKey = typeof I18N_KEYS.weather.advisories[keyof typeof I18N_KEYS.weather.advisories];
-```
+1. Build and open a Release binary with clean app storage. Check first launch in light and dark mode, large text, reduced motion and denied location. The user must still be able to start, restore and clear a reminder.
+2. Use a simulated location. Verify the correct local day and time, metric and imperial values, a single refresh and missing UV without a fabricated zero. Move to a second location while the first response is pending.
+3. Enable reminders on the device. Apply, reapply, background and return, then clear. Inspect scheduled alerts and exercise an expired timer. Verify permission denial and unrelated notifications.
+4. Turn off connectivity, restart, inspect the remaining time and reconnect. Check that language, readings and alert counts update without stale data replacing a newer request.
+5. Compare App Store privacy declarations, policy and support links with the actual shipped service. Verify localized copy, screenshots, signing, the next build number and release notes. Check the final revision and independent review before merging, tagging or submitting.
 
-2. **Add translations to `src/i18n/en.json`:**
-```json
-{
-  "weather": {
-    "advisories": {
-      "thunderstorm": "Thunderstorm warning - Seek shelter",
-      "myNewAdvisory": "Your new advisory text"
-    }
-  }
-}
-```
+## Release and recovery
 
-3. **Add Portuguese translation to `src/i18n/pt-BR.json`:**
-```json
-{
-  "weather": {
-    "advisories": {
-      "myNewAdvisory": "Seu novo texto de aviso"
-    }
-  }
-}
-```
+The App Store record is [6753883444](https://apps.apple.com/br/app/weather-sunscreen/id6753883444). Verify the current storefront version, the latest uploaded build and App Store Connect readiness before choosing the next number. A simulator build or an uploaded build does not establish a live release. Verify the released version through the store. If a build has a regression, stop an available phased release and submit a corrected build with a higher number. Preserve stored preferences and timers.
 
-4. **Use the key in utility functions:**
-```typescript
-export function getWeatherAdvisory(...): AdvisoryKey | null {
-  if (myCondition) {
-    return I18N_KEYS.weather.advisories.myNewAdvisory;
-  }
-  return null;
-}
-```
-
-### Testing Translations
-
-Ensure all keys exist in both languages:
-
-```bash
-npm test -- weather.test.ts
-```
-
-Test coverage validates:
-- Key exists in en.json
-- Key exists in pt-BR.json
-- Functions handle edge cases (NaN, Infinity, out-of-range)
-
-## Building for iOS Release - v1.2.0
-
-### Option 1: Metro-Based Bundling (Recommended)
-
-```bash
-# Generate offline JavaScript bundle
-./scripts/build-ios-bundle.sh
-
-# This creates:
-# - ios/main.jsbundle (JavaScript bundle)
-# - ios/main.jsbundle.assets/ (Assets directory)
-
-# Next steps in Xcode:
-# 1. Open ios/weathersunscreenapp.xcworkspace
-# 2. Connect iPhone
-# 3. Select iPhone as build destination
-# 4. Press ⌘R to build and run
-```
-
-### Option 2: Expo Export Method (Alternative)
-
-```bash
-# Use Expo's official export for better Expo Router compatibility
-./scripts/build-ios-bundle-expo.sh
-
-# Output:
-# - ios/dist/ (Complete export)
-# - ios/main.jsbundle (Copied for Xcode)
-# - ios/main.jsbundle.assets/ (Assets)
-```
-
-### Option 3: Xcode Run Script Phase (CI/CD)
-
-Add to Xcode build phases for automatic bundling:
-
-1. Target → Build Phases
-2. Click "+" → New Run Script Phase
-3. Set shell script to: `${SRCROOT}/../scripts/xcode-bundle-react-native.sh`
-
-This automatically bundles on every Xcode build (only if bundle doesn't exist).
-
-## Input Validation in Utilities
-
-All utility functions now validate inputs and handle edge cases gracefully:
-
-```typescript
-import { getHumidityLevel, getWindDescription, degreesToCardinal } from '@/src/utils';
-
-// All of these work safely without throwing:
-getHumidityLevel(NaN);        // Returns 'comfortable' (safe default)
-getHumidityLevel(Infinity);   // Returns 'comfortable' (safe default)
-getHumidityLevel(150);        // Clamps to 'veryHumid' (100 max)
-getHumidityLevel(-10);        // Clamps to 'veryDry' (0 min)
-
-getWindDescription(NaN);      // Returns 'calm' (safe default)
-getWindDescription(-50);      // Returns 'calm' (safe default)
-
-degreesToCardinal(NaN);       // Returns 'N' (safe default)
-degreesToCardinal(380);       // Normalizes to 20° → 'NNE'
-degreesToCardinal(-10);       // Normalizes to 350° → 'N'
-```
-
-Invalid inputs log a console warning in development for debugging:
-```
-⚠️ getHumidityLevel: Invalid humidity value 150, using comfortable default
-```
-
-## Running Tests
-
-### Unit Tests
-```bash
-# Run all tests
-npm test
-
-# Run specific test suite
-npm test -- weather.test.ts
-
-# Watch mode (auto-rerun on changes)
-npm test -- --watch
-
-# Coverage report
-npm test -- --coverage
-```
-
-### Test Coverage
-Current v1.2.0 coverage:
-- ✅ 31 comprehensive weather utility tests
-- ✅ Boundary conditions (0-100 humidity, 0-360 degrees, etc.)
-- ✅ Edge cases (NaN, Infinity, negative values)
-- ✅ Translation file validation (both languages)
-- ✅ 100% pass rate
-
-## Debugging i18n Issues
-
-### Key Not Found
-Error: `key 'weather.advisory.thunderstorm' returned an object instead of string`
-
-**Solution:** Check `src/i18n/en.json` and `src/i18n/pt-BR.json` - keys should have string values, not nested objects.
-
-### Missing Translations
-If a key exists in en.json but not pt-BR.json, tests will fail.
-
-**Solution:** Run `npm test -- weather.test.ts` to see which translations are missing.
-
-### Type Safety Errors
-TypeScript error: `Argument of type 'string' is not assignable to parameter of type 'AdvisoryKey'`
-
-**Solution:** Import from `I18N_KEYS` constant:
-```typescript
-// ✅ Correct
-const key = I18N_KEYS.weather.advisories.thunderstorm;
-
-// ❌ Wrong
-const key = 'weather.advisories.thunderstorm';
-```
-
-## Metro Configuration
-
-The `metro.config.js` enables offline bundling for:
-- Release builds without Metro dev server
-- CI/CD pipelines (EAS Build, GitHub Actions, etc.)
-- Xcode run script phases
-- Bundle size analysis
-
-No configuration needed - it's automatically used by `expo run:ios:release` and build scripts.
-
-## Common Commands
-
-```bash
-# Development
-bun start                      # Start Expo dev server
-bun run ios                    # Run on iOS simulator
-bun run android                # Run on Android emulator
-
-# Building
-./scripts/build-ios-bundle.sh  # Create offline iOS bundle
-bun run ios:release            # Release build with bundling
-
-# Testing
-npm test                       # Run all tests
-npm test -- --watch           # Watch mode
-
-# Version Management
-bun run sync-versions          # Sync version from CHANGELOG.md
-git tag v1.2.0               # Create release tag
-```
-
-## Resources
-
-- **[CLAUDE.md](CLAUDE.md)** - Project overview and SDK 54 features
-- **[CHANGELOG.md](CHANGELOG.md)** - Version history and changes
-- **[docs/AI_INTEGRATION.md](docs/AI_INTEGRATION.md)** - AI SDK setup
-- **[docs/REF_DOC/docs_expo_dev/](docs/REF_DOC/docs_expo_dev/)** - Expo 54 docs
+The standalone marketing page is in [website-weather](website-weather/index.html). The app uses no repository-managed Cloudflare Worker or staging database. Do not operate unrelated cloud resources.

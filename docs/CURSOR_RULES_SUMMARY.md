@@ -37,16 +37,9 @@ This document provides a comprehensive overview of all Cursor Rules created for 
   - Generic types
   - Error handling types
 
-#### 4. **expo-sdk-54-patterns.mdc** ⭐ NEW
-- **Purpose**: Expo SDK 54 and React Native 0.81 specific patterns
-- **Key Topics**:
-  - New Architecture support
-  - Precompiled XCFrameworks (iOS)
-  - New File System API
-  - SQLite with localStorage
-  - React 19.1 features (Suspense, transitions)
-  - Typed routes with Expo Router v6
-  - Platform-specific optimizations
+#### 4. **expo-sdk-patterns.mdc** ⭐ NEW
+- **Purpose** SDK 58 compatibility, static assets, CNG and native configuration.
+- **Key topics** include the SDK-aligned Jest preset, Expo Router 58, iOS native tabs, location ownership and web hydration.
 
 ---
 
@@ -259,7 +252,7 @@ This document provides a comprehensive overview of all Cursor Rules created for 
 - Unread count tracking
 - Full-text search support
 
-### 3. **expo-sdk-54-patterns.mdc**
+### 3. **expo-sdk-patterns.mdc**
 **Why Created**: The app uses the latest Expo SDK 54 with React Native 0.81 and React 19.1. This rule covers:
 - New architecture enablement
 - Precompiled XCFrameworks for faster iOS builds

@@ -7,23 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-- **Bundle ID Standardization** - Aligned Android package name with iOS format
-  - Updated Android package from `com.mneves.weather_sunscreen_app` to `com.mneves.weather-suncreen-app`
-  - Changed Android namespace in build.gradle to match iOS bundle ID format
-  - Android applicationId now uses consistent hyphenated format across both platforms
-  - Note: Intentional typo maintained for App Store Connect compatibility
-- **Agent instructions match the repository** - `CLAUDE.md`, `AGENTS.md` and four `.cursor/rules` files
-  - Removed commands, scripts, routes, flags and doc paths that do not exist (sync-versions, Maestro flows, `android:*`, `fix-pods`, `constants/Colors.ts`, `docs/EXPO_REACT_NATIVE_DOCS/`)
-  - Corrected the version (1.2.1), CNG native folders, React Compiler (not enabled), Java 17 setup and service export style
-  - `CLAUDE.md` now imports `AGENTS.md`
-  - New `.claude/settings.json`: deny reading or editing `.env`, ask before changing the pinned Jest version, Stop gate on `npm test`
+### 1.4.0 candidate
 
-### Added
-- _Nothing yet._
+#### Changed
 
-### Fixed
-- _Nothing yet._
+- Moved to Expo SDK 58, React Native 0.88.2, React 19.3 and Jest 30.5.2. Updated the npm and Ruby lockfiles, native configuration and CI. The generated minimum iOS version is 16.4.
+- Kept the App Store bundle identifier `com.mneves.weather-suncreen-app` and restored the valid historical Android package `com.mneves.weather_sunscreen_app`.
+- Combined current conditions, hourly UV and ten forecast days in one Open-Meteo request. Limited transmitted precision to two decimal places. Added a five-minute cache and a labelled stale state.
+- Replaced font-dependent icons with local SVGs. Settings, alert history, forecast and UV details now share data and units.
+- Kept skin preferences, translation, weather alerts and reminders on device. Removed unused AI and translation clients.
+
+#### Fixed
+
+- Aligned displayed UV numbers and categories, kept missing readings unknown and grouped hourly samples by the forecast's local calendar date.
+- Prevented late requests and geocoding from overwriting a newer fix. Reused nearby saved locations and released late watcher subscriptions.
+- Preserved an offline timer and earlier reminders. Stopped clearing unrelated notifications and cancelling the scheduled alert at expiry.
+- Updated Expo's static HTML template. Added cold-load browser checks, interaction measurements and bounded state model checks.
 
 ## [1.2.1] - 2025-10-16
 

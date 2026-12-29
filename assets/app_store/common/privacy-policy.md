@@ -1,289 +1,31 @@
-# Privacy Policy - Weather Sunscreen App
+# Weather Sunscreen privacy notice
 
-**Effective Date:** October 8, 2025  
-**Last Updated:** October 8, 2025
+Updated 29 December 2026 for version 1.4.0. [Português](#português)
 
-## Introduction
+## English
 
-Weather Sunscreen ("App") is a mobile application that provides weather information, UV index monitoring, and personalized sunscreen recommendations. We are committed to protecting your privacy and ensuring transparency about how we collect, use, and protect your information.
+Weather Sunscreen shows weather and UV forecasts, local alerts and a sunscreen reminder. It does not require an account.
 
-This Privacy Policy explains:
-- What information we collect
-- How we use and protect your information
-- Your rights and choices
-- How we handle children's privacy
-- Changes to this policy
+**Location and forecasts.** With foreground permission, the device supplies coordinates. On native platforms the operating system's geocoding service can receive the fix to identify a place. The app stores the last coordinates and available place details on the device. It can use that saved location for a forecast when a fresh fix is unavailable, including after permission is denied. The app marks saved locations.
 
-By using Weather Sunscreen, you agree to this Privacy Policy.
+The app requests forecasts over HTTPS from [Open-Meteo](https://open-meteo.com/en/terms). Version 1.4 rounds the coordinates to two decimal places before making that request. Open-Meteo receives your network IP address. Its policy states that troubleshooting logs may include geographic coordinates and are deleted after 90 days. Rounding reduces precision, but the location can still identify an area. Earlier versions may have sent more precise coordinates.
 
-## Information We Collect
+**Stored on your device.** Settings, language, skin preference, the most recent location, alerts, read status and timer information stay in local app storage. Version 1.4 does not send your skin selection or sunscreen application history to Open-Meteo. Native reminders use the operating system's notification service. Web timers run in the open page. If you choose to share an alert, the selected destination receives its contents.
 
-### 1. Location Information
-**What we collect:**
-- Precise location coordinates (latitude, longitude)
-- Location permissions status
-- Automatic location updates when app is active
+**Your controls.** Change units, language, alerts and reminders in Settings. Clear the timer or delete selected messages in the app. Revoke location and notification permission in system or browser settings. Revocation stops new location fixes. To remove an already saved location and all other app records, clear app data or site storage. This also removes your local preferences and history. Device or browser backups are controlled by their respective providers.
 
-**Why we collect it:**
-- Provide accurate weather data for your current location
-- Calculate correct UV index readings
-- Offer location-based sunscreen recommendations
-- Enable weather alerts for your area
+**Contact.** Use the [project issue tracker](https://github.com/mneves75/weather-sunscreen-app/issues). Issues are public. Do not include location, health or other personal details.
 
-**How we collect it:**
-- With your explicit permission through device location services
-- Only when app is active or when you've enabled background updates
+## Português
 
-### 2. Device and App Usage Information
-**What we collect:**
-- Device type and operating system
-- App version and build information
-- Usage analytics (screens viewed, features used)
-- Crash reports and performance data
+O Weather Sunscreen mostra a previsão do tempo e do índice UV, alertas locais e um lembrete de protetor solar. O uso dispensa cadastro.
 
-**Why we collect it:**
-- Improve app performance and fix bugs
-- Understand how users interact with features
-- Optimize app for different devices
-- Ensure compatibility with OS updates
+**Localização e previsão.** Com sua permissão, o aparelho fornece coordenadas durante o uso do app. No aplicativo nativo, o serviço de geocodificação do sistema pode receber a posição para identificar o lugar. O app guarda no aparelho as últimas coordenadas e os dados disponíveis do local. Quando uma nova posição não está disponível, inclusive após a recusa de permissão, o app pode consultar a previsão do local salvo. A interface identifica esse caso.
 
-### 3. Personalization Preferences
-**What you provide:**
-- Skin type and sensitivity settings
-- Sunscreen preferences (SPF level, water resistance)
-- Notification preferences
-- Theme and display preferences
+O app consulta o [Open-Meteo](https://open-meteo.com/en/terms) por HTTPS. A versão 1.4 arredonda as coordenadas para duas casas decimais antes do envio. O provedor recebe o endereço IP da conexão. Segundo a política do serviço, os registros de diagnóstico podem incluir coordenadas e são apagados após 90 dias. Mesmo arredondada, a posição identifica uma região. Versões anteriores podem ter enviado coordenadas mais precisas.
 
-**Why we collect it:**
-- Provide personalized sunscreen recommendations
-- Customize UV protection advice
-- Deliver relevant notifications
-- Enhance user experience
+**Dados locais.** O app guarda preferências, idioma, tipo de pele, último local, alertas, estado de leitura e dados do lembrete no dispositivo. A versão 1.4 não envia o tipo de pele nem o histórico de aplicação ao Open-Meteo. Os lembretes nativos usam o sistema de notificações do aparelho. Na web, o temporizador funciona na página aberta. Se você compartilhar um alerta, o destino escolhido receberá o conteúdo.
 
-## Information We Don't Collect
+**Suas escolhas.** Altere unidades, idioma, alertas e lembretes nos Ajustes. É possível limpar o temporizador e excluir mensagens selecionadas. Revogue as permissões de localização e notificações no sistema ou navegador. A revogação impede novas leituras de posição. Para remover o local salvo e os demais registros, limpe os dados do aplicativo ou do site. Isso também remove o histórico e as preferências locais. Cópias de segurança dependem do sistema ou navegador.
 
-### We Do NOT Collect:
-- Personal identifying information (name, email, phone)
-- Financial information or payment details
-- Social media accounts or contacts
-- Photos or videos from your device
-- Voice recordings or audio data
-- Chat conversations or personal messages
-- Health data beyond skin type preferences
-
-### We Do NOT:
-- Sell your personal information to third parties
-- Share location data with advertisers
-- Use your data for targeted advertising
-- Track you across other apps or websites
-- Create user profiles for commercial purposes
-
-## How We Use Your Information
-
-### Primary Uses:
-1. **Weather Services**: Deliver accurate weather, forecasts, and UV data
-2. **Sunscreen Recommendations**: Provide personalized protection advice
-3. **Location-Based Alerts**: Send weather and UV warnings for your area
-4. **App Improvement**: Analyze usage to enhance features and performance
-5. **Customer Support**: Respond to technical issues and questions
-
-### Legal Compliance:
-- Operate the app and provide services you request
-- Comply with legal obligations and regulations
-- Protect our rights and prevent fraud
-- Ensure security and technical integrity
-
-## Data Storage and Security
-
-### Storage Locations:
-- **Location Data**: Processed on-device when possible, minimal data transmitted securely
-- **User Preferences**: Stored locally on your device
-- **Analytics Data**: Anonymous and aggregated, stored securely on our servers
-- **Crash Reports**: Anonymized before transmission
-
-### Security Measures:
-- End-to-end encryption for data transmission
-- Secure servers with industry-standard protections
-- Regular security audits and updates
-- Limited employee access to data
-- Anonymization of personal information when possible
-
-## Data Retention
-
-### Location Data:
-- Cached temporarily on-device for performance
-- No long-term storage of precise location history
-- Automatic deletion of cached data after 24 hours
-
-### Usage Analytics:
-- Retained in anonymous, aggregated form
-- Individual interaction data deleted after 90 days
-- Historical trends preserved for app improvement
-
-### User Preferences:
-- Stored on your device until you change them
-- Synced across your devices if you enable backup
-
-## Third-Party Services
-
-### Weather Data Providers:
-- **WeatherKit** (Apple) on iOS devices
-- **OpenWeatherMap** and similar services on other platforms
-- Data transmitted under their respective privacy policies
-
-### Analytics Services:
-- May use anonymized analytics like Firebase Analytics
-- No personal information shared with analytics providers
-- All data aggregated and anonymized
-
-### Legal Basis for Processing:
-- **Location Data**: Explicit consent from you
-- **Usage Data**: Legitimate interest in app improvement
-- **Personalization**: Consent when you provide preferences
-
-## Your Rights and Choices
-
-### Location Data Controls:
-- **Grant/Deny Permission**: Choose whether to share location
-- **While Using Only**: Limit location access to app usage
-- **Precise vs. Approximate**: Choose location accuracy level
-- **Background Location**: Control background updates
-
-### Personalization Controls:
-- **Change Preferences**: Update skin type and sunscreen settings anytime
-- **Reset Recommendations**: Clear personalization history
-- **Notification Settings**: Control all alert types
-- **Theme Selection**: Choose display preferences
-
-### Data Rights:
-- **Access**: Request what information we have about you
-- **Correction**: Request updates to inaccurate data
-- **Deletion**: Request removal of your data (subject to legal requirements)
-- **Portability**: Request your data in a machine-readable format
-- **Objection**: Limit or object to certain data processing
-
-### Exercise Your Rights:
-Contact us at privacy@weathersunscreen.app with:
-- Your request details
-- Account information (if applicable)
-- Specific data you want changed/removed
-
-## Children's Privacy
-
-### Age Requirements:
-- Weather Sunscreen is suitable for all ages
-- We do not knowingly collect personal information from children under 13
-- No age verification or account creation required
-
-### Parental Controls:
-- Parents can control location permissions
-- Content is suitable for all age groups
-- No social features or data sharing
-
-## International Data Transfers
-
-### Data Processing:
-- Primary processing may occur in your region
-- Some services use global infrastructure
-- All transfers comply with applicable laws and agreements
-
-### EU/UK Users:
-- GDPR compliant data processing
-- Standard Contractual Clauses in place
-- Your rights maintained under local laws
-
-## Cookies and Similar Technologies
-
-### Mobile App Context:
-- Traditional web cookies not applicable
-- Local device storage for preferences
-- Analytics may use similar tracking technologies
-
-### Control Options:
-- Clear app data through device settings
-- Disable analytics in preferences
-- Revoke permissions through device settings
-
-## Changes to This Privacy Policy
-
-### When We Update:
-- We will notify users of significant changes
-- New policy effective 30 days after notification
-- Current version always available at weathersunscreen.app/privacy
-
-### What Constitutes Significant Changes:
-- New types of data collection
-- Changes in how we use your information
-- Updates to third-party services
-- Legal requirement changes
-
-## Contact Information
-
-### Privacy Questions:
-- **Email**: privacy@weathersunscreen.app
-- **Website**: weathersunscreen.app/privacy
-- **Response Time**: Within 30 days for data rights requests
-
-### Data Protection Officer:
-- **Contact**: dpo@weathersunscreen.app
-- **Available**: For privacy compliance questions
-
-## Regional Privacy Variations
-
-### California Residents (CCPA):
-- Right to know what personal information is collected
-- Right to delete personal information
-- Right to opt-out of sale of personal information (we don't sell)
-- Non-discrimination for exercising privacy rights
-
-### EU/UK Residents (GDPR):
-- Explicit consent for location data processing
-- Right to access, rectify, erase, and port data
-- Right to object to certain processing
-- Right to lodge complaints with supervisory authorities
-
-## Security Incident Response
-
-### In Case of Data Breach:
-- We will assess the impact within 72 hours
-- Notify affected users if required by law
-- Implement additional security measures
-- Work with authorities as required
-
-### Prevention Measures:
-- Regular security assessments
-- Employee training on privacy protection
-- Industry-standard encryption and protocols
-- Limited data collection and retention
-
-## Additional Resources
-
-### Learn More:
-- **App Support**: support@weathersunscreen.app
-- **Developer Website**: weathersunscreen.app
-- **Terms of Service**: weathersunscreen.app/terms
-
-### External Resources:
-- Apple Privacy Policy: apple.com/privacy
-- Google Privacy Policy: google.com/policies
-- OpenWeatherMap Privacy: openweathermap.org/privacy
-
----
-
-**Language Notice**: This Privacy Policy is intended to be clear and understandable. If any section is unclear, please contact us for clarification. We provide this policy in multiple languages for your convenience.
-
-**Last Review**: October 8, 2025  
-**Next Review**: October 8, 2026 (or earlier if significant changes occur)
-
----
-
-## Quick Reference Summary
-
-| **What** | **Why** | **How Long** | **Your Control** |
-|----------|----------|---------------|------------------|
-| Location | Weather & UV data | 24 hours max | Permission settings |
-| Preferences | Personalization | Until changed | In-app settings |
-| Analytics | App improvement | 90 days then anonymous | Opt-out in settings |
-| Crash reports | Bug fixing | 30 days then deleted | Automatic, no PII |
-
-This summary is provided for convenience. The full policy above governs our privacy practices.
+**Contato.** Use a [página do projeto](https://github.com/mneves75/weather-sunscreen-app/issues). As publicações no projeto são públicas. Não envie localização, informações de saúde ou outros dados pessoais.

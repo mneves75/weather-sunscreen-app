@@ -7,8 +7,12 @@ Marcus approved implementation after reviewing the traces. Production depends on
 - Expo SDK 58.1.5, React Native 0.88.2 and Jest 30.5.2 pass Expo dependency alignment. Both native directories generated from app configuration. Strict TypeScript passes.
 - Replaced four calls with one location-scoped observation. Removed the unreferenced AI and translation clients. No LLM receives a location, reminder, weather observation or skin preference.
 - Added scoped notification replacement, a saved-state commit before showing edits, a single GPS owner and a visible recovery path. Unified decimal UV levels. No UV guidance when the value is missing or stale.
-- Two independent checkers agree on 22 predicates in 13 revised models. TLA-ts also completed 121 UV states and five timer states from the current source. See [the runner](scripts/check-models.mjs). These are bounded checks.
-- Applied the initial UI failure fixes. Layout, device checks and release remain open.
+- Two independent checkers agree on 22 predicates in 13 revised models. TLA-ts also completed 121 UV states and five timer states at de269af. See [the runner](scripts/check-models.mjs). These are bounded checks.
+- A clean install from the final lockfile installed 1,256 packages in 13.43 s. The top-level dependency tree and SDK check both passed. A targeted run at 24b15dd passed eight weather checks including 340 generated examples.
+- A real HTTP comparison including request and response headers and gzip bodies used 3,366 versus 7,307 bytes and 3,365 versus 7,303 bytes in São Paulo. Berlin used 3,096 versus 6,867 bytes. No compared fields differed. These are API bytes, excluding TLS and DNS.
+- The first full run caught an incomplete SVG test double and timer advancement across a single React commit. The first Expo export exited successfully but omitted required SDK 58 document assets. Its blank pages are rejected by the updated checker. The fixes require a fresh build and replay.
+- The first native export produced 5,944,847 iOS and 6,060,335 Android Hermes bytes. CocoaPods completed. Native binaries and browser verification remain open.
+- The [current storefront](https://apps.apple.com/br/app/weather-sunscreen/id6753883444) linked to a domain returning NXDOMAIN. The [updated notice](assets/app_store/common/privacy-policy.md) covers [provider retention](https://open-meteo.com/en/terms). Verify [App Privacy answers](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/) and supported OS versions before submission.
 
 ## Recorded baseline
 

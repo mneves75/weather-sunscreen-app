@@ -1,0 +1,12 @@
+---
+description: Expo SDK 58, React Native 0.88 and React 19.3
+---
+
+# Expo
+
+- Verify versions with `npx expo install --check`. Use the Jest preset version in the lockfile.
+- Keep generated native projects out of Git. Change deployment and plugin configuration in app.json. Preserve the exact store bundle ID, including its spelling.
+- Render both head and body nodes returned by `useServerDocumentContext` when customizing +html. Verify the static export in Chrome.
+- Use native tabs on iOS 26+ and the standard fallback elsewhere. Import icons from public per-icon entry points.
+- Use one foreground location provider. An app resuming with a pending fix must not acquire another watcher for that session.
+- Read [AGENTS.md](mdc:AGENTS.md) and the local [Expo references](mdc:docs/REF_DOC/docs_expo_dev) before platform changes.

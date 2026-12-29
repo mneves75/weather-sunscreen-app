@@ -14,7 +14,7 @@
   "changes": {
     "app": true,
     "manifest": true,
-    "ci": false,
+    "ci": true,
     "production": false
   },
   "checks": {
@@ -2664,7 +2664,8 @@
     "memory100x": "unverified",
     "tests100x": "unmet",
     "appBytes50Percent": "unverified",
-    "productionSourceReduction50Percent": "unchanged"
+    "productionSourceReduction50Percent": "met, preliminary 23952 to 7787 lines at e9b5cd1",
+    "weatherApiBytes50Percent": "met for three matched live samples"
   },
   "implementation": {
     "version": "1.4.0",
@@ -2851,7 +2852,100 @@
           "status": 0,
           "states": 5
         }
+      ],
+      "revision": "de269af"
+    },
+    "cleanInstall": {
+      "exit": 0,
+      "packages": 1256,
+      "seconds": 13.43,
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "npmLsExit": 0
+    },
+    "wire": {
+      "unit": "HTTP/1.1 request and response including headers and gzip body, excludes DNS and TLS",
+      "source": "scripts/measure-wire.mjs",
+      "runs": [
+        {
+          "latitude": -23.55,
+          "longitude": -46.63,
+          "before": 7307,
+          "bytes": 3366,
+          "sent": 607,
+          "received": 2759,
+          "ms": 908,
+          "reductionPercent": 53.93,
+          "mismatches": []
+        },
+        {
+          "latitude": -23.55,
+          "longitude": -46.63,
+          "before": 7303,
+          "bytes": 3365,
+          "sent": 607,
+          "received": 2758,
+          "ms": 937,
+          "reductionPercent": 53.92,
+          "mismatches": []
+        },
+        {
+          "latitude": 52.52,
+          "longitude": 13.41,
+          "before": 6867,
+          "bytes": 3096,
+          "sent": 605,
+          "received": 2491,
+          "ms": 947,
+          "reductionPercent": 54.91,
+          "mismatches": []
+        }
       ]
+    },
+    "preliminary": {
+      "revision": "e9b5cd1",
+      "jest": {
+        "exit": 1,
+        "suites": 7,
+        "total": 59,
+        "passed": 56,
+        "failed": 3,
+        "seconds": 5.126
+      },
+      "web": {
+        "exportExit": 0,
+        "smokeExit": 1,
+        "cause": "SDK 58 document missing injected script and style nodes. Blank HTML is rejected by the replay."
+      },
+      "podsExit": 0,
+      "iosHermesBytes": 5944847,
+      "androidHermesBytes": 6060335
+    },
+    "latest": {
+      "revision": "24b15dd",
+      "strictTypecheckExit": 0,
+      "weatherService": {
+        "exit": 0,
+        "passed": 8,
+        "skipped": 0,
+        "generatedExamples": 340,
+        "seconds": 3.077
+      },
+      "pending": [
+        "Jest regressions",
+        "web replay",
+        "revised deadline model",
+        "iOS and Android Release",
+        "store review"
+      ]
+    },
+    "release": {
+      "production": false,
+      "publishedVersion": "1.0",
+      "candidate": "1.4.0",
+      "build": "3",
+      "appStoreId": "6753883444",
+      "privacyPolicyDNS": "NXDOMAIN at 2026-12-29 check",
+      "storePrivacyAnswers": "Review provider retention before submitting"
     }
   }
 }
