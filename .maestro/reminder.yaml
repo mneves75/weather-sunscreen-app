@@ -9,6 +9,7 @@ name: Use and restore a reminder without location
 - scrollUntilVisible:
     element: "Apply Sunscreen"
     direction: DOWN
+    centerElement: true
 - tapOn: "Apply Sunscreen"
 - assertVisible: "Reapply Now"
 - assertVisible: "120 min"
@@ -19,6 +20,7 @@ name: Use and restore a reminder without location
 - scrollUntilVisible:
     element: "Reapply Now"
     direction: DOWN
+    centerElement: true
 - assertVisible: "120 min"
 - tapOn: "Reapply Now"
 - tapOn: "Clear"
