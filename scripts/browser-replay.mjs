@@ -106,8 +106,12 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
     const bounds = rect => [rect.x, rect.y, rect.width, rect.height].map(n => Math.round(n * 10) / 10);
     document.addEventListener('pointerdown', event => {
       const control = event.target.closest('[role="button"],[role="tab"],[role="link"],[role="switch"]');
-      window.probe.lastPress = control && { role: control.role, rect: bounds(control.getBoundingClientRect()),
+      const press = control && { role: control.role, rect: bounds(control.getBoundingClientRect()),
         x: event.clientX, y: event.clientY };
+      window.probe.lastPress = press;
+      if (press) requestAnimationFrame(() => requestAnimationFrame(() => {
+        press.twoFrameMs = Math.round(performance.now() - event.timeStamp);
+      }));
     }, true);
     for (const type of ['layout-shift', 'longtask', 'largest-contentful-paint']) {
       new PerformanceObserver(list => {
@@ -191,7 +195,10 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
 }
 
 async function act(page, name, click, after = 1100) {
-  const before = await page.evaluate(() => window.probe.events.length);
+  const before = await page.evaluate(() => {
+    window.probe.lastPress = null;
+    return window.probe.events.length;
+  });
   const start = performance.now();
   await click();
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
@@ -199,7 +206,8 @@ async function act(page, name, click, after = 1100) {
   if (after) await page.waitForTimeout(after);
   const info = await page.evaluate(before => ({ width: innerWidth, path: location.pathname,
     events: window.probe.events.slice(before), press: window.probe.lastPress, body: document.body.innerText.slice(0, 200) }), before);
-  if (!info.press) report.failures.push([info.width, name, 'missing hit target']);
+  if (!info.press || !Number.isFinite(info.press.twoFrameMs))
+    report.failures.push([info.width, name, 'missing hit target or frame sample']);
   report.interactions.push({ name, latency, ...info });
 }
 

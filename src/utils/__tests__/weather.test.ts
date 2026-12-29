@@ -7,7 +7,7 @@
  * - Translation file validation (keys exist)
  */
 
-import { getHumidityLevel, getWindDescription, getWeatherAdvisory, hasThunderstorm, isRainy, isSnowy } from '../weather';
+import { getHumidityLevel, getWindDescription, getWeatherAdvisory } from '../weather';
 import { degreesToCardinal } from '../units';
 import { I18N_KEYS } from '@/src/types/i18n';
 import enTranslations from '@/src/i18n/en.json';

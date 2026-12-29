@@ -73,15 +73,6 @@ describe('DaylightArc', () => {
   const sunset = '2025-07-01T20:15:00-04:00';
   const solarNoon = '2025-07-01T12:52:30-04:00';
 
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
-
-  afterEach(() => {
-    jest.runOnlyPendingTimers();
-    jest.useRealTimers();
-  });
-
   it('renders sunrise and sunset times', async () => {
     const { getAllByText, getByText } = await render(
       <DaylightArc
