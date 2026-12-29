@@ -60,14 +60,6 @@ export const I18N_KEYS = {
       NW: 'weather.cardinal.NW',
       NNW: 'weather.cardinal.NNW',
     },
-    // Weather advisories (thunderstorm → extremeCold)
-    advisories: {
-      thunderstorm: 'weather.advisories.thunderstorm',
-      bringUmbrella: 'weather.advisories.bringUmbrella',
-      snowConditions: 'weather.advisories.snowConditions',
-      extremeHeat: 'weather.advisories.extremeHeat',
-      extremeCold: 'weather.advisories.extremeCold',
-    },
   },
 } as const;
 
@@ -78,7 +70,6 @@ export const I18N_KEYS = {
 export type HumidityLevelKey = typeof I18N_KEYS.weather.humidityLevels[keyof typeof I18N_KEYS.weather.humidityLevels];
 export type WindLevelKey = typeof I18N_KEYS.weather.windLevels[keyof typeof I18N_KEYS.weather.windLevels];
 export type CardinalKey = typeof I18N_KEYS.weather.cardinal[keyof typeof I18N_KEYS.weather.cardinal];
-export type AdvisoryKey = typeof I18N_KEYS.weather.advisories[keyof typeof I18N_KEYS.weather.advisories];
 
 export interface Translation {
   // Common
