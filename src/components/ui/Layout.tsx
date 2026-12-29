@@ -19,6 +19,7 @@ export function Copy({ children, tone = 'body', invert = false, numeric = false 
   const color = invert ? '#fff' : tone === 'label' || tone === 'small' ? colors.onSurfaceVariant :
     tone === 'accent' ? colors.primary : colors.onSurface;
   return <Text accessibilityRole={tone === 'headline' || tone === 'title' ? 'header' : undefined}
+    dynamicTypeRamp={Platform.OS === 'ios' && tone === 'headline' ? 'largeTitle' : undefined}
     style={[s.copy, s[tone], numeric && s.numeric, { color }]}>{children}</Text>;
 }
 
