@@ -21,6 +21,8 @@ Marcus approved implementation after reviewing the traces. Production depends on
 
 In a longer replay, 800 tab changes reached the expected destinations. From round trip 20 to 200, the mobile heap after collection grew from 11.29 to 12.49 MB and the desktop heap grew from 11.26 to 12.78 MB. Snapshots showed the largest positive self-size change in Chrome's code category, about 1.1 MB per width. History length, node count and event listener count stayed at 3, 514 and 289 from sample five onward. These observations cannot establish leak freedom.
 
+The [independent server count](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52631201833/job/162869742580) on `fe01c78` resolved a disagreement in the warm replay. Chrome announced 40 favicon requests per width over 20 Settings and Home round trips. None reached the server. Two Settings scripts arrived on the first trip. No more scripts were requested and the intercepted forecast count stayed at one. Received bytes were unchanged from trip one through trip 20. Header estimates based on announced requests overstate warm traffic here.
+
 The iOS and Android production Hermes exports decreased from 6,968,633 to 3,372,045 bytes and 6,967,180 to 3,476,434 bytes respectively. These are bytecode sizes. Neither is the installed application size. The Release simulator and ARM64 APK builds passed. The production minimum for iOS is 16.4. No physical-device peak memory comparison was available.
 
 ### Implementation and evidence

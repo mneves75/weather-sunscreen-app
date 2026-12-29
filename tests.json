@@ -4949,6 +4949,126 @@
           "apkBytes": 33384837,
           "scope": "The APK build began at d7f3d2d, the iOS-only title change landed during the build. Separate Hermes exports measured at ae8908a."
         }
+      },
+      "hostedNavigation": {
+        "revision": "fe01c78",
+        "url": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52631201833/job/162869742580",
+        "seconds": 308,
+        "tests": 55,
+        "suites": 7,
+        "visits": 77,
+        "actions": 116,
+        "failures": 0,
+        "shifts": {
+          "standard": 0,
+          "allCold": 0,
+          "interactions": 2,
+          "afterRecentInput": 2,
+          "interactionOrigins": [
+            [
+              390,
+              "Portuguese",
+              1
+            ],
+            [
+              1440,
+              "Portuguese",
+              1
+            ]
+          ]
+        },
+        "received": {
+          "before": 104462694,
+          "after": 26541010,
+          "reductionPercent": 74.59
+        },
+        "measurements": [
+          {
+            "width": 390,
+            "cycles": 1,
+            "bytes": 10288344,
+            "documents": 1,
+            "nodes": 514,
+            "jsEventListeners": 288,
+            "weatherCalls": 1,
+            "responses": 12,
+            "receivedBytes": 456194,
+            "requestHeaderEstimateBytes": 6578,
+            "navigationAttempts": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-73c63a62de64b87c89355978425f61fb.js": 1,
+              "/favicon.ico": 2
+            },
+            "navigationRequests": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-73c63a62de64b87c89355978425f61fb.js": 1
+            }
+          },
+          {
+            "width": 390,
+            "cycles": 20,
+            "bytes": 11620552,
+            "documents": 1,
+            "nodes": 514,
+            "jsEventListeners": 289,
+            "weatherCalls": 1,
+            "responses": 12,
+            "receivedBytes": 456194,
+            "requestHeaderEstimateBytes": 20790,
+            "navigationAttempts": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-73c63a62de64b87c89355978425f61fb.js": 1,
+              "/favicon.ico": 40
+            },
+            "navigationRequests": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-73c63a62de64b87c89355978425f61fb.js": 1
+            }
+          },
+          {
+            "width": 1440,
+            "cycles": 1,
+            "bytes": 10247184,
+            "documents": 1,
+            "nodes": 514,
+            "jsEventListeners": 288,
+            "weatherCalls": 1,
+            "responses": 12,
+            "receivedBytes": 456194,
+            "requestHeaderEstimateBytes": 6578,
+            "navigationAttempts": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-73c63a62de64b87c89355978425f61fb.js": 1,
+              "/favicon.ico": 2
+            },
+            "navigationRequests": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-73c63a62de64b87c89355978425f61fb.js": 1
+            }
+          },
+          {
+            "width": 1440,
+            "cycles": 20,
+            "bytes": 11599928,
+            "documents": 1,
+            "nodes": 514,
+            "jsEventListeners": 289,
+            "weatherCalls": 1,
+            "responses": 12,
+            "receivedBytes": 456194,
+            "requestHeaderEstimateBytes": 20790,
+            "navigationAttempts": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-73c63a62de64b87c89355978425f61fb.js": 1,
+              "/favicon.ico": 40
+            },
+            "navigationRequests": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-73c63a62de64b87c89355978425f61fb.js": 1
+            }
+          }
+        ],
+        "scope": "Synthetic web replay. Counts begin after the initial page settles. Only two Settings scripts reached the local server per viewport. Both were loaded on the first trip. No announced favicon requests reached it. The separate forecast interception recorded one call. No claim about real-user caching or other browsers."
       }
     },
     "release": {
