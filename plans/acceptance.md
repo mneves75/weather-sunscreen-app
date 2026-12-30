@@ -47,7 +47,27 @@ The 720-case reminder grid crosses UV 0, 2, 3, 5, 6, 7, 8, 10, 11 and 12 with si
 
 These are finite safety checks. A queued operation may still take arbitrarily long. Real OS scheduling, persistence across crashes, every navigation path and every interleaving of independent models remain outside the proof. The extracted calculations check the displayed UV category for tenths from 0 to 12, and interval bounds for 120 input combinations. Cloud cover expands the separate timer replay to 720 cases.
 
-## Browser evidence after the second review
+## Evidence after integrating 1.2.3
+
+All three [jobs on `ded4582`](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236) passed. The [Chrome trace](integration-browser.json) records all 83 visits, 124 actions and 12 memory samples. Compare the same paths at the same width with the settled rows of [the original sweep](layout-shifts.json). The weather responses are fixtures. The runners differ and the two retention sessions ran without throttling.
+
+| Measurement | Original | Integrated |
+| --- | ---: | ---: |
+| Received bytes on 60 matching visits | 104,462,694 | 26,634,742 (−74.50%) |
+| Received bytes plus estimated request headers | 104,736,236 | 26,984,042 (−74.24%) |
+| Received bytes on the same seven screens without aliases at both widths | 25,212,084 | 6,402,218 (−74.61%) |
+| Forecast requests on 60 visits | 152 | 56 |
+| Mobile and desktop Home largest contentful paint | 7,136 and 7,144 ms | 3,008 and 3,036 ms |
+| Median automated tab change through two frames | 51 and 51 ms | 62 and 62 ms |
+| JavaScript heap after collection at 20 round trips | 18,846,512 and 18,811,112 B | 11,722,856 and 11,684,552 B |
+
+The smallest reduction across all matching pairs was 65.21%. A tab change took a median of 30 ms from pointer down at either width. Dispatch through the second frame took 11 ms longer than the original run. No paired measurement establishes native memory use or a whole-app speedup.
+
+Chrome saw zero shifts on load and zero during the four storage retries. Switching to Portuguese after undoing Clear produced two events. At 1,440 px every reported rectangle stayed fixed. At 390 px five rectangles changed, including Reapply at y=368 → 372. Chrome marks both as [recent input](https://web.dev/articles/cls). A good page-load score would miss this movement.
+
+The [Android job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236/job/162953588007) verified the ARM64 release APK was nonempty. The [iOS Release simulator](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236/job/162953587725) blocked applying with no current reading. After permission denial, it restored a legacy location, exposed Open Settings, cleared and undid a saved reminder, and relaunched. The persisted reminder matched the original byte for byte. A cold link opened Settings and a warm link opened Weather. A physical upgrade, notification delivery and OS suspension still need [device acceptance](../docs/ios-release.md).
+
+## Browser evidence after the second review, before integration
 
 The [production web replay](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572550) used revision `896fd03`. In [the event log](review-browser.json), each visit includes the first visible heading and every observed layout shift. Match normal visits to the [baseline](layout-shifts.json) by both path and width. Use the settled sweep for bytes and shifts and the cold sweep for largest contentful paint. The runners differed. Both used synthetic weather and disabled caching. The two retention visits ran without network throttling.
 

@@ -2664,7 +2664,7 @@
     "memory100x": "unmet in the measured JS heap. Native baseline unavailable",
     "tests100x": "unmet",
     "appBytes50Percent": "met on the matched browser sample and three public forecast probes. Full mobile sessions not measured",
-    "productionSourceReduction50Percent": "met on measured app source only, 23952 to 7271 physical lines at 896fd03, excluding tests",
+    "productionSourceReduction50Percent": "met on measured app source only, 23952 to 7367 physical lines at ded4582, excluding tests",
     "weatherApiBytes50Percent": "met for three matched live samples"
   },
   "implementation": {
@@ -5784,13 +5784,129 @@
         "supportHTTP": 200,
         "submitted": false
       },
+      "hosted": {
+        "revision": "ded4582bc7ae4ad5488fbedf47d107306028f77a",
+        "result": "3 of 3 passed",
+        "app": {
+          "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236/job/162953588053",
+          "commands": [
+            "npm ci --ignore-scripts --no-audit --no-fund",
+            "npm run typecheck",
+            "npm run test:ci",
+            "npm run export:web",
+            "node scripts/browser-replay.mjs dist .scratch/browser all"
+          ],
+          "expected": "Successful frozen install, typecheck and export. No failed Jest cases or missed browser destinations.",
+          "packages": 1256,
+          "tests": 69,
+          "suites": 10,
+          "jestSeconds": 5.691,
+          "exit": 0
+        },
+        "android": {
+          "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236/job/162953588007",
+          "command": "./gradlew :app:assembleRelease --max-workers=2 --no-daemon -PreactNativeArchitectures=arm64-v8a",
+          "expected": "Nonempty ARM64 APK",
+          "executedTasks": 825,
+          "seconds": 593,
+          "exit": 0,
+          "deviceRun": false
+        },
+        "ios": {
+          "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236/job/162953587725",
+          "command": "bash scripts/ios-simulator-check.sh",
+          "expected": "Release simulator blocks Apply without UV, restores saved location and timer after denial, Clear, Undo and restart, and opens Settings cold and Weather warm.",
+          "bundleBytes": 3381588,
+          "maestroFlows": 2,
+          "savedRecordUnchanged": true,
+          "exit": 0,
+          "physicalDevice": false
+        },
+        "web": {
+          "browser": "159.0.8154.58",
+          "visits": 83,
+          "standard": 68,
+          "actions": 124,
+          "failures": [],
+          "matched": 60,
+          "received": {
+            "before": 104462694,
+            "after": 26634742,
+            "reductionPercent": 74.5
+          },
+          "includingEstimatedRequest": {
+            "before": 104736236,
+            "after": 26984042,
+            "reductionPercent": 74.24
+          },
+          "coldShifts": 0,
+          "actionShifts": 2,
+          "shiftedVisits": [],
+          "shiftedActions": [
+            [
+              390,
+              "Portuguese",
+              1
+            ],
+            [
+              1440,
+              "Portuguese",
+              1
+            ]
+          ],
+          "profile": [
+            {
+              "width": 390,
+              "homeBytes": 455470,
+              "lcpMs": 3008,
+              "tabClicks": 40,
+              "wallMedianMs": 62,
+              "twoFrameMedianMs": 30,
+              "heap": 11722856,
+              "documents": 1,
+              "weatherCalls": 1,
+              "serverRequests": {
+                "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+                "/_expo/static/js/web/settings-95f04a1995aef949a5862f564d2e464c.js": 1
+              }
+            },
+            {
+              "width": 1440,
+              "homeBytes": 455470,
+              "lcpMs": 3036,
+              "tabClicks": 40,
+              "wallMedianMs": 62,
+              "twoFrameMedianMs": 30,
+              "heap": 11684552,
+              "documents": 1,
+              "weatherCalls": 1,
+              "serverRequests": {
+                "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+                "/_expo/static/js/web/settings-95f04a1995aef949a5862f564d2e464c.js": 1
+              }
+            }
+          ],
+          "trace": "plans/integration-browser.json",
+          "aliasFree": {
+            "visits": 14,
+            "received": [
+              25212084,
+              6402218
+            ]
+          },
+          "matchedWeatherRequests": [
+            152,
+            56
+          ],
+          "interpretation": "Synthetic Chrome replay. After Undo, switching languages displaced five mobile elements by 4 CSS pixels despite a passing job. Both shifts had recent input. Desktop rectangles were identical. Different hosts, no native memory baseline."
+        }
+      },
       "pending": [
-        "post-merge CI",
         "App Privacy and public links for 1.4.0",
         "physical-device upgrade and delivery",
         "independent acceptance and security gate"
       ]
     }
   },
-  "baselineScope": "source and checks describe the original app. See implementation.latest for candidate results and remaining checks."
+  "baselineScope": "source and checks describe the original app. See implementation.integration for the 1.2.3 merge and current release checks. implementation.latest retains the earlier matched baseline."
 }
