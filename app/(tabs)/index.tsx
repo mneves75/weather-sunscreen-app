@@ -23,7 +23,6 @@ import {
 import { UVHourlySparkline } from '@/src/components/weather/UVHourlySparkline';
 import { useSettings } from '@/src/context/SettingsContext';
 import { LocationError, useForecast, useLocation, useUVIndex, useWeatherData } from '@/src/hooks';
-import { useHaptics } from '@/src/hooks/useHaptics';
 import { useColors, useGlassAvailability } from '@/src/theme';
 import { tokens } from '@/src/theme/tokens';
 import { UV_GRADIENT } from '@/src/utils';
@@ -44,7 +43,6 @@ export default function HomeScreen() {
   const router = useRouter();
   const { preferences } = useSettings();
   const { t } = useTranslation();
-  const { trigger: triggerHaptic } = useHaptics();
   const use24HourTime = preferences.timeFormat === '24h' || (preferences.timeFormat === 'system' && preferences.locale === 'pt-BR');
 
   // Check for reduce motion accessibility preference
@@ -346,6 +344,7 @@ export default function HomeScreen() {
         </View>
       )}
       
+      {weatherData?.isSample && <Text>{t('errors.sampleWeather')}</Text>}
       {/* Hero Temperature Display with Weather Gradient */}
       {weatherData ? (
         <Animated.View
@@ -355,10 +354,7 @@ export default function HomeScreen() {
           }}
         >
           <TouchableOpacity
-            onPress={() => {
-              triggerHaptic('light');
-          router.push('/weather');
-            }}
+            onPress={() => router.push('/weather')}
             activeOpacity={0.9}
             accessibilityRole="button"
             accessibilityLabel={t('accessibility.weatherCard.currentWeather', {
@@ -390,10 +386,7 @@ export default function HomeScreen() {
           }}
         >
           <TouchableOpacity
-            onPress={() => {
-              triggerHaptic('light');
-          router.push('/uv');
-            }}
+            onPress={() => router.push('/uv')}
             activeOpacity={0.9}
             accessibilityRole="button"
             accessibilityLabel={`UV Index: ${uvIndex.value}, ${uvIndex.level}`}
@@ -463,6 +456,8 @@ export default function HomeScreen() {
             )}
           </TouchableOpacity>
         </Animated.View>
+      ) : uvError ? (
+        <ErrorView message={t('errors.uvData')} onRetry={refreshUV} />
       ) : (
         <UVCardSkeleton />
       )}
@@ -476,19 +471,13 @@ export default function HomeScreen() {
           <Animated.View style={[styles.actionsContainer, { opacity: actionsAnim.opacity }]}>
             <Button
               title={t('home.viewDetails')}
-              onPress={() => {
-                triggerHaptic('light');
-                router.push('/weather');
-              }}
+              onPress={() => router.push('/weather')}
               variant="tonal"
               size="medium"
             />
             <Button
               title={t('home.uvAndSpf')}
-              onPress={() => {
-                triggerHaptic('light');
-                router.push('/uv');
-              }}
+              onPress={() => router.push('/uv')}
               variant="tonal"
               size="medium"
             />
@@ -496,10 +485,7 @@ export default function HomeScreen() {
           <Animated.View style={[styles.forecastButton, { opacity: actionsAnim.opacity }]}>
             <Button
               title={t('home.sevenDayForecast')}
-              onPress={() => {
-                triggerHaptic('light');
-                router.push('/forecast');
-              }}
+              onPress={() => router.push('/forecast')}
               variant="outlined"
               size="medium"
               fullWidth

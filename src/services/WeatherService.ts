@@ -162,16 +162,7 @@ class WeatherService {
     } catch (error) {
       logger.error('Failed to fetch UV index', error as Error, 'WEATHER');
 
-      // Try to return cached data even if expired
-      if (this.uvCache?.coordinates.latitude === coordinates.latitude &&
-          this.uvCache?.coordinates.longitude === coordinates.longitude) {
-        logger.warn('Returning stale cached UV index due to API failure');
-        return this.uvCache.data;
-      }
-
-      // Fall back to mock data
-      logger.warn('Falling back to mock UV index');
-      return this.getMockUVIndex();
+      throw error;
     }
   }
 
@@ -385,6 +376,7 @@ class WeatherService {
     const variation = Math.sin(coordinates.latitude) * 5;
 
     return {
+      isSample: true,
       location: {
         coordinates,
         city: locationDetails?.city ?? mockLocation.city,
@@ -409,58 +401,7 @@ class WeatherService {
         },
         timestamp: Date.now(),
       },
-      // Provide UV data even when we're offline so the UI can keep rendering.
-      uvIndex: this.getMockUVIndex(),
     };
-  }
-
-  /**
-   * Mock UV index for development/fallback
-   */
-  private getMockUVIndex(): UVIndex {
-    const value = 6; // High UV level
-    const level = this.calculateUVLevel(value);
-    const spfRecommendation = this.getSPFRecommendation(value, 'medium'); // Use actual calculation
-
-    const now = new Date();
-    // Synthetic hourly profile used when the API is unreachable; keeps the UI functional in dev/offline.
-    const hourly = Array.from({ length: 12 }, (_, index) => {
-      const hour = new Date(now.getTime() + index * 60 * 60 * 1000);
-      const simulatedValue = Math.max(0, Math.min(11, value + Math.sin(index / 2) * 2));
-      return {
-        timestamp: hour.getTime(),
-        value: parseFloat(simulatedValue.toFixed(2)),
-        level: this.calculateUVLevel(Math.round(simulatedValue)),
-      };
-    });
-
-    return {
-      value,
-      level,
-      peakTime: '12:00 PM',
-      recommendations: [
-        {
-          type: 'spf',
-          message: `Use SPF ${spfRecommendation}+ sunscreen`,
-          priority: 'high',
-        },
-        {
-          type: 'shade',
-          message: 'Seek shade during midday hours',
-          priority: 'medium',
-        },
-      ],
-      hourly,
-      timestamp: Date.now(),
-    };
-  }
-
-  /**
-   * Expose a safe mock UV value for contexts that need to display something even when API calls fail.
-   * We keep the actual generator private so the mock shape stays consistent in one place.
-   */
-  public getFallbackUVIndex(): UVIndex {
-    return this.getMockUVIndex();
   }
 
   /**
@@ -523,10 +464,6 @@ class WeatherService {
           probability: Math.round(pseudoRandom * 40), // 0-40% chance
           amount: 0,
         },
-        uvIndex: {
-          max: Math.max(2, Math.min(8, Math.round(4 + pseudoRandom * 4))), // 2-8 range
-          level: this.calculateUVLevel(Math.round(4 + pseudoRandom * 4)),
-        },
         wind: {
           speed: Math.round(8 + pseudoRandom * 12), // 8-20 km/h
           direction: Math.round(pseudoRandom * 360),
@@ -536,6 +473,7 @@ class WeatherService {
     });
 
     return {
+      isSample: true,
       location: {
         coordinates,
         city: locationDetails?.city ?? 'San Francisco',

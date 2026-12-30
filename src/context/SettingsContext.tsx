@@ -2,12 +2,13 @@
  * Settings context for user preferences
  */
 
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
+import { Alert } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { UserPreferences, SkinType } from '@/src/types';
+import { UserPreferences } from '@/src/types';
 import { logger } from '@/src/services/LoggerService';
-
-const SETTINGS_STORAGE_KEY = '@WeatherSunscreen:settings';
+import { readSettings, SETTINGS_STORAGE_KEY } from './settingsStorage';
 
 const DEFAULT_PREFERENCES: UserPreferences = {
   skinType: 'medium',
@@ -26,7 +27,7 @@ interface SettingsContextValue {
   updatePreference: <K extends keyof UserPreferences>(
     key: K,
     value: UserPreferences[K]
-  ) => Promise<void>;
+  ) => Promise<boolean>;
   resetPreferences: () => Promise<void>;
   isLoading: boolean;
 }
@@ -41,14 +42,18 @@ export function SettingsProvider({ children }: SettingsProviderProps) {
   const [preferences, setPreferences] = useState<UserPreferences>(DEFAULT_PREFERENCES);
   const [isLoading, setIsLoading] = useState(true);
 
+  const { t } = useTranslation();
+  const saved = useRef(DEFAULT_PREFERENCES);
+  const writes = useRef(Promise.resolve());
+
   // Load preferences from storage
   useEffect(() => {
     async function loadPreferences() {
       try {
-        const stored = await AsyncStorage.getItem(SETTINGS_STORAGE_KEY);
-        if (stored) {
-          const parsed = JSON.parse(stored) as UserPreferences;
-          setPreferences({ ...DEFAULT_PREFERENCES, ...parsed });
+        const parsed = await readSettings();
+        if (parsed) {
+          saved.current = { ...DEFAULT_PREFERENCES, ...parsed };
+          setPreferences(saved.current);
           logger.info('Loaded user preferences', 'SETTINGS');
         }
       } catch (error) {
@@ -58,46 +63,37 @@ export function SettingsProvider({ children }: SettingsProviderProps) {
       }
     }
 
-    loadPreferences();
+    writes.current = loadPreferences();
   }, []);
 
-  // Save preferences to storage
-  const savePreferences = useCallback(async (prefs: UserPreferences) => {
-    try {
-      await AsyncStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(prefs));
-      logger.info('Saved user preferences', 'SETTINGS');
-    } catch (error) {
+  // Build each edit from the last confirmed write, even when React batches two taps.
+  const savePreferences = useCallback((edit: (current: UserPreferences) => UserPreferences) => {
+    const write = writes.current.then(async () => {
+      const next = edit(saved.current);
+      await AsyncStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(next));
+      saved.current = next;
+      setPreferences(next);
+    });
+    writes.current = write.catch(error => {
       logger.error('Failed to save preferences', error as Error, 'SETTINGS');
-      throw error;
-    }
+    });
+    return write;
   }, []);
 
-  // Update a single preference
   const updatePreference = useCallback(async <K extends keyof UserPreferences>(
     key: K,
     value: UserPreferences[K]
   ) => {
-    let updated: UserPreferences | null = null;
-
-    // Use functional setState to avoid stale closure
-    setPreferences((prev) => {
-      updated = { ...prev, [key]: value };
-      return updated;
-    });
-
-    // Wait for state update, then save
-    if (updated) {
-      await savePreferences(updated);
-      logger.info(`Updated preference: ${key}`, 'SETTINGS', { [key]: value });
+    try {
+      await savePreferences(current => ({ ...current, [key]: value }));
+      return true;
+    } catch {
+      Alert.alert(t('common.error'), t('settings.saveError'));
+      return false;
     }
-  }, [savePreferences]);
+  }, [savePreferences, t]);
 
-  // Reset to defaults
-  const resetPreferences = useCallback(async () => {
-    setPreferences(DEFAULT_PREFERENCES);
-    await savePreferences(DEFAULT_PREFERENCES);
-    logger.info('Reset preferences to defaults', 'SETTINGS');
-  }, [savePreferences]);
+  const resetPreferences = useCallback(() => savePreferences(() => DEFAULT_PREFERENCES), [savePreferences]);
 
   const value: SettingsContextValue = {
     preferences,

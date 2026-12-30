@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Locale } from '@/src/types/i18n';
 import { logger } from '@/src/services/LoggerService';
 
+import { readSettings } from '@/src/context/settingsStorage';
 import en from './en.json';
 import ptBR from './pt-BR.json';
 
@@ -19,7 +20,9 @@ const languageDetector = {
   async: true,
   detect: async (callback: (lang: string) => void) => {
     try {
-      const savedLanguage = await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY);
+      // The language cache can lag a completed preference write or reset.
+      const settings = await readSettings();
+      const savedLanguage = settings?.locale ?? await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY);
       if (savedLanguage) {
         callback(savedLanguage);
         return;

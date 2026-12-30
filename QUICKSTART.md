@@ -1,14 +1,16 @@
 # Weather Sunscreen App - Quick Start Guide
 
+[Version 1.2.3 tracker behavior, iOS build and verification](docs/ios-release.md)
+
 ## 🚀 Get Started in 5 Minutes
 
 This guide will help you get the Weather Sunscreen App running on your device in just a few minutes.
 
 ## Prerequisites
 
-- **Node.js** 18+ installed
+- **Node.js** 20.19.4+ installed
 - **npm** or **yarn** package manager
-- **Expo Go** app on your phone (iOS/Android) for testing
+- **Expo development build** for native features
 - Optional: **Xcode** (Mac only) for iOS Simulator
 - Optional: **Android Studio** for Android Emulator
 
@@ -18,7 +20,7 @@ This guide will help you get the Weather Sunscreen App running on your device in
 
 ```bash
 cd weather-sunscreen-app
-npm install
+npm ci --legacy-peer-deps
 ```
 
 This will install all required packages including:
@@ -38,17 +40,9 @@ You should see a QR code in your terminal and a web interface will open in your 
 
 ## Running the App
 
-### Option A: Physical Device (Recommended)
+### Option A: Physical device
 
-1. Install **Expo Go** from your app store:
-   - [iOS App Store](https://apps.apple.com/app/expo-go/id982107779)
-   - [Google Play Store](https://play.google.com/store/apps/details?id=host.exp.exponent)
-
-2. Scan the QR code:
-   - **iOS**: Open Camera app and scan the QR code
-   - **Android**: Open Expo Go app and tap "Scan QR Code"
-
-3. The app will load on your device!
+Install a development build with `npx expo run:ios --device` or `npx expo run:android --device`. For subsequent JavaScript changes, start Metro with `npx expo start --dev-client`. Expo Go cannot load the project's custom native modules.
 
 ### Option B: iOS Simulator (Mac Only)
 
@@ -179,12 +173,12 @@ Mock data includes:
 
 **iOS**: 
 ```
-Settings → Privacy & Security → Location Services → Expo Go → While Using the App
+Settings → Privacy & Security → Location Services → Weather Sunscreen → While Using the App
 ```
 
 **Android**:
 ```
-Settings → Apps → Expo Go → Permissions → Location → Allow only while using the app
+Settings → Apps → Weather Sunscreen → Permissions → Location → Allow only while using the app
 ```
 
 ### App Won't Load
@@ -208,17 +202,13 @@ Run type check:
 npx tsc --noEmit
 ```
 
-All checks should pass with zero errors.
+Compare diagnostics with the base commit. Version 1.2.3 still has pre-existing type errors.
 
 ### Module Not Found
 
-Reinstall dependencies:
-```bash
-rm -rf node_modules
-npm install
-```
+Reinstall the locked dependencies with `npm ci --legacy-peer-deps`.
 
-### Expo Go Connection Issues
+### Development Build Connection Issues
 
 1. Make sure firewall isn't blocking connections
 2. Try connection via tunnel:
@@ -363,6 +353,7 @@ You should now have the Weather Sunscreen App running on your device. Explore th
 
 ---
 
-**Version**: 1.1.0  
-**Last Updated**: October 1, 2025  
+**Version**: 1.2.3
+
+**Last Updated**: December 29, 2026
 **Status**: ✅ Ready for Development Testing

@@ -1,5 +1,7 @@
 # How To - Weather Sunscreen App
 
+[Version 1.2.3 tracker behavior, iOS build and verification](docs/ios-release.md)
+
 Practical guides for developers working with the Weather Sunscreen App.
 
 ## Internationalization (i18n) - v1.2.0
@@ -86,46 +88,9 @@ Test coverage validates:
 - Key exists in pt-BR.json
 - Functions handle edge cases (NaN, Infinity, out-of-range)
 
-## Building for iOS Release - v1.2.0
+## Building for iOS Release
 
-### Option 1: Metro-Based Bundling (Recommended)
-
-```bash
-# Generate offline JavaScript bundle
-./scripts/build-ios-bundle.sh
-
-# This creates:
-# - ios/main.jsbundle (JavaScript bundle)
-# - ios/main.jsbundle.assets/ (Assets directory)
-
-# Next steps in Xcode:
-# 1. Open ios/weathersunscreenapp.xcworkspace
-# 2. Connect iPhone
-# 3. Select iPhone as build destination
-# 4. Press ⌘R to build and run
-```
-
-### Option 2: Expo Export Method (Alternative)
-
-```bash
-# Use Expo's official export for better Expo Router compatibility
-./scripts/build-ios-bundle-expo.sh
-
-# Output:
-# - ios/dist/ (Complete export)
-# - ios/main.jsbundle (Copied for Xcode)
-# - ios/main.jsbundle.assets/ (Assets)
-```
-
-### Option 3: Xcode Run Script Phase (CI/CD)
-
-Add to Xcode build phases for automatic bundling:
-
-1. Target → Build Phases
-2. Click "+" → New Run Script Phase
-3. Set shell script to: `${SRCROOT}/../scripts/xcode-bundle-react-native.sh`
-
-This automatically bundles on every Xcode build (only if bundle doesn't exist).
+Follow the [1.2.3 iOS guide](docs/ios-release.md) to generate native files, install pods and verify the Release build on an isolated simulator. Xcode bundles the JavaScript during the Release build. Use a signed archive for App Store Connect.
 
 ## Input Validation in Utilities
 
@@ -229,8 +194,9 @@ npm test                       # Run all tests
 npm test -- --watch           # Watch mode
 
 # Version Management
-bun run sync-versions          # Sync version from CHANGELOG.md
-git tag v1.2.0               # Create release tag
+# Compare with CHANGELOG.md before creating an annotated tag.
+node -p "require('./package.json').version"
+node -p "require('./app.json').expo.version"
 ```
 
 ## Resources

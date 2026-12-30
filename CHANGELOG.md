@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-29
+
 ### Changed
+- Keep touch targets stationary and give delayed progress feedback on mobile actions.
 - **Bundle ID Standardization** - Aligned Android package name with iOS format
   - Updated Android package from `com.mneves.weather_sunscreen_app` to `com.mneves.weather-suncreen-app`
   - Changed Android namespace in build.gradle to match iOS bundle ID format
@@ -20,10 +23,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - New `.claude/settings.json`: deny reading or editing `.env`, ask before changing the pinned Jest version, Stop gate on `npm test`
 
 ### Added
-- _Nothing yet._
+- Undo the last sunscreen application, reapplication or clear after it saves on the device.
 
 ### Fixed
-- _Nothing yet._
+- Withhold UV recommendations and new timers when readings are missing. Keep valid zero readings and provide a retry.
+- Document Open-Meteo data use and link the privacy policy from Settings.
+- Start the iOS app in a connected window scene, route cold links to their destination and translate the weather accessibility label.
+- Preserve unrelated reminders, show failed sunscreen writes and keep rapid preference changes in order.
+- Restore the saved settings language after a reset even when the language cache is stale.
 
 ## [1.2.1] - 2025-10-16
 

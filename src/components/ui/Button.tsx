@@ -9,7 +9,6 @@ import {
   View,
   Text,
   StyleSheet,
-  Animated,
   ActivityIndicator,
   Platform,
   GestureResponderEvent,
@@ -19,7 +18,6 @@ import {
 import type { LinearGradientProps } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import { useColors, useThemeTokens } from '@/src/theme';
-import { createPressAnimation } from '@/src/theme/animations';
 import { hasExpoLinearGradient } from '@/src/utils/nativeAvailability';
 
 type LinearGradientComponent = React.ComponentType<LinearGradientProps> | null;
@@ -75,7 +73,7 @@ export function Button({
   iconPosition = 'left',
   loading = false,
   disabled = false,
-  haptic = true,
+  haptic = false,
   fullWidth = false,
   onPress,
   style,
@@ -83,7 +81,6 @@ export function Button({
 }: ButtonProps) {
   const colors = useColors();
   const { shadow } = useThemeTokens();
-  const { scale, pressIn, pressOut } = createPressAnimation(0.96);
 
   // Haptic feedback on press
   const handlePress = (event: GestureResponderEvent) => {
@@ -163,7 +160,7 @@ export function Button({
   };
 
   const sizeConfig = {
-    small: { height: 40, fontSize: 14, paddingHorizontal: 16 },
+    small: { height: 48, fontSize: 14, paddingHorizontal: 16 },
     medium: { height: 48, fontSize: 16, paddingHorizontal: 24 },
     large: { height: 56, fontSize: 18, paddingHorizontal: 32 },
   }[size];
@@ -177,15 +174,24 @@ export function Button({
     variantStyles.gradientColors.length >= 2,
   );
 
-  const buttonContent = (
-    <View style={styles.buttonContent}>
-      {icon && iconPosition === 'left' && !loading && (
-        <View style={styles.iconLeft}>{icon}</View>
-      )}
+  const [showSpinner, setShowSpinner] = React.useState(false);
+  React.useEffect(() => {
+    if (!loading) {
+      setShowSpinner(false);
+      return;
+    }
+    const timer = setTimeout(() => setShowSpinner(true), 175);
+    return () => clearTimeout(timer);
+  }, [loading]);
 
-      {loading ? (
-        <ActivityIndicator color={variantStyles.textColor} />
-      ) : (
+  const buttonContent = (
+    <>
+      {loading && showSpinner && <ActivityIndicator style={styles.spinner} color={variantStyles.textColor} />}
+      <View style={[styles.buttonContent, loading && showSpinner && styles.hidden]}>
+        {icon && iconPosition === 'left' && (
+          <View style={styles.iconLeft}>{icon}</View>
+        )}
+
         <Text
           style={[
             styles.buttonText,
@@ -200,12 +206,12 @@ export function Button({
         >
           {title}
         </Text>
-      )}
 
-      {icon && iconPosition === 'right' && !loading && (
-        <View style={styles.iconRight}>{icon}</View>
-      )}
-    </View>
+        {icon && iconPosition === 'right' && (
+          <View style={styles.iconRight}>{icon}</View>
+        )}
+      </View>
+    </>
   );
 
   const buttonStyle = [
@@ -222,16 +228,17 @@ export function Button({
   ];
 
   return (
-    <Animated.View style={[{ transform: [{ scale }] }, fullWidth && styles.fullWidth]}>
+    <View style={fullWidth && styles.fullWidth}>
       <TouchableOpacity
         disabled={disabled || loading}
         onPress={handlePress}
-        onPressIn={pressIn}
-        onPressOut={pressOut}
+        accessibilityRole="button"
+        accessibilityLabel={title}
+        accessibilityState={{ disabled: disabled || loading, busy: loading }}
         activeOpacity={0.8}
         style={styles.touchable}
       >
-        {shouldUseGradient ? (
+        {shouldUseGradient && LinearGradient ? (
           <LinearGradient
             colors={variantStyles.gradientColors as [string, string, ...string[]]}
             start={{ x: 0, y: 0 }}
@@ -244,11 +251,13 @@ export function Button({
           <View style={buttonStyle}>{buttonContent}</View>
         )}
       </TouchableOpacity>
-    </Animated.View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  hidden: { opacity: 0 },
+  spinner: { position: 'absolute' },
   touchable: {
     overflow: 'hidden',
   },

@@ -132,6 +132,7 @@
     "accessibilityArc": "Arco de luz do dia mostrando {{hours}} horas e {{minutes}} minutos de luz solar"
   },
   "forecast": {
+    "noUV": "Indisponível",
     "title": "Previsão",
     "sevenDay": "Previsão de 7 Dias",
     "today": "Hoje",
@@ -235,11 +236,16 @@
     "timeFormat12": "Relógio de 12 horas",
     "timeFormat24": "Relógio de 24 horas",
     "reset": "Redefinir Configurações",
+    "saveError": "Não foi possível salvar a configuração. Selecione-a novamente para tentar de novo.",
+    "resetSaved": "Configurações redefinidas",
+    "resetError": "Não foi possível salvar os padrões. Toque em redefinir para tentar novamente.",
     "resetConfirmTitle": "Redefinir Configurações",
     "resetConfirmMessage": "Tem certeza de que deseja redefinir todas as configurações para os padrões?",
     "resetConfirm": "Redefinir",
     "resetCancel": "Cancelar",
     "appName": "Aplicativo Weather Sunscreen",
+    "privacy": "Política de privacidade",
+    "linkError": "Não foi possível abrir o link. Tente novamente.",
     "versionLabel": "Versão {{version}}"
   },
   "location": {
@@ -259,6 +265,7 @@
     "location": "Não foi possível obter localização",
     "locationPermission": "Permissão de localização negada",
     "weatherData": "Falha ao carregar dados do clima",
+    "sampleWeather": "Dados meteorológicos de exemplo. Puxe para atualizar.",
     "uvData": "Falha ao carregar o índice UV",
     "forecastData": "Falha ao carregar a previsão",
     "unknown": "Ocorreu um erro desconhecido",
@@ -322,6 +329,11 @@
     "settings": "Configurações"
   },
   "sunscreen": {
+    "undo": "Desfazer",
+    "saved": "Aplicação registrada",
+    "cleared": "Aplicação removida",
+    "undone": "Alteração desfeita",
+    "saveError": "Não foi possível salvar a alteração. Tente a ação novamente.",
     "title": "Proteção Solar",
     "description": "Acompanhe quando você aplica protetor solar e receba notificações sobre quando reaplicar com base nas condições climáticas atuais.",
     "apply": "Aplicar Protetor",

@@ -1,5 +1,7 @@
 # ☀️ Weather Sunscreen App
 
+[Version 1.2.3 tracker behavior, iOS build and verification](docs/ios-release.md)
+
 <div align="center">
 
 <img src="assets/icon-liquid-glass-source.png" alt="Weather Sunscreen App Icon" width="120">
@@ -20,16 +22,16 @@
 
 ## 📱 Overview
 
-Weather Sunscreen is a React Native mobile application that provides **real-time UV index monitoring** and **AI-powered sunscreen recommendations**. Built with Expo SDK 54, it features iOS 26 Liquid Glass UI and Material Design 3, delivering premium aesthetics with professional functionality.
+Weather Sunscreen is a React Native mobile application that provides **Open-Meteo weather and UV forecasts** and **sunscreen reminders**. Built with Expo SDK 54, it features iOS 26 Liquid Glass UI and Material Design 3, delivering premium aesthetics with professional functionality.
 
 ### 🎯 Core Value Proposition
 
-Stop guessing your UV exposure. Get personalized sun safety guidance based on your location, weather conditions, and skin type—preventing burns, premature aging, and long-term skin damage.
+Check the local UV forecast and record sunscreen applications. Missing readings are marked unavailable. Sample weather cannot start a new timer.
 
 ### 🌟 Key Highlights
 
-- ⚡ **Real-Time UV Monitoring** - Location-specific UV index tracking
-- 🤖 **AI-Powered Recommendations** - Personalized SPF suggestions via Vercel AI SDK
+- ⚡ **Hourly UV Forecast** - Location-specific UV index tracking
+- **SPF suggestions** based on a current UV value and your skin type
 - 🔔 **Smart Alerts** - Reapplication reminders based on activity and sun exposure
 - 📍 **Location-Based** - Automatic weather updates as you move
 - 📅 **7-Day Forecasts** - Plan outdoor activities with confidence
@@ -43,7 +45,7 @@ Stop guessing your UV exposure. Get personalized sun safety guidance based on yo
 ### 🛡️ Sun Protection
 
 - **Personalized SPF Recommendations** - Customized by Fitzpatrick skin type (I-VI)
-- **UV Index Monitoring** - Real-time data with color-coded risk levels
+- **UV Index Monitoring** - Hourly forecasts with color-coded risk levels
 - **Reapplication Tracking** - Smart timers with haptic feedback
 - **Water Resistance Tracking** - Specific alerts for swimmers
 - **Activity-Based Alerts** - Adjust protection based on outdoor duration
@@ -85,7 +87,7 @@ Stop guessing your UV exposure. Get personalized sun safety guidance based on yo
 
 *iOS 26 Liquid Glass UI with dramatic hero components and smooth animations*
 
-**App Store Ready:** 8 screenshots generated (4 iPhone + 4 iPad) at exact dimensions required by App Store Connect
+**Screenshot assets:** 8 screenshots generated (4 iPhone + 4 iPad) at exact dimensions required by App Store Connect
 📱 iPhone: 1284×2778 (6.7" display) | 📱 iPad: 2064×2752 (13" display)
 
 See [docs/APP_STORE_SCREENSHOTS.md](docs/APP_STORE_SCREENSHOTS.md) for screenshot generation guide.
@@ -123,7 +125,7 @@ See [docs/APP_STORE_SCREENSHOTS.md](docs/APP_STORE_SCREENSHOTS.md) for screensho
 ┌─────────────────────────────────────────────────────────┐
 │                    External Services                     │
 │  OpenMeteo API (Weather Data)                            │
-│  Anthropic Claude (AI Recommendations via Vercel SDK)   │
+│  Open-Meteo (weather, forecasts and UV)                 │
 │  Expo Location (GPS)                                     │
 └─────────────────────────────────────────────────────────┘
 ```
@@ -191,13 +193,14 @@ weather-sunscreen-app/
 
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/weather-sunscreen-app.git
+git clone https://github.com/mneves75/weather-sunscreen-app.git
 cd weather-sunscreen-app
 
 # Install dependencies
-bun install
+npm ci --legacy-peer-deps
 
 # iOS setup
+npx expo prebuild --platform ios --no-install
 cd ios && pod install && cd ..
 
 # Start development server
@@ -211,7 +214,7 @@ bun run web          # Web development server
 
 ### Development Builds
 
-Expo Go does **not** support custom native modules (WeatherKit, Liquid Glass). Use Development Builds:
+Expo Go does **not** support custom native modules (Liquid Glass and Expo development tools). Use Development Builds:
 
 ```bash
 # iOS Development Build
@@ -222,18 +225,11 @@ bun run android
 
 # Release builds
 bun run ios:release      # iOS release
-bun run android:release  # Android APK
-bun run android:aab      # Android App Bundle
 ```
 
 ### Environment Variables
 
-Create `.env` file (optional for AI features):
-
-```bash
-# Vercel AI SDK (Optional - for AI recommendations)
-EXPO_PUBLIC_ANTHROPIC_API_KEY=your_key_here
-```
+Weather and UV requests use [Open-Meteo](https://open-meteo.com/). The SPF calculation runs locally. Leave provider credentials unset in mobile builds. Expo bundles public environment variables into the app.
 
 ---
 
@@ -272,7 +268,7 @@ npx maestro test maestro/flows/liquid-glass-and-theme.yaml
 
 - ✅ **WeatherService** - 12 tests (cache immutability, API fallbacks, error handling)
 - ✅ **All tests passing** - 100% success rate
-- 🎯 **Target** - 80%+ coverage (see `docs/MODERNIZATION_PLAN.md`)
+- 🎯 **Target** - 80%+ coverage (see `docs/DESIGN_MODERNIZATION_PLAN.md`)
 
 ---
 
@@ -283,7 +279,7 @@ npx maestro test maestro/flows/liquid-glass-and-theme.yaml
 - **[CLAUDE.md](CLAUDE.md)** - Project overview, development guidelines, SDK 54 features
 - **[CHANGELOG.md](CHANGELOG.md)** - Version history and release notes
 - **[AGENTS.md](AGENTS.md)** - Repository guidelines and PR review expectations
-- **[MODERNIZATION_PLAN.md](docs/MODERNIZATION_PLAN.md)** - 9-phase roadmap to excellence
+- **[MODERNIZATION_PLAN.md](docs/DESIGN_MODERNIZATION_PLAN.md)** - 9-phase roadmap to excellence
 
 ### Reference Documentation (1096+ Files)
 
@@ -315,23 +311,11 @@ bun run web              # Run on web browser
 
 ```bash
 bun run ios:release      # iOS release build
-bun run android:release  # Android APK
-bun run android:aab      # Android App Bundle (Play Store)
 ```
 
-### Troubleshooting
+### Troubleshooting and version management
 
-```bash
-bun run fix-pods         # Fix CocoaPods issues
-bun run clean-ios        # Clean iOS build artifacts
-```
-
-### Version Management
-
-```bash
-bun run sync-versions        # Sync versions from CHANGELOG.md
-bun run sync-versions:dry    # Preview version changes
-```
+Use the [iOS build guide](docs/ios-release.md) for Expo prebuild, CocoaPods and Xcode. Update the version manually in the changelog, Expo configuration, package manifest and lockfile root entries.
 
 ### Testing
 
@@ -408,7 +392,7 @@ export const motion = {
 2. **Create** feature branch (`git checkout -b feature/amazing-feature`)
 3. **Commit** changes following [Conventional Commits](https://www.conventionalcommits.org/)
 4. **Update** `CHANGELOG.md` (Keep a Changelog format)
-5. **Run** `bun run sync-versions` to propagate version updates
+5. **Align** the Expo and npm versions with the changelog
 6. **Test** thoroughly (`npm test` + manual testing)
 7. **Push** to branch (`git push origin feature/amazing-feature`)
 8. **Open** Pull Request
@@ -501,7 +485,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 - **Expo Team** - Outstanding SDK 54 and React Native 0.81.4 support
 - **Apple** - iOS 26 Liquid Glass design language
 - **Google** - Material Design 3 guidelines
-- **Vercel** - AI SDK for intelligent recommendations
+- **Vercel** - AI SDK
 - **OpenMeteo** - Free weather API with comprehensive data
 - **React Native Community** - Exceptional libraries and tools
 
@@ -509,23 +493,23 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## 📞 Support
 
-- **Issues** - [GitHub Issues](https://github.com/yourusername/weather-sunscreen-app/issues)
-- **Discussions** - [GitHub Discussions](https://github.com/yourusername/weather-sunscreen-app/discussions)
-- **Email** - support@weathersunscreen.app
-- **Website** - [weathersunscreen.app](https://weathersunscreen.app)
+- **Issues** - [GitHub Issues](https://github.com/mneves75/weather-sunscreen-app/issues)
+- **Discussions** - [GitHub Discussions](https://github.com/mneves75/weather-sunscreen-app/discussions)
+- [Support](SUPPORT.md)
+- [Privacy policy](assets/app_store/common/privacy-policy.md)
 
 ---
 
 ## 🗺️ Roadmap
 
-See [MODERNIZATION_PLAN.md](docs/MODERNIZATION_PLAN.md) for the complete 9-phase roadmap.
+See [MODERNIZATION_PLAN.md](docs/DESIGN_MODERNIZATION_PLAN.md) for the complete 9-phase roadmap.
 
 ### ✅ Completed (v1.1.0)
 
 - [x] iOS 26 Liquid Glass UI implementation
 - [x] Material Design 3 components
-- [x] AI-powered sunscreen recommendations
-- [x] Real-time UV monitoring
+- [x] On-device SPF suggestions
+- [x] Hourly UV forecasts
 - [x] Comprehensive testing infrastructure
 - [x] Parallax scrolling & animations
 - [x] Haptic feedback system
@@ -549,6 +533,6 @@ See [MODERNIZATION_PLAN.md](docs/MODERNIZATION_PLAN.md) for the complete 9-phase
 
 ⭐ Star this repo if you find it helpful!
 
-[Report Bug](https://github.com/yourusername/weather-sunscreen-app/issues) · [Request Feature](https://github.com/yourusername/weather-sunscreen-app/issues) · [Documentation](docs/)
+[Report Bug](https://github.com/mneves75/weather-sunscreen-app/issues) · [Request Feature](https://github.com/mneves75/weather-sunscreen-app/issues) · [Documentation](docs/)
 
 </div>

@@ -29,6 +29,28 @@ describe('WeatherService', () => {
     jest.clearAllMocks();
   });
 
+  it('withholds unavailable UV and recovers with a real zero reading', async () => {
+    const time = [new Date().toISOString()];
+    (openMeteoClient.getUVIndex as jest.Mock)
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce({ hourly: { time, uv_index: [null] } })
+      .mockResolvedValueOnce({ hourly: { time, uv_index: [0] } });
+    await expect(weatherService.getUVIndex(mockCoordinates)).rejects.toThrow();
+    await expect(weatherService.getUVIndex(mockCoordinates)).rejects.toThrow();
+    await expect(weatherService.getUVIndex(mockCoordinates)).resolves.toMatchObject({ value: 0 });
+  });
+
+  it('omits UV from synthetic weather and forecast data', async () => {
+    (openMeteoClient.getCurrentWeather as jest.Mock).mockRejectedValueOnce(new Error('offline'));
+    (openMeteoClient.getForecast as jest.Mock).mockRejectedValueOnce(new Error('offline'));
+    const weather = await weatherService.getWeatherData(mockCoordinates);
+    const forecast = await weatherService.getForecast(mockCoordinates);
+    expect(weather.isSample).toBe(true);
+    expect(forecast.isSample).toBe(true);
+    expect(weather.uvIndex).toBeUndefined();
+    expect(forecast.days[0].uvIndex).toBeUndefined();
+  });
+
   describe('Cache Immutability', () => {
     it('should not mutate cached weather data when adding location details', async () => {
       // Setup mock response

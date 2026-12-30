@@ -219,7 +219,7 @@ Update for the ultimate weather protection experience!
 ```
 
 ### Privacy Policy URL
-[https://weathersunscreen.app/privacy](https://weathersunscreen.app/privacy)
+[Weather Sunscreen privacy policy](https://github.com/mneves75/weather-sunscreen-app/blob/main/assets/app_store/common/privacy-policy.md)
 
 ### Data Collection Disclosure
 - Location data: Used for weather and UV services only

@@ -68,7 +68,7 @@ const { weatherData: weatherSnapshot } = useWeatherData();
   const sunset = daylight?.sunset ?? '';
   const solarNoon = daylight?.solarNoon ?? '';
   const daylightDurationMinutes = daylight?.daylightDuration ?? 0;
-  const peakUVValue = peakDayUV ?? daylightDay?.uvIndex.max;
+  const peakUVValue = peakDayUV ?? daylightDay?.uvIndex?.max;
   const hasDaylightData = Boolean(sunrise && sunset);
 
   // Check for reduce motion accessibility preference
@@ -153,7 +153,7 @@ const { weatherData: weatherSnapshot } = useWeatherData();
         return;
       }
 
-      if (uvIndex || isLoading) {
+      if (uvIndex || isLoading || error) {
         focusFetchGuard.current = false;
         return;
       }
@@ -171,7 +171,7 @@ const { weatherData: weatherSnapshot } = useWeatherData();
       return () => {
         focusFetchGuard.current = false;
       };
-    }, [isLocationAvailable, isLoading, refresh, uvIndex])
+    }, [isLocationAvailable, isLoading, refresh, uvIndex, error])
   );
 
   const handleRefresh = useCallback(() => {
@@ -489,7 +489,6 @@ const { weatherData: weatherSnapshot } = useWeatherData();
             glassEffectStyle="regular"
             tintColor={colors.surfaceTint}
             accessibilityLabel={t('uv.skinTypePrompt', 'Select your skin type for personalized recommendations')}
-            accessibilityHint={t('uv.skinTypeAccessibilityHint', 'Double tap to change your skin type selection')}
           >
             <View style={styles.sectionContent}>
               <Text variant="body2" style={[styles.sectionNote, { color: colors.onSurfaceVariant }]}>
@@ -498,7 +497,7 @@ const { weatherData: weatherSnapshot } = useWeatherData();
               <SkinTypeSelector
                 value={skinType}
                 onChange={(type) => {
-                  triggerHaptic('light');
+                  triggerHaptic('selection');
                   updatePreference('skinType', type);
                 }}
                 locale={preferences.locale}
@@ -526,7 +525,7 @@ const { weatherData: weatherSnapshot } = useWeatherData();
             <SkinTypeSelector
               value={skinType}
               onChange={(type) => {
-                triggerHaptic('light');
+                triggerHaptic('selection');
                 updatePreference('skinType', type);
               }}
               locale={preferences.locale}
@@ -665,7 +664,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   hourlyList: {
-    borderRadius: borderRadius.md,
+    borderRadius: Math.max(0, borderRadius.xl - spacing.lg),
     overflow: 'hidden',
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: 'transparent',

@@ -66,8 +66,6 @@ export function TemperatureDisplay({
       mass: 1,
       stiffness: 100,
       overshootClamping: false,
-      restDisplacementThreshold: 0.01,
-      restSpeedThreshold: 0.01,
     });
 
     opacity.value = withSpring(1, {
@@ -92,7 +90,7 @@ export function TemperatureDisplay({
   const accessibilityLabel = t('accessibility.temperatureDisplay.label', {
     temperature,
     unit: unitLabel,
-    condition,
+    condition: t(condition),
   });
 
   return (

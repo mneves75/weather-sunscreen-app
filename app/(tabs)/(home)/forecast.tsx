@@ -30,6 +30,7 @@ export default function ForecastScreen() {
   const { t } = useTranslation();
   
   const { 
+    forecast,
     days,
     isLoading, 
     error, 
@@ -66,6 +67,7 @@ export default function ForecastScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
+      {forecast?.isSample && <Text>{t('errors.sampleWeather')}</Text>}
       {/* Header with date range */}
       {days.length > 0 && (
         canUseGlass ? (

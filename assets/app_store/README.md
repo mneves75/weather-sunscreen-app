@@ -132,19 +132,11 @@ bun run generate-icons
 
 ## Important Notes
 
-### URLs to Update
-Replace these placeholder URLs with your actual website URLs:
-- `https://weathersunscreen.app/`
-- `https://weathersunscreen.app/privacy`
-- `https://weathersunscreen.app/terms`
-- `https://weathersunscreen.app/support`
-- `privacy@weathersunscreen.app`
-- `support@weathersunscreen.app`
+### Weather Sunscreen 1.2.3
 
-### Bundle and Package Identifiers
-Ensure these match your application configuration:
-- **iOS**: `com.mneves.weather-sunscreen-app`
-- **Android**: `com.mneves.weather_sunscreen_app`
+Use the [iOS listing](ios/app-store-metadata.md), [support guide](../../SUPPORT.md) and [privacy policy](common/privacy-policy.md). Verify the public links after merging. The remaining templates are reference drafts and require review before submission.
+
+The iOS bundle and Android package both use `com.mneves.weather-suncreen-app`. App Store Connect ID `6753883444` matches that exact spelling. Verify the bundle identifier before every upload because another app has the same display name.
 
 ### Feature Graphic Requirements
 - **Google Play**: 1024 x 500 pixels required
@@ -154,9 +146,9 @@ Ensure these match your application configuration:
 ## Support and Resources
 
 ### Technical Documentation
-- Fastlane configuration in `ios/Fastfile`
+- Fastlane configuration in `fastlane/Fastfile`
 - Icon generation script in `scripts/generate-icons.sh`
-- Testing flows in `maestro/flows/`
+- [Simulator verification](../../docs/ios-release.md)
 
 ### Design Resources
 - Source icon: `assets/icon-liquid-glass-source.png`

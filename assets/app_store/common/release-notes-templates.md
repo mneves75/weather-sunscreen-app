@@ -268,7 +268,7 @@ Upgrade to Premium for the complete weather protection experience!
 
 🚀 **iOS 19 & New Architecture:**
 • **Full iOS 19 Support** - Optimized for the latest Apple features
-• **WeatherKit 2.0 Integration** - Even faster and more accurate weather data
+• **UV forecasts** - Open-Meteo supplies hourly UV data
 • **Redesigned Interface** - Modern, intuitive design throughout
 • **Enhanced Widgets** - Interactive widgets with live data updates
 • **Spatial Audio Support** - Immersive weather sound experiences

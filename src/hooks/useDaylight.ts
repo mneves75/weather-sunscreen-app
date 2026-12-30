@@ -32,7 +32,7 @@ export function useDaylight(now: Date = new Date()): DaylightResult {
   return {
     day: activeDay,
     daylight: activeDay?.daylight,
-    peakUV: activeDay?.uvIndex.max,
+    peakUV: activeDay?.uvIndex?.max,
     isLoading,
     error,
     refresh,

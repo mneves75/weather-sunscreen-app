@@ -4,17 +4,20 @@
  * Allows user to track when they applied sunscreen and get alerts
  */
 
+import { useWeather } from '../../context/WeatherContext';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Platform, TouchableOpacity, StyleSheet, Text, View } from 'react-native';
 import { useSunscreen } from '../../context/SunscreenContext';
 import { useColors, useThemeTokens } from '../../theme/theme';
 import { GlassCard } from '../glass/GlassCard';
-import { logger } from '../../services/LoggerService';
+import { useHaptics } from '../../hooks/useHaptics';
 
 export const SunscreenTracker: React.FC = () => {
   const { t } = useTranslation();
+  const { weatherData, uvIndex } = useWeather();
+  const unavailable = !weatherData || weatherData.isSample || !uvIndex;
   const colors = useColors();
   const { typography, borderRadius, spacing } = useThemeTokens();
   const {
@@ -23,35 +26,81 @@ export const SunscreenTracker: React.FC = () => {
     isSwimming,
     applySunscreen,
     clearApplication,
+    undo,
     toggleSwimmingMode,
     timeRemaining,
     timeRemainingFormatted,
     isLoading,
   } = useSunscreen();
 
-  const [isApplying, setIsApplying] = useState(false);
-
-  // Create styles with theme tokens
   const styles = useMemo(() => createStyles(typography, borderRadius, spacing), [typography, borderRadius, spacing]);
+  const { trigger } = useHaptics();
+  type Action = 'apply' | 'clear' | 'undo' | 'swimming';
+  const [pending, setPending] = useState<Action | null>(null);
+  const [slow, setSlow] = useState(false);
+  const [message, setMessage] = useState('');
+  const locked = useRef(false);
 
-  const handleApply = async () => {
+  useEffect(() => {
+    if (!pending) return;
+    const timer = setTimeout(() => setSlow(true), 175);
+    return () => clearTimeout(timer);
+  }, [pending]);
+
+  const run = async (action: Action, write: () => Promise<void>) => {
+    if (locked.current) return;
+    locked.current = true;
+    setPending(action);
+    let result = '';
     try {
-      setIsApplying(true);
-      await applySunscreen(isSwimming);
-    } catch (error) {
-      logger.error('Failed to apply sunscreen', error as Error, 'SUNSCREEN');
-    } finally{
-      setIsApplying(false);
+      await write();
+      if (action !== 'swimming') {
+        result = action === 'undo' ? 'undone' : action === 'clear' ? 'cleared' : 'saved';
+        void trigger('light');
+      }
+    } catch {
+      result = 'saveError';
+    } finally {
+      setSlow(false);
+      setPending(null);
+      locked.current = false;
     }
+    setMessage(result);
+    if (result && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(t('sunscreen.' + result));
   };
 
-  const handleClear = async () => {
-    try {
-      await clearApplication();
-    } catch (error) {
-      logger.error('Failed to clear application', error as Error, 'SUNSCREEN');
-    }
-  };
+  const actionProps = (action: Action, write: () => Promise<void>) => ({
+    onPress: () => run(action, write),
+    disabled: !!pending || (action === 'apply' && unavailable),
+    activeOpacity: 0.72,
+    accessibilityState: { busy: pending === action, disabled: !!pending || (action === 'apply' && unavailable) },
+  });
+  const apply = actionProps('apply', () => applySunscreen(isSwimming));
+  const swimming = actionProps('swimming', toggleSwimmingMode);
+  const spinner = (action: Action) => slow && pending === action && (
+    <ActivityIndicator accessible accessibilityRole="progressbar" style={styles.spinner}
+      color={action === 'apply' ? colors.onPrimary : colors.primary} />
+  );
+  const feedback = (
+    <>
+      {!!message && (
+        <Text accessibilityLiveRegion="polite" style={[styles.status, {
+          color: message === 'saveError' ? colors.error : colors.onSurface,
+        }]}>
+          {t('sunscreen.' + message)}
+        </Text>
+      )}
+      {undo && (
+        <TouchableOpacity {...actionProps('undo', undo)} accessibilityRole="button"
+          accessibilityLabel={t('sunscreen.undo')} style={styles.undo}>
+          <Text style={[styles.buttonText, { color: colors.primary }, slow && pending === 'undo' && styles.hidden]}>
+            {t('sunscreen.undo')}
+          </Text>
+          {spinner('undo')}
+        </TouchableOpacity>
+      )}
+    </>
+  );
 
   if (isLoading) {
     return (
@@ -77,11 +126,11 @@ export const SunscreenTracker: React.FC = () => {
         </Text>
 
         {/* Swimming mode toggle */}
-        <Pressable
+        <TouchableOpacity
           style={styles.toggleContainer}
-          onPress={toggleSwimmingMode}
+          {...swimming}
           accessibilityRole="checkbox"
-          accessibilityState={{ checked: isSwimming }}
+          accessibilityState={{ ...swimming.accessibilityState, checked: isSwimming }}
           accessibilityLabel={t('sunscreen.swimmingMode')}
         >
           <View
@@ -102,32 +151,32 @@ export const SunscreenTracker: React.FC = () => {
           <Text style={[styles.toggleLabel, { color: colors.onSurface }]}>
             {t('sunscreen.swimmingMode')}
           </Text>
-        </Pressable>
+          {slow && pending === 'swimming' && <ActivityIndicator color={colors.primary} />}
+        </TouchableOpacity>
 
         {/* Apply button */}
-        <Pressable
+        <TouchableOpacity
           style={[
             styles.button,
+            unavailable && styles.disabled,
             {
               backgroundColor: colors.primary,
             },
           ]}
-          onPress={handleApply}
-          disabled={isApplying}
+          {...apply}
+          accessibilityHint={unavailable ? t(uvIndex ? 'errors.weatherData' : 'errors.uvData') : undefined}
           accessibilityRole="button"
           accessibilityLabel={t('sunscreen.apply')}
         >
-          {isApplying ? (
-            <ActivityIndicator size="small" color={colors.onPrimary} />
-          ) : (
-            <>
-              <Ionicons name="shield-checkmark" size={20} color={colors.onPrimary} />
-              <Text style={[styles.buttonText, { color: colors.onPrimary }]}>
-                {t('sunscreen.apply')}
-              </Text>
-            </>
-          )}
-        </Pressable>
+          <View style={[styles.face, slow && pending === 'apply' && styles.hidden]}>
+            <Ionicons name="shield-checkmark" size={20} color={colors.onPrimary} />
+            <Text style={[styles.buttonText, { color: colors.onPrimary }]}>
+              {t('sunscreen.apply')}
+            </Text>
+          </View>
+          {spinner('apply')}
+        </TouchableOpacity>
+        {feedback}
       </GlassCard>
     );
   }
@@ -214,25 +263,27 @@ export const SunscreenTracker: React.FC = () => {
 
       {/* Action buttons */}
       <View style={styles.buttonRow}>
-        <Pressable
+        <TouchableOpacity
           style={[
             styles.secondaryButton,
             {
               borderColor: colors.outline,
             },
           ]}
-          onPress={handleClear}
+          {...actionProps('clear', clearApplication)}
           accessibilityRole="button"
           accessibilityLabel={t('sunscreen.clear')}
         >
-          <Text style={[styles.secondaryButtonText, { color: colors.onSurface }]}>
+          <Text style={[styles.secondaryButtonText, { color: colors.onSurface }, slow && pending === 'clear' && styles.hidden]}>
             {t('sunscreen.clear')}
           </Text>
-        </Pressable>
+          {spinner('clear')}
+        </TouchableOpacity>
 
-        <Pressable
+        <TouchableOpacity
           style={[
             styles.button,
+            unavailable && styles.disabled,
             styles.reapplyButton,
             {
               backgroundColor: isExpired
@@ -240,29 +291,33 @@ export const SunscreenTracker: React.FC = () => {
                 : colors.primary,
             },
           ]}
-          onPress={handleApply}
-          disabled={isApplying}
+          {...apply}
+          accessibilityHint={unavailable ? t(uvIndex ? 'errors.weatherData' : 'errors.uvData') : undefined}
           accessibilityRole="button"
           accessibilityLabel={t('sunscreen.reapply')}
         >
-          {isApplying ? (
-            <ActivityIndicator size="small" color={isExpired ? colors.onWarning : colors.onPrimary} />
-          ) : (
-            <>
-              <Ionicons name="refresh" size={20} color={isExpired ? colors.onWarning : colors.onPrimary} />
-              <Text style={[styles.buttonText, { color: isExpired ? colors.onWarning : colors.onPrimary }]}>
-                {t('sunscreen.reapply')}
-              </Text>
-            </>
-          )}
-        </Pressable>
+          <View style={[styles.face, slow && pending === 'apply' && styles.hidden]}>
+            <Ionicons name="refresh" size={20} color={isExpired ? colors.onWarning : colors.onPrimary} />
+            <Text style={[styles.buttonText, { color: isExpired ? colors.onWarning : colors.onPrimary }]}>
+              {t('sunscreen.reapply')}
+            </Text>
+          </View>
+          {spinner('apply')}
+        </TouchableOpacity>
       </View>
+      {feedback}
     </GlassCard>
   );
 };
 
 // Create styles function to access theme tokens
 const createStyles = (typography: any, borderRadius: any, spacing: any) => StyleSheet.create({
+  spinner: { position: 'absolute' },
+  face: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  hidden: { opacity: 0 },
+  status: { textAlign: 'center', marginTop: spacing.xs },
+  disabled: { opacity: 0.55 },
+  undo: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   container: {
     padding: spacing.md,
     marginVertical: spacing.xs,
@@ -283,6 +338,7 @@ const createStyles = (typography: any, borderRadius: any, spacing: any) => Style
     marginBottom: spacing.md,
   },
   toggleContainer: {
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: spacing.md,
@@ -300,6 +356,7 @@ const createStyles = (typography: any, borderRadius: any, spacing: any) => Style
     fontSize: typography.fontSize.sm,
   },
   button: {
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -338,7 +395,7 @@ const createStyles = (typography: any, borderRadius: any, spacing: any) => Style
     marginVertical: spacing.md,
     paddingVertical: spacing.lg,
     paddingHorizontal: spacing.lg,
-    borderRadius: borderRadius.lg,
+    borderRadius: Math.max(0, borderRadius.lg - spacing.md - 1),
   },
   timerText: {
     fontSize: typography.fontSize['6xl'],
@@ -360,7 +417,7 @@ const createStyles = (typography: any, borderRadius: any, spacing: any) => Style
     marginBottom: spacing.sm,
     paddingVertical: spacing.xs,
     paddingHorizontal: spacing.md,
-    borderRadius: borderRadius.md,
+    borderRadius: Math.max(0, borderRadius.lg - spacing.md - 1),
   },
   uvText: {
     fontSize: typography.fontSize.xs,
@@ -386,6 +443,7 @@ const createStyles = (typography: any, borderRadius: any, spacing: any) => Style
     gap: spacing.sm,
   },
   secondaryButton: {
+    minHeight: 48,
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',

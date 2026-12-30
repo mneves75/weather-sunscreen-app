@@ -13,11 +13,13 @@ import { SunscreenApplication, SunscreenState } from '../types/sunscreen';
 import { useWeather } from './WeatherContext';
 
 const STORAGE_KEY = '@sunscreen_application';
+const REMINDER_ID = 'sunscreen-reapply';
 
 interface SunscreenContextValue extends SunscreenState {
   applySunscreen: (isSwimming?: boolean) => Promise<void>;
   clearApplication: () => Promise<void>;
-  toggleSwimmingMode: () => void;
+  toggleSwimmingMode: () => Promise<void>;
+  undo: (() => Promise<void>) | null;
   timeRemaining: number;
   timeRemainingFormatted: string;
   isLoading: boolean;
@@ -37,7 +39,7 @@ Notifications.setNotificationHandler({
 });
 
 export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { weatherData } = useWeather();
+  const { weatherData, uvIndex } = useWeather();
   const { t, i18n } = useTranslation();
   const [state, setState] = useState<SunscreenState>({
     currentApplication: null,
@@ -46,7 +48,7 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   });
   const [isLoading, setIsLoading] = useState(true);
   const [timeRemaining, setTimeRemaining] = useState(0);
-  const intervalRef = useRef<number | undefined>(undefined);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
 
   // Load persisted state on mount
   useEffect(() => {
@@ -103,14 +105,22 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   };
 
-  const persistState = async (newState: SunscreenState) => {
+  const [previous, setPrevious] = useState<SunscreenState | null>(null);
+  const writing = useRef(false);
+  const commit = useCallback(async (next: SunscreenState, restore: SunscreenState | null) => {
+    if (writing.current) throw new Error('Sunscreen write in progress');
+    writing.current = true;
     try {
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newState));
-      logger.info('Persisted sunscreen state', 'SUNSCREEN');
-    } catch (error) {
-      logger.error('Failed to persist state', error as Error, 'SUNSCREEN');
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      setPrevious(restore);
+      setState(next);
+      setTimeRemaining(next.currentApplication
+        ? SunscreenTrackerService.getTimeRemaining(next.currentApplication.reapplyAt)
+        : 0);
+    } finally {
+      writing.current = false;
     }
-  };
+  }, []);
 
   const requestNotificationPermissions = async () => {
     try {
@@ -141,10 +151,24 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   };
 
-  const scheduleNotification = async (reapplyAt: number) => {
+  const scheduleNotification = async (reapplyAt?: number) => {
     try {
-      // Cancel any existing notifications
-      await Notifications.cancelAllScheduledNotificationsAsync();
+      await Notifications.cancelScheduledNotificationAsync(REMINDER_ID);
+      // Older releases let Expo assign random identifiers.
+      const legacyReminders = ['en', 'pt-BR'].map(lng => ({
+        title: t('sunscreen.reapplyNotification.title', { lng }),
+        body: t('sunscreen.reapplyNotification.body', { lng }),
+      }));
+      const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+      for (const request of scheduled) {
+        const legacy = legacyReminders.some(({ title, body }) =>
+          request.content.title === title && request.content.body === body);
+        if (request.identifier !== REMINDER_ID && legacy) {
+          await Notifications.cancelScheduledNotificationAsync(request.identifier);
+        }
+      }
+
+      if (!reapplyAt || reapplyAt <= Date.now()) return;
 
       const title = t('sunscreen.reapplyNotification.title', '☀️ Sunscreen Reapplication');
       const body = t(
@@ -152,8 +176,8 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         "It's time to reapply your sunscreen for continued protection!"
       );
 
-      // Schedule new notification      
       await Notifications.scheduleNotificationAsync({
+        identifier: REMINDER_ID,
         content: {
           title,
           body,
@@ -172,29 +196,27 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   };
 
+  // Keep reminder updates in write order, including a fast Undo.
+  const reminders = useRef(Promise.resolve());
+  const hadReminder = useRef(false);
   useEffect(() => {
-    if (!state.currentApplication) {
-      return;
-    }
-
-    scheduleNotification(state.currentApplication.reapplyAt);
+    const due = state.currentApplication?.reapplyAt;
+    if (!due && !hadReminder.current) return;
+    hadReminder.current = !!due;
+    reminders.current = reminders.current.then(() => scheduleNotification(due));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.currentApplication?.reapplyAt, i18n.language]);
 
   const triggerReapplicationAlert = () => {
-    setState((prev) => {
-      const newState = { ...prev, alertActive: true };
-      persistState(newState);
-      return newState;
-    });
-    logger.info('Reapplication alert activated', 'SUNSCREEN');
+    // Expiry is derived from the saved deadline, including on reload.
+    setState(prev => ({ ...prev, alertActive: true }));
   };
 
   const applySunscreen = useCallback(
     async (isSwimming = false) => {
-      if (!weatherData) {
+      if (!weatherData || weatherData.isSample || !uvIndex) {
         logger.warn('Cannot apply sunscreen without weather data', 'SUNSCREEN');
-        return;
+        throw new Error('Weather unavailable');
       }
 
       try {
@@ -202,7 +224,7 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
         // Calculate reapplication time
         const calculation = SunscreenTrackerService.calculateReapplicationTime({
-          uvIndex: weatherData.uvIndex?.value || 0,
+          uvIndex: uvIndex.value,
           temperature: weatherData.current.temperature,
           humidity: weatherData.current.humidity,
           cloudCover: weatherData.current.cloudCover || 0,
@@ -213,7 +235,7 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
         const application: SunscreenApplication = {
           appliedAt: now,
-          uvIndex: weatherData.uvIndex?.value || 0,
+          uvIndex: uvIndex.value,
           temperature: weatherData.current.temperature,
           humidity: weatherData.current.humidity,
           cloudCover: weatherData.current.cloudCover || 0,
@@ -227,9 +249,7 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           isSwimming,
         };
 
-        setState(newState);
-        await persistState(newState);
-        await scheduleNotification(reapplyAt);
+        await commit(newState, state);
 
         logger.info('Sunscreen applied', 'SUNSCREEN', { application, calculation });
       } catch (error) {
@@ -237,37 +257,16 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         throw error;
       }
     },
-    [weatherData]
+    [weatherData, uvIndex, commit, state]
   );
 
-  const clearApplication = useCallback(async () => {
-    try {
-      await Notifications.cancelAllScheduledNotificationsAsync();
+  const clearApplication = () => commit({
+    currentApplication: null,
+    alertActive: false,
+    isSwimming: false,
+  }, state);
 
-      const newState: SunscreenState = {
-        currentApplication: null,
-        alertActive: false,
-        isSwimming: false,
-      };
-
-      setState(newState);
-      await persistState(newState);
-      setTimeRemaining(0);
-
-      logger.info('Sunscreen application cleared', 'SUNSCREEN');
-    } catch (error) {
-      logger.error('Failed to clear application', error as Error, 'SUNSCREEN');
-      throw error;
-    }
-  }, []);
-
-  const toggleSwimmingMode = useCallback(() => {
-    setState((prev) => {
-      const newState = { ...prev, isSwimming: !prev.isSwimming };
-      persistState(newState);
-      return newState;
-    });
-  }, []);
+  const toggleSwimmingMode = () => commit({ ...state, isSwimming: !state.isSwimming }, null);
 
   const timeRemainingFormatted = SunscreenTrackerService.formatTimeRemaining(timeRemaining);
 
@@ -275,6 +274,7 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     ...state,
     applySunscreen,
     clearApplication,
+    undo: previous ? () => commit(previous, null) : null,
     toggleSwimmingMode,
     timeRemaining,
     timeRemainingFormatted,

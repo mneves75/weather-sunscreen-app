@@ -98,23 +98,13 @@ export const ForecastDayCard = React.memo<ForecastDayCardProps>(({
   const highTemp = formatTemperature ? formatTemperature(day.temperature.max) : `${Math.round(day.temperature.max)}°`;
   const lowTemp = formatTemperature ? formatTemperature(day.temperature.min) : `${Math.round(day.temperature.min)}°`;
   
-  {/*
-    ACCESSIBILITY LABEL: Build a comprehensive description for screen readers.
-    - day.condition?.description: i18n key like "weather.conditions.2" (safely accessed with ?.)
-    - t(key): Translates to current language before including in accessibility string
-    - ?? 0: Nullish coalesce operator - use 0 if uvIndex.max is null/undefined (cleaner than || 0)
-
-    The order is critical: translate condition first, then pass translated string to main i18n string.
-    This ensures screen reader users get natural language (e.g., "Tuesday. Partly cloudy. High 28...")
-    instead of raw keys (e.g., "Tuesday. weather.conditions.2. High 28...").
-  */}
   const accessibilityLabel = t('forecast.daySummary', {
     defaultValue: '{{day}}. {{condition}}. High {{high}}, Low {{low}}. UV Index {{uv}}',
     day: dayLabel,
     condition: day.condition?.description ? t(day.condition.description) : 'Unknown',
     high: highTemp,
     low: lowTemp,
-    uv: day.uvIndex?.max ?? 0,
+    uv: day.uvIndex?.max ?? t('forecast.noUV'),
   });
 
   // Card content (used in both glass and solid variants)
@@ -153,13 +143,13 @@ export const ForecastDayCard = React.memo<ForecastDayCardProps>(({
         <Text variant="caption" style={{ color: colors.onSurfaceVariant }}>
           {t('forecast.uvLabel', 'UV')}
         </Text>
-        <UVIndexBar
-          value={day.uvIndex.max}
+        {day.uvIndex && <UVIndexBar
+          value={day.uvIndex?.max ?? t('forecast.noUV')}
           height={8}
           variant="compact"
-        />
+        />}
         <Text variant="body2" style={[styles.uvValue, { color: colors.onSurface }]}>
-          {day.uvIndex.max}
+          {day.uvIndex?.max ?? t('forecast.noUV')}
         </Text>
       </View>
       
