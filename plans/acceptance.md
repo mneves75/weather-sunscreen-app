@@ -98,6 +98,19 @@ The smallest individual reduction in received bytes was 65.20%. The median from 
 
 The [iOS job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52666950113/job/162989044595) reached the clean-install assertion but exceeded its 35-minute limit before proving restoration. The earlier `ded4582` pass covers its own binary only. Require the [split workflow](../.github/workflows/verify.yml) to pass both flows on the same downloaded archive before accepting the candidate.
 
+### Reproduction on d4a45da
+
+The [first acceptance job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52687507656/job/163063830349) and [its rerun](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52687507656/job/163071242405) downloaded the same verified iOS archive. Both passed the clean-install assertions. GitHub cancelled both at the 12-minute job limit. Neither logged a completed launch in the upgrade flow. These times are measured between log entries, not estimates of app startup.
+
+| Interval in seconds | First run | Rerun |
+| --- | ---: | ---: |
+| Script entry to first Maestro flow | 416.24 | 446.21 |
+| First flow to last clean-install assertion | 134.43 | 40.36 |
+| Last clean-install assertion to upgrade flow | 143.36 | 129.69 |
+| Upgrade flow to cancellation | 18.29 | 104.65 |
+
+The [two scenarios](../docs/ios-release.md#hosted-ios-verification) now have independent starting states. Compare both downloaded digests to the same build, then check all seven clean-install and 22 upgrade commands plus both storage assertions. The additional runner downloads its own copy of Maestro and the app. The effect on elapsed time remains unmeasured until the hosted jobs finish.
+
 ## Browser evidence after the second review, before integration
 
 The [production web replay](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572550) used revision `896fd03`. In [the event log](review-browser.json), each visit includes the first visible heading and every observed layout shift. Match normal visits to the [baseline](layout-shifts.json) by both path and width. Use the settled sweep for bytes and shifts and the cold sweep for largest contentful paint. The runners differed. Both used synthetic weather and disabled caching. The two retention visits ran without network throttling.

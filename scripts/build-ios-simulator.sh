@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-[[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_OS:-}" == macOS ]]
+[[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_OS:-}" == macOS ]] || {
+  echo 'Requires a macOS GitHub Actions runner' >&2
+  exit 1
+}
 out="$RUNNER_TEMP/weather"
 mkdir -p "$out"
 xcodebuild -version

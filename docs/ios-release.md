@@ -21,9 +21,14 @@ Run heavy jobs under the host test lock. The deployment minimum is 16.4. For a p
 
 ## Hosted iOS verification
 
-The [build job](../scripts/build-ios-simulator.sh) compiles an unsigned arm64 simulator app. The [acceptance job](../scripts/ios-simulator-check.sh) checks the downloaded artifact's digest through the workflow, then verifies its platform, executable, embedded JavaScript bundle, app identifier, version and build number before installation. The two jobs use separate runners. Only the second boots a simulator. The archived app is a simulator binary and cannot go to TestFlight.
+The [build job](../scripts/build-ios-simulator.sh) compiles one unsigned arm64 simulator app. Each [acceptance job](../scripts/ios-simulator-check.sh) checks the artifact digest through the workflow, then verifies the platform, executable, embedded JavaScript bundle, app identifier, version and build number before installation. The archived app is a simulator binary and cannot go to TestFlight.
 
-Require both Maestro flows and the final comparison of the stored timer. A missing UV reading must disable Apply. The second flow seeds the old save format, denies permission, clears and undoes the timer, restarts and opens two deep links. Rerunning acceptance within one day reuses the identical archived build.
+Both jobs start on fresh simulators. Each has a 12-minute limit and reports independently.
+
+- [Clean install](../.maestro/reminder.yaml) starts with no saved timer. A missing UV reading must disable Apply. The job saves a screenshot, stops the app and confirms no timer was written.
+- [Upgrade](../.maestro/upgrade.yaml) writes a legacy location and reminder into the installed app's container before launch. An existing manifest fails setup. With permission denied, Maestro checks the saved location, Clear, Undo, restart and two deep links. The stored timer must match the original byte for byte.
+
+Only accept a run if both jobs pass against the same build. Neither depends on the other's data or launch order.
 
 ## Verify on an isolated simulator
 

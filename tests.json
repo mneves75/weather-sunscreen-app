@@ -6127,7 +6127,7 @@
             "acceptanceExit": 1
           },
           "comparison": "Compilation arguments, both Maestro flows and the final byte-for-byte assertion match 6fa1ffd. No test files changed. cccc reported zero supported functions for both shell scripts.",
-          "hosted": "Pending transfer and acceptance on separate macOS runners",
+          "hosted": "Archive transfer verified. See implementation.integration.splitVerification for both jobs.",
           "manualArchiveControl": "macOS tar and plutil with a synthetic app, outside the simulator. One matching archive passed, wrong identifier, version, build, platform, missing executable permission and empty JavaScript bundle rejected."
         },
         "store": {
@@ -6144,8 +6144,119 @@
           "submitted": false
         }
       },
+      "splitVerification": {
+        "revision": "d4a45da5a7783ac32921d8f552caf515d3ae6a69",
+        "run": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52687507656",
+        "app": {
+          "job": 163056087591,
+          "command": "npm ci --ignore-scripts --no-audit --no-fund && npm run typecheck && npm run test:ci && npm run export:web && node scripts/browser-replay.mjs dist .scratch/browser all",
+          "expected": "No test failures or cold shifts and no control movement after interaction",
+          "exit": 0,
+          "suites": 10,
+          "tests": 69,
+          "jestSeconds": 4.822,
+          "artifactId": 18215335209,
+          "artifactSha256": "e5ca6a7defc34ff30f9febad559c0f6ca20b6df29b99809f38a3f9af955c6841",
+          "visits": 83,
+          "actions": 124,
+          "failures": 0,
+          "coldShifts": 0,
+          "languageEventTimesMs": [24678, 24654],
+          "comparison": "Both interaction records matched plans/timer-browser.json except for timestamps. All ten source rectangles remained still. Each of the six direct EN/PT pairs matched the earlier trace.",
+          "matchedVisits": 60,
+          "receivedBytes": 26637898,
+          "includingEstimatedRequestHeaders": 26987198,
+          "weatherCalls": 56,
+          "widths": [390, 1440],
+          "homeLcpMs": [3008, 3052],
+          "heapAfter20CyclesBytes": [11441068, 11684412],
+          "tabDispatchMedianMs": [64, 64],
+          "pointerDownToTwoFramesMedianMs": [32, 32]
+        },
+        "android": {
+          "job": 163056087991,
+          "expected": "Nonempty ARM64 release APK",
+          "exit": 0,
+          "gradleSeconds": 751,
+          "tasksExecuted": 825
+        },
+        "build": {
+          "job": 163056087823,
+          "command": "bash scripts/build-ios-simulator.sh",
+          "expected": "Upload a Release simulator app with an embedded bundle",
+          "exit": 0,
+          "xcode": "26.6",
+          "jobSeconds": 1095,
+          "bundleBytes": 3381712,
+          "tarBytes": 46590976,
+          "artifactId": 18215755932,
+          "artifactBytes": 14925645,
+          "artifactSha256": "fc606f8a65b149b959b497c753cef123bc4099a79aca2f0cfac85aba8f72337e"
+        },
+        "acceptance": {
+          "command": "bash scripts/ios-simulator-check.sh",
+          "expected": "Verify the same build, both Maestro flows and exact equality of the saved reminder after relaunch",
+          "attempt1": {
+            "job": 163063830349,
+            "result": "cancelled",
+            "reason": "GitHub job exceeded 12 minutes",
+            "digestMatched": true,
+            "simulator": "iPhone 17 Pro iOS 26.5",
+            "cleanInstall": "passed",
+            "upgrade": "unverified",
+            "scriptStepToFirstFlowSeconds": 416.24,
+            "upgradeStartToCancellationSeconds": 18.29,
+            "savedRecordComparison": "not reached"
+          },
+          "rerunAcceptedUtc": "2026-12-30T06:08:15Z",
+          "attempt2": {
+            "job": 163071242405,
+            "result": "cancelled",
+            "reason": "GitHub job exceeded 12 minutes",
+            "digestMatched": true,
+            "simulator": "iPhone 17 Pro iOS 26.5",
+            "cleanInstall": "passed",
+            "scriptStepToFirstFlowSeconds": 446.21,
+            "upgradeStartToCancellationSeconds": 104.65,
+            "upgrade": "No launch completion recorded",
+            "savedRecordComparison": "not reached"
+          }
+        }
+      },
+      "independentSimulatorFlows": {
+        "before": "Two runs of the same archived app timed out after the clean install. The workflow assertion for separate starting states failed on d4a45da with no matrix.",
+        "commands": [
+          "actionlint .github/workflows/verify.yml",
+          "shellcheck scripts/build-ios-simulator.sh scripts/ios-simulator-check.sh",
+          "bash -n scripts/build-ios-simulator.sh && bash -n scripts/ios-simulator-check.sh",
+          "git diff --exit-code d4a45da -- .maestro"
+        ],
+        "expected": "Two independent 12-minute jobs verify the same archive, without cancelling each other. Each invokes Maestro once. Preserve every existing UI and storage check.",
+        "localExit": 0,
+        "workflow": {
+          "flowNames": ["reminder", "upgrade"],
+          "maestroSteps": [7, 22],
+          "launches": [1, 2],
+          "failFast": false,
+          "digestMismatch": "error",
+          "storage": "A clean install must leave the timer absent. Upgrade must preserve the exact timer record across relaunch."
+        },
+        "artifactInspection": "Independently verified the SHA-256 of artifact 18215755932 and read its tar in memory. Info.plist matched com.mneves.weather-suncreen-app, 1.4.0 build 3, iphonesimulator. Executable mode 0755. Embedded bundle 3381712 bytes.",
+        "offRunner": {
+          "before": "With Bash 3.2.57 the old exit-only check could pass because RUNNER_TEMP was unset after the runner guard was ignored.",
+          "after": "On Bash 3.2.57 and 5.3.20 both scripts returned 1 with the explicit runner diagnostic for local and Linux contexts. Missing and invalid flow names returned 2 before setup."
+        },
+        "offlineControls": {
+          "boundary": "Disposable synthetic app and temporary command substitutes for simctl, download and Maestro. The actual shell, plist and storage checks ran under macOS Bash 3.2. No simulator UI was exercised locally.",
+          "valid": ["clean installation", "legacy reminder"],
+          "rejected": ["pre-existing manifest", "deadline changed by 1 ms", "missing restored timer", "unexpected clean-install timer", "Maestro exit 19", "non-executable app"],
+          "expectedOutcomes": 8,
+          "observedOutcomes": 8
+        },
+        "hosted": "Pending both independent jobs on the same archive"
+      },
       "pending": [
-        "iOS simulator acceptance of the archived Release app",
+        "iOS clean and upgrade jobs with both final storage checks",
         "App Privacy and public links for 1.4.0",
         "physical-device upgrade and delivery",
         "independent acceptance and security gate"

@@ -90,6 +90,10 @@ jobs:
 
   ios-acceptance:
     needs: native
+    strategy:
+      fail-fast: false
+      matrix:
+        flow: [reminder, upgrade]
     runs-on: macos-26
     timeout-minutes: 12
     steps:
@@ -104,9 +108,10 @@ jobs:
           name: ios-simulator-release
           path: ${{ runner.temp }}/weather
           digest-mismatch: error
-      - name: Verify a clean install and a restored 1.x reminder
-        run: bash scripts/ios-simulator-check.sh
-      - name: Preserve the simulator result
+      - name: Verify the ${{ matrix.flow }} flow
+        run: bash scripts/ios-simulator-check.sh "${{ matrix.flow }}"
+      - name: Preserve the clean-install screenshot
+        if: matrix.flow == 'reminder'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ios-reminder

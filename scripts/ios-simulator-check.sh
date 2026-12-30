@@ -1,13 +1,22 @@
 #!/usr/bin/env bash
 # Only run on a fresh hosted runner with no account or saved app data.
 set -euo pipefail
-[[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_OS:-}" == macOS ]]
+[[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_OS:-}" == macOS ]] || {
+  echo 'Requires a macOS GitHub Actions runner' >&2
+  exit 1
+}
+[[ $# == 1 && ( ${1:-} == reminder || ${1:-} == upgrade ) ]] || {
+  echo 'Expected one flow (reminder or upgrade)' >&2
+  exit 2
+}
+flow=$1
 out="$RUNNER_TEMP/weather"
 tar -xf "$out/ios-release.tar" -C "$out"
 app="$out/WeatherSunscreen.app"
 test -s "$app/main.jsbundle"
 executable=$(plutil -extract CFBundleExecutable raw -o - "$app/Info.plist")
-[[ -f "$app/$executable" && -x "$app/$executable" ]]
+test -f "$app/$executable"
+test -x "$app/$executable"
 app_id=$(plutil -convert json -o - "$app/Info.plist" | node -e '
   const assert = require("node:assert/strict");
   const config = require("./app.json").expo;
@@ -27,39 +36,50 @@ device=$(xcrun simctl list -j devices available | node -e '
 ')
 xcrun simctl boot "$device"
 trap 'xcrun simctl shutdown "$device"' EXIT
+echo 'Preparing Maestro while the simulator boots'
 cd "$RUNNER_TEMP"
 curl -fLsS --retry 2 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.14.0/maestro.zip -o maestro.zip
 echo '8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500  maestro.zip' | shasum -a 256 -c -
 unzip -q maestro.zip
 cd "$GITHUB_WORKSPACE"
 xcrun simctl bootstatus "$device"
+echo "Installing $app_id for $flow"
 xcrun simctl install "$device" "$app"
-export MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_DRIVER_STARTUP_TIMEOUT=300000
-"$RUNNER_TEMP/maestro/bin/maestro" --device "$device" test -e "APP_ID=$app_id" .maestro/reminder.yaml
-xcrun simctl io "$device" screenshot "$out/reminder.png"
-
-# Exercise the persisted 1.x formats on this disposable runner after the clean-install flow.
-xcrun simctl terminate "$device" "$app_id"
 data=$(xcrun simctl get_app_container "$device" "$app_id" data)
+test -d "$data"
 manifest="$data/Library/Application Support/$app_id/RCTAsyncLocalStorage_V1/manifest.json"
-node - "$manifest" "$out/timer.json" <<'NODE'
+
+# Seed the old formats before the first launch. Never overwrite an existing manifest.
+if [[ $flow == upgrade ]]; then
+  node - "$manifest" "$out/timer.json" <<'NODE'
 const fs = require('node:fs');
 const [manifest, fixture] = process.argv.slice(2);
 fs.mkdirSync(require('node:path').dirname(manifest), { recursive: true });
-const stored = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest)) : {};
-require('node:assert/strict').equal(stored['@sunscreen_application'], undefined);
 const appliedAt = Date.now();
-stored['@WeatherSunscreen:lastLocation'] = JSON.stringify({ latitude: -23.55, longitude: -46.63 });
-stored['@sunscreen_application'] = JSON.stringify({
+const timer = JSON.stringify({
   isSwimming: false, currentApplication: { appliedAt, reapplyAt: appliedAt + 3600000, reapplicationMinutes: 60, uvIndex: 9 },
 });
-fs.writeFileSync(fixture, stored['@sunscreen_application']);
-fs.writeFileSync(manifest, JSON.stringify(stored));
+fs.writeFileSync(manifest, JSON.stringify({
+  '@WeatherSunscreen:lastLocation': JSON.stringify({ latitude: -23.55, longitude: -46.63 }),
+  '@sunscreen_application': timer,
+}), { flag: 'wx' });
+fs.writeFileSync(fixture, timer, { flag: 'wx' });
 NODE
-"$RUNNER_TEMP/maestro/bin/maestro" --device "$device" test -e "APP_ID=$app_id" .maestro/upgrade.yaml
-node - "$manifest" "$out/timer.json" <<'NODE'
+fi
+
+export MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_DRIVER_STARTUP_TIMEOUT=300000
+echo "Starting Maestro for $flow"
+"$RUNNER_TEMP/maestro/bin/maestro" --device "$device" test -e "APP_ID=$app_id" ".maestro/$flow.yaml"
+if [[ $flow == reminder ]]; then
+  xcrun simctl io "$device" screenshot "$out/reminder.png"
+  xcrun simctl terminate "$device" "$app_id"
+fi
+
+node - "$flow" "$manifest" "$out/timer.json" <<'NODE'
 const fs = require('node:fs');
-const stored = JSON.parse(fs.readFileSync(process.argv[2]));
-require('node:assert/strict').equal(stored['@sunscreen_application'], fs.readFileSync(process.argv[3], 'utf8'));
-console.log('Original reminder record preserved across both launches');
+const [flow, manifest, fixture] = process.argv.slice(2);
+const stored = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest)) : {};
+const expected = flow === 'upgrade' ? fs.readFileSync(fixture, 'utf8') : undefined;
+require('node:assert/strict').equal(stored['@sunscreen_application'], expected);
+console.log(flow === 'upgrade' ? 'Original reminder record preserved across both launches' : 'No timer created on clean install');
 NODE
