@@ -50,6 +50,7 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      "./plugins/withIosScene",
       "expo-router",
       [
         "expo-location",
