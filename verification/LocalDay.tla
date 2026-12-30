@@ -10,5 +10,7 @@ Join == /\ selected = "pending"
         /\ UNCHANGED row
 Next == Join \/ UNCHANGED <<row, selected, preview>>
 SameCalendarDay == selected # "pending" =>
-    (selected = (IF row = "absent" THEN "none" ELSE "today") /\ preview = "tomorrow")
+    /\ selected \in {"none", "today"}
+    /\ (selected = "today") = (row # "absent")
+    /\ preview = "tomorrow"
 ====
