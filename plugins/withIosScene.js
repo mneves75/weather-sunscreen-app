@@ -20,10 +20,23 @@ module.exports = function withIosScene(config) {
     const file = mod.modResults;
     if (file.contents.includes('class SceneDelegate:')) return mod;
     const startup = /    window = UIWindow\(frame: UIScreen\.main\.bounds\)[\s\S]*?launchOptions: launchOptions\)/;
-    if (file.language !== 'swift' || !startup.test(file.contents)) {
+    const finish = '    return super.application(application, didFinishLaunchingWithOptions: launchOptions)';
+    if (!file.contents.includes(finish) || file.language !== 'swift' || !startup.test(file.contents)) {
       throw new Error('Review the Expo AppDelegate template before applying withIosScene');
     }
     file.contents = file.contents
+      .replace(finish, `#if DEBUG
+    // ExpoDevLauncher needs a connected window before it can initialize.
+    return true
+#else
+    ${finish.trim()}
+#endif
+  }
+
+  func finishDevelopmentLaunch(_ options: [UIApplication.LaunchOptionsKey: Any]) {
+#if DEBUG
+    _ = super.application(.shared, didFinishLaunchingWithOptions: options)
+#endif`)
       .replace(startup, '    self.startupOptions = launchOptions')
       .replace('var window: UIWindow?', 'var window: UIWindow?\n  var startupOptions: [UIApplication.LaunchOptionsKey: Any]?');
     file.contents += `
@@ -40,6 +53,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     let window = UIWindow(windowScene: scene)
     self.window = window
+    let firstConnection = app.window == nil
     app.window = window
     var options = app.startupOptions ?? [:]
     app.startupOptions = nil
@@ -53,7 +67,12 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     if let response = connection.notificationResponse {
       options[.remoteNotification] = response.notification.request.content.userInfo
     }
+    self.scene(scene, openURLContexts: connection.urlContexts)
+    for activity in connection.userActivities {
+      self.scene(scene, continue: activity)
+    }
     factory.startReactNative(withModuleName: "main", in: window, launchOptions: options)
+    if firstConnection { app.finishDevelopmentLaunch(options) }
   }
 
   func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
