@@ -93,13 +93,6 @@
       "WNW": "ONO",
       "NW": "NO",
       "NNW": "NNO"
-    },
-    "advisories": {
-      "thunderstorm": "Alerta de tempestade - Busque abrigo",
-      "bringUmbrella": "Leve um guarda-chuva",
-      "snowConditions": "Condições de neve - Dirija com cuidado",
-      "extremeHeat": "Alerta de calor extremo - Mantenha-se hidratado",
-      "extremeCold": "Alerta de frio extremo - Vista-se adequadamente"
     }
   },
   "uv": {
@@ -112,6 +105,9 @@
     "skinTypePrompt": "Selecione seu tipo de pele para recomendações personalizadas de FPS",
     "aboutTitle": "Sobre o Índice UV",
     "aboutDescription": "O índice UV mede a intensidade da radiação ultravioleta do sol. Valores mais altos indicam maior risco de danos à pele e aos olhos.",
+    "glasses": "Use óculos de sol com proteção UV.",
+    "shade": "Procure sombra, principalmente entre 10h e 16h.",
+    "clothing": "Use roupas de proteção e chapéu de aba larga.",
     "spfBanner": "FPS {{value}}+",
     "peakLabel": "Pico: {{time}}",
     "levels": {
@@ -132,7 +128,6 @@
     "accessibilityArc": "Arco de luz do dia mostrando {{hours}} horas e {{minutes}} minutos de luz solar"
   },
   "forecast": {
-    "noUV": "Indisponível",
     "title": "Previsão",
     "sevenDay": "Previsão de 7 Dias",
     "today": "Hoje",
@@ -232,9 +227,9 @@
     "performanceOverlay": "Overlay de Performance",
     "material3": "Material 3 (Experimental)",
     "timeFormat": "Formato de Hora",
-    "timeFormatSystem": "Usar configuração do dispositivo",
-    "timeFormat12": "Relógio de 12 horas",
-    "timeFormat24": "Relógio de 24 horas",
+    "timeFormatSystem": "Sistema",
+    "timeFormat12": "12 horas",
+    "timeFormat24": "24 horas",
     "reset": "Redefinir Configurações",
     "saveError": "Não foi possível salvar a configuração. Selecione-a novamente para tentar de novo.",
     "resetSaved": "Configurações redefinidas",
@@ -265,7 +260,6 @@
     "location": "Não foi possível obter localização",
     "locationPermission": "Permissão de localização negada",
     "weatherData": "Falha ao carregar dados do clima",
-    "sampleWeather": "Dados meteorológicos de exemplo. Puxe para atualizar.",
     "uvData": "Falha ao carregar o índice UV",
     "forecastData": "Falha ao carregar a previsão",
     "unknown": "Ocorreu um erro desconhecido",
@@ -335,11 +329,11 @@
     "undone": "Alteração desfeita",
     "saveError": "Não foi possível salvar a alteração. Tente a ação novamente.",
     "title": "Proteção Solar",
-    "description": "Acompanhe quando você aplica protetor solar e receba notificações sobre quando reaplicar com base nas condições climáticas atuais.",
+    "description": "Siga o rótulo. Reaplique a cada duas horas ou antes, depois de nadar, suar ou se secar.",
     "apply": "Aplicar Protetor",
     "reapply": "Reaplicar Agora",
     "clear": "Limpar",
-    "protected": "Protegido",
+    "protected": "Contagem em andamento",
     "reapplyNeeded": "Hora de Reaplicar!",
     "appliedAt": "Aplicado às",
     "remaining": "restantes",
@@ -348,8 +342,98 @@
     "swimmingMode": "Natação/Atividades Aquáticas",
     "swimmingActive": "Modo Natação Ativo",
     "reapplyNotification": {
-      "title": "☀️ Reaplicar Protetor Solar",
-      "body": "É hora de reaplicar o protetor solar para manter a proteção!"
+      "title": "Hora de reaplicar o protetor",
+      "body": "Confira o rótulo e reaplique o protetor agora."
     }
+  },
+  "alertText": {
+    "high": {
+      "title": "UV muito alto",
+      "body": "Índice UV {{current}}. Procure sombra e use protetor com FPS {{spf}} ou maior.",
+      "actionLabel": "Ver recomendações"
+    },
+    "extreme": {
+      "title": "UV extremo",
+      "body": "Índice UV {{current}}. Evite o sol direto e use protetor com FPS {{spf}} ou maior.",
+      "actionLabel": "Ver cuidados"
+    },
+    "heat": {
+      "title": "Calor intenso",
+      "body": "Faz {{temperature}}°C. Beba água e evite o sol direto.",
+      "actionLabel": "Ver clima"
+    },
+    "cold": {
+      "title": "Temperatura baixa",
+      "body": "Faz {{temperature}}°C. Agasalhe-se e proteja a pele exposta.",
+      "actionLabel": "Ver clima"
+    },
+    "rain": {
+      "title": "Previsão de chuva",
+      "body": "{{precipitationProbability}}% de chance de chuva. Leve um guarda-chuva.",
+      "actionLabel": "Ver previsão"
+    },
+    "wind": {
+      "title": "Vento forte",
+      "body": "Vento a {{windSpeed}} km/h. Tenha cuidado ao ar livre.",
+      "actionLabel": "Ver clima"
+    },
+    "fog": {
+      "title": "Visibilidade baixa",
+      "body": "Visibilidade de {{visibility}} m. Acenda os faróis e reduza a velocidade.",
+      "actionLabel": "Ver clima"
+    }
+  },
+  "ui": {
+    "current": "Localização atual",
+    "now": "Agora",
+    "today": "Hoje",
+    "hourly": "Índice UV por hora",
+    "rain": "Chuva",
+    "reminder": "Reaplicação",
+    "label": "Siga o rótulo. Reaplique pelo menos a cada duas horas e antes após nadar, suar ou usar a toalha.",
+    "timer": "Contagem em andamento",
+    "needsUV": "Uma nova aplicação precisa do índice UV atual. O lembrete salvo continua ativo.",
+    "enableReminder": "Ativar lembretes nos Ajustes",
+    "webTimer": "Na web, consulte a contagem aqui.",
+    "noNotification": "Notificações indisponíveis. Confira os ajustes do aparelho.",
+    "saveFailed": "Não foi possível salvar. Tente novamente.",
+    "restoreFailed": "Não foi possível carregar os dados salvos. Os lembretes existentes foram mantidos.",
+    "remindersKept": "Os lembretes salvos foram mantidos.",
+    "stale": "Sem conexão · Últimas condições. Orientação UV pausada.",
+    "saved": "Localização salva",
+    "useLocation": "Atualizar localização",
+    "missingUV": "Sem leitura de UV atual. Tente novamente em instantes.",
+    "offline": "Dados indisponíveis. Verifique a conexão e tente novamente.",
+    "locate": "Use a localização para ver a previsão e o índice UV da sua região.",
+    "privacy": "O último local fica neste aparelho. O Open-Meteo recebe coordenadas aproximadas e pode manter registros com o IP e o local por até 90 dias.",
+    "counts": "{{unread}} não lidas de {{total}}",
+    "reminders": "Lembretes de reaplicação",
+    "alerts": "Alertas de tempo",
+    "empty": "Novos alertas aparecem aqui quando você consulta o tempo. Escolha os alertas nos Ajustes.",
+    "select": "Selecionar",
+    "read": "Lida",
+    "unread": "Não lida",
+    "confirm": "Confirmar",
+    "source": "Dados meteorológicos do Open-Meteo",
+    "about": "Sobre a previsão",
+    "highContrast": "Alto contraste",
+    "forecast": "Previsão de 10 dias",
+    "advice": "Escolha proteção de amplo espectro, resistente à água, com FPS 30 ou superior. Confira o rótulo.",
+    "localTime": "Hora local",
+    "outside": "Tempo agora",
+    "notFound": "Página não encontrada",
+    "goHome": "Voltar para hoje",
+    "more": "Mais",
+    "battery": "Reduzir transparência",
+    "skin": "Perfil de pele",
+    "noData": "Indisponível",
+    "share": "Compartilhar",
+    "daylight": "Luz do dia",
+    "recommend": "Proteção solar",
+    "calendar": "Data",
+    "tap": "Ver detalhes",
+    "show": "Mostrar",
+    "inbox": "Alertas no app",
+    "swimming": "Use um lembrete de até 40 min em atividades aquáticas. Siga o rótulo e reaplique após nadar."
   }
 }

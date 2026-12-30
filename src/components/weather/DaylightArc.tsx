@@ -1,10 +1,5 @@
-/**
- * Daylight arc visualization using react-native-svg.
- * Displays sunrise/sunset arc with animated fill and solar noon summary.
- */
-
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, StyleProp, StyleSheet, useWindowDimensions, View, ViewStyle } from 'react-native';
+import React from 'react';
+import { StyleProp, StyleSheet, useWindowDimensions, View, ViewStyle } from 'react-native';
 import Svg, { Defs, LinearGradient as SvgLinearGradient, Path, Stop, Circle } from 'react-native-svg';
 import { Text } from '@/src/components/ui';
 import { Icon } from '@/src/components/ui/Icon';
@@ -32,7 +27,6 @@ interface DaylightArcProps {
 }
 
 const { spacing, borderRadius } = tokens;
-const AnimatedPath = Animated.createAnimatedComponent(Path);
 
 export const DaylightArc: React.FC<DaylightArcProps> = ({
   sunrise,
@@ -47,68 +41,18 @@ export const DaylightArc: React.FC<DaylightArcProps> = ({
   const { t, i18n } = useTranslation();
   const { width: windowWidth } = useWindowDimensions();
 
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const animatedValue = useRef(new Animated.Value(0)).current;
-  const [displayProgress, setDisplayProgress] = useState(0);
-
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion);
-    const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduceMotion);
-    return () => subscription?.remove();
-  }, []);
-
-  const progress = useMemo(
-    () => getCurrentDaylightProgress(sunrise, sunset, currentTime ?? new Date()),
-    [sunrise, sunset, currentTime]
-  );
-
-  useEffect(() => {
-    if (reduceMotion) {
-      animatedValue.stopAnimation();
-      animatedValue.setValue(progress);
-      setDisplayProgress(progress);
-      return;
-    }
-
-    const id = animatedValue.addListener(({ value }) => setDisplayProgress(value));
-    Animated.timing(animatedValue, {
-      toValue: progress,
-      duration: 900,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: false,
-    }).start();
-
-    return () => {
-      animatedValue.removeListener(id);
-    };
-  }, [progress, reduceMotion, animatedValue]);
-
-  // Responsive sizing: Calculate arc size based on screen width with constraints
-  // - Subtract padding (16px * 2 = 32px horizontal padding from parent container)
-  // - Clamp between 240px (small phones) and 320px (tablets/large phones)
-  // This ensures optimal legibility across iPhone SE to iPad Pro
-  const size = useMemo(() => {
-    const availableWidth = windowWidth - (spacing.md * 2); // Account for container padding
-    return Math.max(240, Math.min(320, availableWidth));
-  }, [windowWidth]);
-
+  const progress = getCurrentDaylightProgress(sunrise, sunset, currentTime);
+  const size = Math.min(320, Math.max(180, windowWidth - 76));
   const strokeWidth = 14;
   const center = size / 2;
-  const radius = (size - strokeWidth) / 2;
+  const radius = center - 10;
 
   const sunrisePoint = polarToCartesian(center, center, radius, Math.PI);
   const sunsetPoint = polarToCartesian(center, center, radius, 0);
-  const sunPoint = polarToCartesian(center, center, radius, Math.PI - (Math.PI * displayProgress));
-
-  const baselinePath = useMemo(
-    () => describeArc(center, center, radius, Math.PI, 0),
-    [center, radius]
-  );
-
-  const activePath = useMemo(
-    () => (displayProgress > 0 ? describeArc(center, center, radius, Math.PI, Math.PI - (Math.PI * displayProgress)) : ''),
-    [center, radius, displayProgress]
-  );
+  const angle = Math.PI * (1 - progress);
+  const sunPoint = polarToCartesian(center, center, radius, angle);
+  const baselinePath = describeArc(center, center, radius, Math.PI, 0);
+  const activePath = progress > 0 ? describeArc(center, center, radius, Math.PI, angle) : '';
 
   const solarNoonFormatted = formatTimeShort(solarNoon || sunrise);
   const sunriseFormatted = formatTimeShort(sunrise);
@@ -130,7 +74,7 @@ export const DaylightArc: React.FC<DaylightArcProps> = ({
   return (
     <View style={[styles.wrapper, style]} accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
       <View style={styles.arcContainer}>
-        <Svg width={size} height={size / 2} viewBox={`0 0 ${size} ${size / 2}`}>
+        <Svg width={size} height={center + 10} viewBox={`0 0 ${size} ${center + 10}`}>
           <Defs>
             {/* Design system UV gradient (moderate→high range for typical daylight UV) */}
             {/* UV_GRADIENT[1] = #FFD60A (moderate), UV_GRADIENT[2] = #FF9F0A (high) */}
@@ -147,7 +91,7 @@ export const DaylightArc: React.FC<DaylightArcProps> = ({
             strokeLinecap="round"
           />
           {activePath !== '' && (
-            <AnimatedPath
+            <Path
               d={activePath}
               stroke="url(#daylightGradient)"
               strokeWidth={strokeWidth}
@@ -157,7 +101,7 @@ export const DaylightArc: React.FC<DaylightArcProps> = ({
           )}
           <Circle cx={sunrisePoint.x} cy={sunrisePoint.y} r={4} fill={colors.primary} />
           <Circle cx={sunsetPoint.x} cy={sunsetPoint.y} r={4} fill={colors.primary} />
-          {displayProgress > 0 && (
+          {progress > 0 && (
             <Circle
               cx={sunPoint.x}
               cy={sunPoint.y}

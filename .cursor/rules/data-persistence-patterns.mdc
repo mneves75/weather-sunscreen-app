@@ -522,4 +522,4 @@ describe('Database', () => {
 ## Related Documentation
 - See [service-layer.mdc](mdc:.cursor/rules/service-layer.mdc) for service patterns
 - See [security-patterns.mdc](mdc:.cursor/rules/security-patterns.mdc) for data encryption
-- See [expo-sdk-54-patterns.mdc](mdc:.cursor/rules/expo-sdk-54-patterns.mdc) for SDK-specific features
+- See [expo-sdk-patterns.mdc](mdc:.cursor/rules/expo-sdk-patterns.mdc) for SDK-specific features

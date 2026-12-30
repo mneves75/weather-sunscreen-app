@@ -1,96 +1,41 @@
-/**
- * Message Detail Screen
- * Displays full message content with actions and auto-mark as read
- * 
- * Modernized with:
- * - Glass-aware message display
- * - Enhanced accessibility labels
- * - Smooth navigation transitions
- */
-
-import { MessageDetail } from '@/src/components/messages/MessageDetail';
-import { useMessages } from '@/src/context/MessagesContext';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React, { useCallback, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Share } from 'react-native';
+import { Platform, Share } from 'react-native';
+import { Action, Card, Copy, Screen } from '@/src/components/ui/Layout';
+import { useMessages } from '@/src/context/MessagesContext';
 
-export default function MessageDetailScreen() {
+export default function MessageDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { messages, ready, markAsRead, deleteMessages, failed } = useMessages();
   const { t } = useTranslation();
   const router = useRouter();
-
-  const {
-    messages,
-    markAsRead,
-    deleteMessage,
-  } = useMessages();
-
-  // Find the message by ID
-  const message = useMemo(() => {
-    return messages.find(m => m.id === id);
-  }, [messages, id]);
-
-  // Handle close
-  const handleClose = useCallback(() => {
-    router.back();
-  }, [router]);
-
-  // Handle mark as read (called when message is viewed)
-  const handleMarkAsRead = useCallback(async () => {
-    if (message && !message.isRead) {
-      await markAsRead([message.id]);
-    }
-  }, [message, markAsRead]);
-
-  // Handle delete message
-  const handleDelete = useCallback(async () => {
-    if (message) {
-      await deleteMessage(message.id);
-      router.back();
-    }
-  }, [message, deleteMessage, router]);
-
-  // Handle share message
-  const handleShare = useCallback(async () => {
-    if (message) {
-      try {
-        await Share.share({
-          title: message.title,
-          message: `${message.title}\n\n${message.body}`,
-        });
-      } catch (error) {
-        // Share cancelled or failed - silently ignore
-      }
-    }
-  }, [message]);
-
-  // If message not found, show error or redirect
-  if (!message) {
-    return (
-      <MessageDetail
-        message={{
-          id: 'error',
-          category: 'system',
-          severity: 'info',
-          title: t('messages.detail.notFound', 'Message Not Found'),
-          body: t('messages.detail.notFoundDescription', 'The requested message could not be found.'),
-          timestamp: Date.now(),
-          isRead: true,
-        }}
-        onClose={handleClose}
-      />
-    );
-  }
-
-  return (
-    <MessageDetail
-      message={message}
-      onClose={handleClose}
-      onMarkAsRead={handleMarkAsRead}
-      onDelete={handleDelete}
-      onShare={handleShare}
-    />
-  );
+  const [confirm, setConfirm] = useState(false);
+  const item = messages.find(message => message.id === id);
+  useEffect(() => {
+    if (item && !item.isRead) void markAsRead([item.id]);
+  }, [item, markAsRead]);
+  const target = item?.actionUrl;
+  return <Screen title={t('messages.detail.title')} back>
+    <Card>
+      {failed && <Copy>{t('ui.saveFailed')}</Copy>}
+      {item ? <>
+        <Copy tone="title">{item.title}</Copy>
+        <Copy>{item.body}</Copy>
+        {(target === '/uv' || target === '/forecast' || target === '/weather') &&
+          <Action label={item.actionLabel ?? t('ui.tap')} onPress={() => router.push(target)} />}
+        {Platform.OS !== 'web' && <Action label={t('ui.share')} onPress={() => {
+          void Share.share({ title: item.title, message: item.title + '\n' + item.body }).catch(() => {});
+        }} />}
+        {confirm ? <>
+          <Copy>{t('messages.actions.deleteConfirm')}</Copy>
+          <Action label={t('ui.confirm')} onPress={async () => {
+            const result = await deleteMessages([id]);
+            if (result && !result.messages.some(message => message.id === id)) router.replace('/messages');
+          }} />
+          <Action label={t('common.cancel')} onPress={() => setConfirm(false)} />
+        </> : <Action label={t('messages.actions.delete')} onPress={() => setConfirm(true)} />}
+      </> : <Copy>{t(ready ? 'messages.empty' : 'common.loading')}</Copy>}
+    </Card>
+  </Screen>;
 }
-

@@ -1,70 +1,28 @@
-# Automated Store Screenshots
+# Store screenshots
 
-This guide explains how to generate App Store and Google Play screenshots using the Fastlane tooling that now lives in this repository.
+## Apple devices
 
-## Prerequisites
+Use a dedicated simulator, a Release build and a synthetic location. Keep personal data out of screenshots. The commands below stay local. They neither upload binaries nor submit an app for review.
 
-- macOS with Xcode 16+ (includes the required iOS simulators)
-- Android SDK / Android Studio with at least one emulator image installed
-- Ruby 3.x with Bundler (`gem install bundler` if needed)
-- Expo development build prerequisites (Node 20+, Watchman, etc.)
+1. Use Xcode to create an appropriate simulator or run `xcrun simctl list devices available` to select one. Set `SIMULATOR_ID` to its UDID. For a custom simulator set, point `AXE_DEVICE_SET_PATH` at that set and install the Release app there before capture.
+2. For the default device set run `scripts/take-screenshots.sh` after [installing the app dependencies](HOWTO.md). It uses the configured Expo scheme and the selected simulator. For an already running Release build skip this step.
+3. Open the desired screen, return to the top and dismiss any dialog. Use AXe with `describe-ui` and custom device set support. The capture check was exercised with AXe 2.4.1.
+4. Run `npm run screenshots -- home` on an iPhone or `npm run screenshots:ipad -- home` on an iPad. Omit the screen for an interactive list. For Portuguese, select Português in the app and prefix the command with `STORE_LOCALE=pt-BR`.
+5. Inspect each original PNG in the new time-stamped folder under `.scratch/store`. Check heading, units, imagery, consent state and cropping. Compare the rendered images with [Apple's current specification](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/) before retaining approved copies.
 
-> **Apple credentials**: If you intend to upload screenshots with Fastlane deliver, export `APP_STORE_CONNECT_USERNAME` and `APP_STORE_CONNECT_TEAM_ID`. They are optional for local capture.
+| Argument | Expected content |
+| --- | --- |
+| `home` | Today with an identified place and observation |
+| `uv` | UV Index and sunscreen guidance |
+| `forecast` | Ten-day forecast |
+| `settings` | Appearance, language and units |
+| `messages` | Messages with synthetic alerts |
+| `details` | Current weather details |
 
-## Initial Setup
+[The capture command](scripts/capture-store.mjs) verifies device family, foreground app and a visible localized heading. Choosing Settings while viewing UV must fail. The system can still overlay a notification between validation and capture, so visually inspect every retained file. Keep the original proportions. Old examples in the repository predate the current UI.
 
-From the repository root:
+With the [locked Ruby dependencies](Gemfile.lock), `bundle exec fastlane ios screenshots screen:uv` runs the same capture. Add `ipad:true` for an iPad. For a reproducible reminder walkthrough see the [acceptance evidence](plans/acceptance.md).
 
-```bash
-bundle install
-```
+## Android
 
-This installs Fastlane and the plugins declared in `Gemfile`. The Fastlane configuration lives in `fastlane/`:
-
-- `Fastfile` – lanes for iOS, Android, and combined runs
-- `Snapfile` – devices, locales, and scheme for iOS screenshots
-- `Screengrabfile` – locales and settings for Android screenshots
-- `Appfile` – shared app metadata (bundle ID, team ID)
-
-## Generating Screenshots
-
-### iOS (snapshot)
-
-```bash
-bundle exec fastlane ios screenshots
-```
-
-Fastlane will boot each device listed in `Snapfile`, run the `WeatherSunscreenAppUITests` UI test target, and place results under `fastlane/screenshots/ios/<locale>/`.
-
-### Android (screengrab)
-
-1. Start the target emulator (for example via Android Studio or `emulator -avd <name>`).
-2. Run:
-
-   ```bash
-   bundle exec fastlane android screenshots
-   ```
-
-The `ScreenshotTest` instrumentation suite will execute and images will be written to `fastlane/screenshots/android/<locale>/`.
-
-### Both platforms
-
-```bash
-bundle exec fastlane store_screenshots
-```
-
-Fastlane sequentially runs the iOS and Android lanes, producing a complete screenshot set in the `fastlane/screenshots` directory.
-
-## Customisation Tips
-
-- **Locales / devices**: edit `Snapfile` and `Screengrabfile` to add or remove languages and hardware targets.
-- **Test flows**: update `ios/weathersunscreenappUITests/WeatherSunscreenAppUITests.swift` and `android/app/src/androidTest/.../ScreenshotTest.kt` to drive additional screens.
-- **Clean runs**: pass `erase_simulator: true` to `snapshot` or add `clearPackageData` arguments in `Screengrabfile` if you need a fully fresh environment.
-
-## Troubleshooting
-
-- If `snapshot` errors about missing simulators, run `xcrun simctl list devices` and ensure the names in `Snapfile` match installed runtime images.
-- For Watchman recrawl warnings during tests, clear the watch: `watchman watch-del . && watchman watch-project .`.
-- Android instrumentation requires an unlocked emulator. If tests hang, bring the emulator to the foreground and ensure it is booted before running Fastlane.
-
-With these steps you can reproduce a full set of localized, device-specific screenshots suitable for submission to both stores.
+Use the Release APK and a dedicated emulator with a synthetic location. Exercise denied location and offline states as well as ordinary use. Follow [the Android listing guide](assets/app_store/android/google-play-metadata.md). The Screengrab lane requires separate screenshot instrumentation. An assembled APK and a successful iOS capture cannot establish that the Android store set is ready.

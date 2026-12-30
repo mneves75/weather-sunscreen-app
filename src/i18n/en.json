@@ -93,13 +93,6 @@
       "WNW": "WNW",
       "NW": "NW",
       "NNW": "NNW"
-    },
-    "advisories": {
-      "thunderstorm": "Thunderstorm warning - Seek shelter",
-      "bringUmbrella": "Bring an umbrella",
-      "snowConditions": "Snow conditions - Drive carefully",
-      "extremeHeat": "Extreme heat warning - Stay hydrated",
-      "extremeCold": "Extreme cold warning - Dress warmly"
     }
   },
   "uv": {
@@ -112,6 +105,9 @@
     "skinTypePrompt": "Select your skin type for personalized SPF recommendations",
     "aboutTitle": "About UV Index",
     "aboutDescription": "The UV index measures the strength of ultraviolet radiation from the sun. Higher values indicate greater risk of harm to skin and eyes.",
+    "glasses": "Wear sunglasses that block UV.",
+    "shade": "Seek shade, especially between 10 a.m. and 4 p.m.",
+    "clothing": "Wear protective clothing and a wide-brimmed hat.",
     "spfBanner": "SPF {{value}}+",
     "peakLabel": "Peak: {{time}}",
     "levels": {
@@ -132,7 +128,6 @@
     "accessibilityArc": "Daylight arc showing {{hours}} hours and {{minutes}} minutes of sunlight"
   },
   "forecast": {
-    "noUV": "Unavailable",
     "title": "Forecast",
     "sevenDay": "7-Day Forecast",
     "today": "Today",
@@ -232,9 +227,9 @@
     "performanceOverlay": "Performance Overlay",
     "material3": "Material 3 (Experimental)",
     "timeFormat": "Time Format",
-    "timeFormatSystem": "Use device setting",
-    "timeFormat12": "12-hour clock",
-    "timeFormat24": "24-hour clock",
+    "timeFormatSystem": "Device",
+    "timeFormat12": "12-hour",
+    "timeFormat24": "24-hour",
     "reset": "Reset Settings",
     "saveError": "Could not save this setting. Select it again to retry.",
     "resetSaved": "Settings reset",
@@ -265,7 +260,6 @@
     "location": "Unable to get location",
     "locationPermission": "Location permission denied",
     "weatherData": "Failed to load weather data",
-    "sampleWeather": "Sample weather only. Pull to refresh.",
     "uvData": "Failed to load UV index",
     "forecastData": "Failed to load forecast",
     "unknown": "An unknown error occurred",
@@ -335,11 +329,11 @@
     "undone": "Change undone",
     "saveError": "Could not save the change. Try the action again.",
     "title": "Sunscreen Protection",
-    "description": "Track when you apply sunscreen and get notified when it's time to reapply based on current weather conditions.",
+    "description": "Follow the label. Reapply at least every two hours and sooner after swimming, sweating or towel drying.",
     "apply": "Apply Sunscreen",
     "reapply": "Reapply Now",
     "clear": "Clear",
-    "protected": "Protected",
+    "protected": "Timer running",
     "reapplyNeeded": "Reapply Needed!",
     "appliedAt": "Applied at",
     "remaining": "remaining",
@@ -348,8 +342,98 @@
     "swimmingMode": "Swimming/Water Activities",
     "swimmingActive": "Swimming Mode Active",
     "reapplyNotification": {
-      "title": "☀️ Sunscreen Reapplication",
-      "body": "It's time to reapply your sunscreen for continued protection!"
+      "title": "Time to reapply sunscreen",
+      "body": "Check your sunscreen label and reapply now."
     }
+  },
+  "alertText": {
+    "high": {
+      "title": "High UV",
+      "body": "UV index {{current}}. Seek shade and use SPF {{spf}}+ sunscreen.",
+      "actionLabel": "View recommendations"
+    },
+    "extreme": {
+      "title": "Extreme UV",
+      "body": "UV index {{current}}. Avoid direct sunlight and use SPF {{spf}}+ sunscreen.",
+      "actionLabel": "View precautions"
+    },
+    "heat": {
+      "title": "Extreme heat",
+      "body": "It’s {{temperature}}°C. Stay hydrated and avoid direct sun.",
+      "actionLabel": "View weather"
+    },
+    "cold": {
+      "title": "Freezing temperatures",
+      "body": "It’s {{temperature}}°C. Dress warmly and protect exposed skin.",
+      "actionLabel": "View weather"
+    },
+    "rain": {
+      "title": "Rain expected",
+      "body": "{{precipitationProbability}}% chance of rain. Take an umbrella.",
+      "actionLabel": "View forecast"
+    },
+    "wind": {
+      "title": "Strong wind",
+      "body": "Wind speed is {{windSpeed}} km/h. Take care outdoors.",
+      "actionLabel": "View weather"
+    },
+    "fog": {
+      "title": "Poor visibility",
+      "body": "Visibility is {{visibility}} m. Use headlights and slow down.",
+      "actionLabel": "View weather"
+    }
+  },
+  "ui": {
+    "current": "Current location",
+    "now": "Now",
+    "today": "Today",
+    "hourly": "UV by hour",
+    "rain": "Rain",
+    "reminder": "Reapply timer",
+    "label": "Follow the label. Reapply at least every two hours and sooner after swimming, sweating or towel drying.",
+    "timer": "Timer running",
+    "needsUV": "A current UV reading is required for a new timer. Any saved timer keeps running.",
+    "enableReminder": "Turn on reminders in Settings",
+    "webTimer": "On the web, check the timer here.",
+    "noNotification": "Notifications unavailable. Check device settings.",
+    "saveFailed": "Couldn’t save. Try again.",
+    "restoreFailed": "Couldn’t load saved data. Existing reminders haven’t been changed.",
+    "remindersKept": "Existing reminders are unchanged.",
+    "stale": "Offline · Last known conditions. UV guidance is paused.",
+    "saved": "Saved location",
+    "useLocation": "Update location",
+    "missingUV": "No current UV reading. Check again shortly.",
+    "offline": "Weather unavailable. Check your connection and try again.",
+    "locate": "Use your location for a local forecast and UV readings.",
+    "privacy": "Your last location stays on this device. Open-Meteo receives approximate coordinates and may keep logs with your IP address and location for up to 90 days.",
+    "counts": "{{unread}} unread of {{total}}",
+    "reminders": "Reapplication reminders",
+    "alerts": "Weather alerts",
+    "empty": "New alerts appear here when you check the weather. Choose alerts in Settings.",
+    "select": "Select",
+    "read": "Read",
+    "unread": "Unread",
+    "confirm": "Confirm",
+    "source": "Weather data by Open-Meteo",
+    "about": "About this forecast",
+    "highContrast": "High contrast",
+    "forecast": "10-day forecast",
+    "advice": "Choose broad-spectrum, water-resistant SPF 30 or higher. Check the product label.",
+    "localTime": "Local time",
+    "outside": "Outside now",
+    "notFound": "Page not found",
+    "goHome": "Back to today",
+    "more": "More",
+    "battery": "Reduce glass effects",
+    "skin": "Skin profile",
+    "noData": "Unavailable",
+    "share": "Share",
+    "daylight": "Daylight",
+    "recommend": "Sun protection",
+    "calendar": "Date",
+    "tap": "See details",
+    "show": "Show",
+    "inbox": "In-app alerts",
+    "swimming": "Use a reminder of 40 min or less for water activities. Follow the label and reapply after swimming."
   }
 }

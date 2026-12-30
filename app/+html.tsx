@@ -1,38 +1,37 @@
-import { ScrollViewStyleReset } from 'expo-router/html';
+import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 
-// This file is web-only and used to configure the root HTML for every
-// web page during static rendering.
-// The contents of this function only run in Node.js environments and
-// do not have access to the DOM or browser APIs.
-export default function Root({ children }: { children: React.ReactNode }) {
+export default function Root({ children }: React.PropsWithChildren) {
+  const { headNodes, bodyNodes, htmlAttributes, bodyAttributes } = useServerDocumentContext();
   return (
-    <html lang="en">
+    <html lang="en" {...htmlAttributes}>
       <head>
         <meta charSet="utf-8" />
-        <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-
-        {/* 
-          Disable body scrolling on web. This makes ScrollView components work closer to how they do on native. 
-          However, body scrolling is often nice to have for mobile web. If you want to enable it, remove this line.
-        */}
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#094a46" />
+        <title>Weather Sunscreen</title>
         <ScrollViewStyleReset />
-
-        {/* Using raw CSS styles as an escape-hatch to ensure the background color never flickers in dark-mode. */}
-        <style dangerouslySetInnerHTML={{ __html: responsiveBackground }} />
-        {/* Add any additional <head> elements that you want globally available on web... */}
+        {headNodes}
+        <style>{`
+          @supports (height: 100dvh) { #root { height: 100dvh; } }
+          #root :is([role="button"], [role="tab"], [role="link"], [role="switch"]) {
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+          }
+          #root input[role="switch"] { height: 48px; top: -12px; bottom: auto; }
+          #root :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+          @media (hover: hover) and (pointer: fine) {
+            #root :is([role="button"], [role="link"], [role="tab"]):not([aria-disabled="true"]):hover {
+              box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 28%, transparent);
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            #root :has(> input[role="switch"]) > div { transition: none; }
+          }
+        `}</style>
       </head>
-      <body>{children}</body>
+      <body {...bodyAttributes}>{children}{bodyNodes}</body>
     </html>
   );
 }
-
-const responsiveBackground = `
-body {
-  background-color: #fff;
-}
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #000;
-  }
-}`;

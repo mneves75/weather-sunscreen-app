@@ -1,35 +1,20 @@
-import { StatusBar } from 'expo-status-bar';
-import { Platform, StyleSheet } from 'react-native';
+import Constants from 'expo-constants';
+import { useTranslation } from 'react-i18next';
+import { Card, Copy, ExternalLink, PrivacyLink, Screen } from '@/src/components/ui/Layout';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
-
-export default function ModalScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Modal</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/modal.tsx" />
-
-      {/* Use a light status bar on iOS to account for the black space above the modal */}
-      <StatusBar style={Platform.OS === 'ios' ? 'light' : 'auto'} />
-    </View>
-  );
+export default function About() {
+  const { t } = useTranslation();
+  return <Screen title={t('ui.about')} back>
+    <Card>
+      <Copy tone="title">Weather Sunscreen</Copy>
+      <Copy>{t('settings.versionLabel', { version: Constants.expoConfig?.version })}</Copy>
+      <Copy>{t('ui.privacy')}</Copy>
+      <PrivacyLink />
+      <ExternalLink label={t('ui.source')} url="https://open-meteo.com/" />
+      <Copy>{t('ui.advice')}</Copy>
+      <Copy>{t('ui.label')}</Copy>
+      <ExternalLink label="American Academy of Dermatology"
+        url="https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen" />
+    </Card>
+  </Screen>;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
-});

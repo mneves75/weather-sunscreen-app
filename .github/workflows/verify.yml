@@ -1,0 +1,128 @@
+name: Verify
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run test:ci
+      - run: npm run export:web
+      - name: Verify rendered pages in Chrome
+        env:
+          PROFILE: ${{ contains(github.event.pull_request.body, '[measure-web]') && 'all' || 'smoke' }}
+        run: node scripts/browser-replay.mjs dist .scratch/browser "$PROFILE"
+      - name: Preserve synthetic replay evidence
+        if: always() && hashFiles('.scratch/browser/report.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-observations
+          path: .scratch/browser/
+          retention-days: 3
+          if-no-files-found: error
+
+  native:
+    if: github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.body, '[measure-native]')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            os: ubuntu-latest
+          - platform: ios
+            os: macos-26
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      COCOAPODS_DISABLE_STATS: 'true'
+      NODE_ENV: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+          cache: npm
+      - run: npm ci --include=dev --ignore-scripts --no-audit --no-fund
+      - run: ./node_modules/.bin/expo prebuild --platform ${{ matrix.platform }} --no-install
+      - name: Build the Android release APK for ARM64
+        if: runner.os == 'Linux'
+        working-directory: android
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          ./gradlew :app:assembleRelease --max-workers=2 --no-daemon -PreactNativeArchitectures=arm64-v8a
+          test -s app/build/outputs/apk/release/app-release.apk
+      - name: Build the iOS Release simulator app
+        if: runner.os == 'macOS'
+        run: bash scripts/build-ios-simulator.sh
+      - name: Preserve the app with its executable permissions
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-simulator-release
+          path: ${{ runner.temp }}/weather/ios-release.tar
+          compression-level: 1
+          retention-days: 1
+          if-no-files-found: error
+
+  ios-acceptance:
+    needs: native
+    strategy:
+      fail-fast: false
+      matrix:
+        flow: [reminder, upgrade]
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ios-simulator-release
+          path: ${{ runner.temp }}/weather
+          digest-mismatch: error
+      - name: Verify the ${{ matrix.flow }} flow
+        id: verify-flow
+        run: bash scripts/ios-simulator-check.sh "${{ matrix.flow }}"
+      - name: Preserve Maestro failure screenshots
+        if: failure() && steps.verify-flow.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-${{ matrix.flow }}-failure
+          path: ${{ runner.temp }}/weather/maestro/**/*.png
+          retention-days: 1
+      - name: Preserve the clean-install screenshot
+        if: matrix.flow == 'reminder'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-reminder
+          path: ${{ runner.temp }}/weather/reminder.png
+          retention-days: 3
+          if-no-files-found: error

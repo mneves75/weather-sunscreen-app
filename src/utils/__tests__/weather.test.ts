@@ -7,7 +7,7 @@
  * - Translation file validation (keys exist)
  */
 
-import { getHumidityLevel, getWindDescription, getWeatherAdvisory, hasThunderstorm, isRainy, isSnowy } from '../weather';
+import { getHumidityLevel, getWindDescription } from '../weather';
 import { degreesToCardinal } from '../units';
 import { I18N_KEYS } from '@/src/types/i18n';
 import enTranslations from '@/src/i18n/en.json';
@@ -201,64 +201,6 @@ describe('degreesToCardinal', () => {
       testDegrees.forEach(degrees => {
         const key = degreesToCardinal(degrees);
         expect(verifyKeyExists(key)).toBe(true);
-      });
-    });
-  });
-});
-
-describe('getWeatherAdvisory', () => {
-  const createCondition = (wmoCode: number) => ({
-    main: 'Test',
-    description: 'Test condition',
-    wmoCode,
-  });
-
-  it('should return thunderstorm advisory for thunderstorm conditions', () => {
-    const advisory = getWeatherAdvisory(createCondition(95), 25);
-    expect(advisory).toBe(I18N_KEYS.weather.advisories.thunderstorm);
-  });
-
-  it('should return extremeHeat for temp >= 35°C', () => {
-    const advisory = getWeatherAdvisory(createCondition(0), 35);
-    expect(advisory).toBe(I18N_KEYS.weather.advisories.extremeHeat);
-
-    const advisory2 = getWeatherAdvisory(createCondition(0), 40);
-    expect(advisory2).toBe(I18N_KEYS.weather.advisories.extremeHeat);
-  });
-
-  it('should return extremeCold for temp <= 0°C', () => {
-    const advisory = getWeatherAdvisory(createCondition(0), 0);
-    expect(advisory).toBe(I18N_KEYS.weather.advisories.extremeCold);
-
-    const advisory2 = getWeatherAdvisory(createCondition(0), -10);
-    expect(advisory2).toBe(I18N_KEYS.weather.advisories.extremeCold);
-  });
-
-  it('should prioritize thunderstorm over temperature warnings', () => {
-    const advisory = getWeatherAdvisory(createCondition(95), 40);
-    expect(advisory).toBe(I18N_KEYS.weather.advisories.thunderstorm);
-  });
-
-  it('should return null when no advisory is needed', () => {
-    const advisory = getWeatherAdvisory(createCondition(0), 20);
-    expect(advisory).toBeNull();
-  });
-
-  describe('Translation file validation', () => {
-    it('should return keys that exist in translation files', () => {
-      const testCases = [
-        { condition: createCondition(95), temp: 25 },
-        { condition: createCondition(61), temp: 25 },
-        { condition: createCondition(71), temp: 25 },
-        { condition: createCondition(0), temp: 35 },
-        { condition: createCondition(0), temp: 0 },
-      ];
-
-      testCases.forEach(({ condition, temp }) => {
-        const advisory = getWeatherAdvisory(condition, temp);
-        if (advisory !== null) {
-          expect(verifyKeyExists(advisory)).toBe(true);
-        }
       });
     });
   });

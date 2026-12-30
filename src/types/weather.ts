@@ -23,17 +23,16 @@ export interface WeatherCondition {
 }
 
 export interface WeatherData {
-  isSample?: boolean;
   location: Location;
   current: {
     temperature: number;
-    feelsLike: number;
-    humidity: number;
-    pressure: number;
-    windSpeed: number;
-    windDirection: number;
-    visibility: number;
-    cloudCover: number;
+    feelsLike?: number;
+    humidity?: number;
+    pressure?: number;
+    windSpeed?: number;
+    windDirection?: number;
+    visibility?: number;
+    cloudCover?: number;
     condition: WeatherCondition;
     timestamp: number;
   };
@@ -50,18 +49,11 @@ export interface UVIndex {
   value: number;
   level: UVLevel;
   peakTime?: string;
-  recommendations: UVRecommendation[];
   hourly: UVHourlyPoint[];
   timestamp: number;
 }
 
 export type UVLevel = 'low' | 'moderate' | 'high' | 'very-high' | 'extreme';
-
-export interface UVRecommendation {
-  type: 'spf' | 'clothing' | 'timing' | 'shade' | 'sunglasses';
-  message: string;
-  priority: 'low' | 'medium' | 'high';
-}
 
 export interface DaylightData {
   sunrise: string;
@@ -76,16 +68,16 @@ export interface ForecastDay {
   sunset: string;
   daylight: DaylightData;
   temperature: {
-    min: number;
-    max: number;
-    morning: number;
-    afternoon: number;
-    evening: number;
-    night: number;
+    min?: number;
+    max?: number;
+    morning?: number;
+    afternoon?: number;
+    evening?: number;
+    night?: number;
   };
-  condition: WeatherCondition;
+  condition?: WeatherCondition;
   precipitation: {
-    probability: number;
+    probability?: number;
     amount?: number;
   };
   uvIndex?: {
@@ -93,17 +85,18 @@ export interface ForecastDay {
     level: UVLevel;
   };
   wind: {
-    speed: number;
-    direction: number;
+    speed?: number;
+    direction?: number;
     gusts?: number;
   };
-  humidity: number;
+  humidity?: number;
 }
 
 export interface Forecast {
-  isSample?: boolean;
   location: Location;
   days: ForecastDay[];
+  today?: ForecastDay;
+  upcoming: ForecastDay[];
   updatedAt: number;
 }
 
@@ -120,13 +113,13 @@ export interface WeatherUnits {
 // Open-Meteo API Response Types
 export interface OpenMeteoCurrentWeather {
   temperature_2m: number;
-  relative_humidity_2m: number;
-  apparent_temperature: number;
-  pressure_msl: number;
-  wind_speed_10m: number;
-  wind_direction_10m: number;
-  visibility: number;
-  cloud_cover: number;
+  relative_humidity_2m: number | null;
+  apparent_temperature: number | null;
+  pressure_msl: number | null;
+  wind_speed_10m: number | null;
+  wind_direction_10m: number | null;
+  visibility: number | null;
+  cloud_cover: number | null;
   weather_code: number;
   is_day: 1 | 0;
   time: string;
@@ -136,42 +129,29 @@ export interface OpenMeteoHourlyData {
   time: string[];
   temperature_2m: number[];
   relative_humidity_2m: number[];
-  uv_index: number[];
-  wind_speed_10m: number[];
-  wind_direction_10m: number[];
-  precipitation_probability: number[];
-  cloud_cover: number[];
-  weather_code: number[];
+  uv_index: (number | null)[];
 }
 
 export interface OpenMeteoDailyData {
   time: string[];
-  weather_code: number[];
-  temperature_2m_max: number[];
-  temperature_2m_min: number[];
-  uv_index_max: number[];
+  weather_code: (number | null)[];
+  temperature_2m_max: (number | null)[];
+  temperature_2m_min: (number | null)[];
+  uv_index_max: (number | null)[];
   precipitation_probability_max: number[];
-  wind_speed_10m_max: number[];
-  wind_direction_10m_dominant: number[];
+  wind_speed_10m_max: (number | null)[];
+  wind_direction_10m_dominant: (number | null)[];
   sunrise: string[];
   sunset: string[];
   daylight_duration?: number[];
 }
 
-export interface OpenMeteoUVIndex {
-  latitude: number;
-  longitude: number;
-  generationtime_ms: number;
-  utc_offset_seconds: number;
+export interface WeatherResponse {
   timezone: string;
-  timezone_abbreviation: string;
-  hourly: {
-    time: string[];
-    uv_index: number[];
-  };
-  hourly_units: {
-    uv_index: string;
-  };
+  utc_offset_seconds: number;
+  current: OpenMeteoCurrentWeather;
+  hourly?: OpenMeteoHourlyData;
+  daily?: OpenMeteoDailyData;
 }
 
 // Re-export SkinType from services for convenience

@@ -1,56 +1,9 @@
-fastlane documentation
-----
+# Store automation
 
-# Installation
+The [Fastfile](Fastfile) defines screenshot lanes. Follow [the capture guide](../HOWTO_SCREENSHOTS.md) and run `bundle check` with the frozen [Gemfile](../Gemfile) before using them.
 
-Make sure you have the latest version of the Xcode command line tools installed:
+- The iOS lane checks the expected title on the selected simulator and saves one original PNG. Provide a screen name, the simulator UDID and the language of the current app.
+- The Android lane requires a separate test APK with screenshot instrumentation for `com.mneves.weather_sunscreen_app`. It has no instruction to clear package data or previous screenshots.
+- The combined lane requires both setups. The Maestro flows cover [missing readings](../.maestro/reminder.yaml) and [restoration, Undo and deep links](../.maestro/upgrade.yaml).
 
-```sh
-xcode-select --install
-```
-
-For _fastlane_ installation instructions, see [Installing _fastlane_](https://docs.fastlane.tools/#installing-fastlane)
-
-# Available Actions
-
-### store_screenshots
-
-```sh
-[bundle exec] fastlane store_screenshots
-```
-
-Generate screenshots for both platforms
-
-----
-
-
-## iOS
-
-### ios screenshots
-
-```sh
-[bundle exec] fastlane ios screenshots
-```
-
-Generate localized App Store screenshots
-
-----
-
-
-## Android
-
-### android screenshots
-
-```sh
-[bundle exec] fastlane android screenshots
-```
-
-Generate localized Play Store screenshots
-
-----
-
-This README.md is auto-generated and will be re-generated every time [_fastlane_](https://fastlane.tools) is run.
-
-More information about _fastlane_ can be found on [fastlane.tools](https://fastlane.tools).
-
-The documentation of _fastlane_ can be found on [docs.fastlane.tools](https://docs.fastlane.tools).
+These lanes have no upload or store submission step. Use the [release checklist](../HOWTO.md).

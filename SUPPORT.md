@@ -1,6 +1,6 @@
 # Weather Sunscreen support
 
-For help, [open a support issue](https://github.com/mneves75/weather-sunscreen-app/issues/new). Include the app version shown in Settings, the iOS version and steps to reproduce the problem. Issues are public. Leave out personal information, location and private logs.
+For security or privacy concerns, [report privately](SECURITY.md). For ordinary help, [open a support issue](https://github.com/mneves75/weather-sunscreen-app/issues/new). Include the app version shown in Settings, the iOS version and steps to reproduce the problem. Issues are public. Leave out personal information, location and private logs.
 
 ## UV unavailable
 
@@ -8,7 +8,9 @@ Check your connection and location permission, then tap Retry. The app needs a c
 
 ## Location and reminders
 
-In iOS Settings, check Privacy & Security → Location Services and Notifications for Weather Sunscreen. Location access while using the app is sufficient. Alerts depend on system permissions.
+In the app, open **Settings → Reapplication reminders**. In iOS Settings, allow notifications for Weather Sunscreen. An update can cancel an old alert if the in-app switch is off. The saved timer still works offline. If a timer appears due sooner, check the updated limits of two hours or 40 minutes in swimming mode.
+
+For location, open iOS Settings → Privacy & Security → Location Services. Allow access while using the app.
 
 ## Undo an entry
 

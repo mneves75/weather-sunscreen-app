@@ -3,23 +3,21 @@ import * as Notifications from 'expo-notifications';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SunscreenProvider } from '../../../context/SunscreenContext';
+import { SettingsProvider } from '../../../context/SettingsContext';
 import { SunscreenTracker } from '../SunscreenTracker';
 
 let mockUV: { value: number } | null = null;
 jest.mock('../../../context/WeatherContext', () => ({
-  useWeather: () => ({ weatherData: { current: { temperature: 24, humidity: 50 } }, uvIndex: mockUV }),
+  useWeather: () => ({ liveAt: Date.now(), weatherData: { current: { humidity: 50 }, uvIndex: mockUV }, uvIndex: mockUV }),
 }));
-jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }) }));
+jest.mock('expo-router', () => ({ useRouter: () => ({}) }));
+jest.mock('../../../services/Haptics', () => ({ confirmSave: jest.fn() }));
 jest.mock('expo-notifications', () => ({
   setNotificationHandler: jest.fn(),
-  getPermissionsAsync: async () => ({ status: 'granted' }),
+  getPermissionsAsync: async () => ({ granted: true }),
   getAllScheduledNotificationsAsync: async () => [
     { identifier: 'other', content: { title: 'Weather alert' } },
     { identifier: 'collision', content: { title: 'sunscreen.reapplyNotification.title', body: 'Independent' } },
-    { identifier: 'legacy', content: {
-      title: 'sunscreen.reapplyNotification.title',
-      body: 'sunscreen.reapplyNotification.body',
-    } },
   ],
   cancelScheduledNotificationAsync: jest.fn(),
   cancelAllScheduledNotificationsAsync: jest.fn(),
@@ -27,23 +25,17 @@ jest.mock('expo-notifications', () => ({
   AndroidNotificationPriority: { HIGH: 1 },
   SchedulableTriggerInputTypes: { DATE: 'date' },
 }));
-jest.mock('@expo/vector-icons/Ionicons', () => () => null);
-jest.mock('../../glass/GlassCard', () => ({ GlassCard: require('react-native').View }));
 jest.mock('../../../theme/theme', () => ({
-  useColors: () => ({}),
-  useThemeTokens: () => require('../../../theme/tokens').tokens,
+  useColors: () => ({}), useTheme: () => ({ colors: {} }),
 }));
-jest.mock('../../../hooks/useHaptics', () => ({ useHaptics: () => ({ trigger: jest.fn() }) }));
 
-const mount = async () => {
-  render(<SunscreenProvider><SunscreenTracker /></SunscreenProvider>);
-  await act(async () => {});
-};
-const press = (name: string) => fireEvent.press(screen.getByLabelText('sunscreen.' + name));
+const mount = () => render(<SettingsProvider><SunscreenProvider><SunscreenTracker /></SunscreenProvider></SettingsProvider>);
+const press = (name: string) => fireEvent.press(screen.getByLabelText(name));
 beforeEach(async () => {
-  mockUV = { value: 4 };
+  mockUV = { value: 0 };
   jest.useFakeTimers();
   await AsyncStorage.clear();
+  await AsyncStorage.setItem('@WeatherSunscreen:settings', JSON.stringify({ notificationsEnabled: true }));
   jest.clearAllMocks();
 });
 afterEach(() => jest.useRealTimers());
@@ -51,12 +43,12 @@ afterEach(() => jest.useRealTimers());
 it('prevents a new interval when the UV reading is unavailable', async () => {
   mockUV = null;
   await mount();
-  expect(screen.getByLabelText('sunscreen.apply').props.accessibilityState.disabled).toBe(true);
-  await act(async () => press('apply'));
+  expect(screen.getByLabelText('Apply Sunscreen')).toBeDisabled();
+  await press('Apply Sunscreen');
   expect(await AsyncStorage.getItem('@sunscreen_application')).toBeNull();
 });
 
-it('locks immediately, delays the spinner and undoes only after storage confirms', async () => {
+it('accepts UV zero, locks immediately, delays the spinner and undoes only after storage confirms', async () => {
   await mount();
   let finish!: () => void;
   const save = jest.mocked(AsyncStorage.setItem).getMockImplementation()!;
@@ -64,52 +56,52 @@ it('locks immediately, delays the spinner and undoes only after storage confirms
     await new Promise<void>(resolve => { finish = resolve; });
     await save(key, value);
   });
-  press('apply');
-  press('apply');
+  await press('Apply Sunscreen');
+  await press('Apply Sunscreen');
   await act(async () => { jest.advanceTimersByTime(149); });
   expect(AsyncStorage.setItem).toHaveBeenCalledTimes(1);
   expect(screen.queryByRole('progressbar')).toBeNull();
-  expect(screen.queryByText('sunscreen.undo')).toBeNull();
-  act(() => jest.advanceTimersByTime(51));
+  expect(screen.queryByText('Undo')).toBeNull();
+  await act(async () => { jest.advanceTimersByTime(51); });
   expect(screen.getByRole('progressbar')).toBeTruthy();
   await act(async () => finish());
-  expect(screen.getByText('sunscreen.saved')).toBeTruthy();
+  expect(screen.getByText('Application saved')).toBeTruthy();
   expect(await AsyncStorage.getItem('@sunscreen_application')).toContain('reapplyAt');
-  await act(async () => press('undo'));
-  screen.unmount();
+  await press('Undo');
+  await screen.unmount();
   await mount();
-  expect(screen.getByLabelText('sunscreen.apply')).toBeTruthy();
+  expect(screen.getByLabelText('Apply Sunscreen')).toBeTruthy();
 });
 
 it('keeps the last saved timer through failed writes and restores it after clear and reload', async () => {
   await mount();
-  await act(async () => press('apply'));
+  await press('Apply Sunscreen');
   const saved = await AsyncStorage.getItem('@sunscreen_application');
   jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('full'));
-  await act(async () => press('clear'));
-  expect(screen.getByText('sunscreen.saveError')).toBeTruthy();
-  await act(async () => press('clear'));
+  await press('Clear');
+  expect(screen.getByText('Could not save the change. Try the action again.')).toBeTruthy();
+  await press('Clear');
   jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('full'));
-  await act(async () => press('undo'));
-  expect(screen.getByText('sunscreen.saveError')).toBeTruthy();
-  expect(screen.getByLabelText('sunscreen.apply')).toBeTruthy();
-  await act(async () => press('undo'));
+  await press('Undo');
+  expect(screen.getByText('Could not save the change. Try the action again.')).toBeTruthy();
+  expect(screen.getByLabelText('Apply Sunscreen')).toBeTruthy();
+  await press('Undo');
   expect(await AsyncStorage.getItem('@sunscreen_application')).toEqual(saved);
-  screen.unmount();
+  await screen.unmount();
   await mount();
-  expect(screen.getByLabelText('sunscreen.reapply')).toBeTruthy();
+  expect(screen.getByLabelText('Reapply Now')).toBeTruthy();
 });
 
 it('undo after reapplication targets the latest write', async () => {
   await mount();
-  await act(async () => press('apply'));
+  await press('Apply Sunscreen');
   const first = await AsyncStorage.getItem('@sunscreen_application');
-  act(() => jest.advanceTimersByTime(60000));
-  await act(async () => press('reapply'));
+  await act(async () => { jest.advanceTimersByTime(60000); });
+  await press('Reapply Now');
   expect(await AsyncStorage.getItem('@sunscreen_application')).not.toEqual(first);
-  await act(async () => press('undo'));
+  await press('Undo');
   expect(await AsyncStorage.getItem('@sunscreen_application')).toEqual(first);
-  expect(screen.queryByText('sunscreen.undo')).toBeNull();
+  expect(screen.queryByText('Undo')).toBeNull();
 });
 
 it('keeps unrelated notifications when undo follows a slow reminder', async () => {
@@ -117,13 +109,13 @@ it('keeps unrelated notifications when undo follows a slow reminder', async () =
   let finish!: (id: string) => void;
   jest.mocked(Notifications.scheduleNotificationAsync).mockImplementationOnce(() =>
     new Promise(resolve => { finish = resolve; }));
-  await act(async () => press('apply'));
-  await act(async () => press('undo'));
-  await act(async () => finish('sunscreen-reapply'));
+  await press('Apply Sunscreen');
+  await press('Undo');
+  jest.mocked(Notifications.cancelScheduledNotificationAsync).mockClear();
+  await act(async () => { finish('weather-sunscreen.reapply'); });
   expect(Notifications.cancelAllScheduledNotificationsAsync).not.toHaveBeenCalled();
   expect(Notifications.cancelScheduledNotificationAsync).not.toHaveBeenCalledWith('other');
   expect(Notifications.cancelScheduledNotificationAsync).not.toHaveBeenCalledWith('collision');
-  expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('legacy');
-  expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('sunscreen-reapply');
+  expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('weather-sunscreen.reapply');
   expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
 });

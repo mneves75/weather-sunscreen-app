@@ -2,7 +2,7 @@
  * Theme system with context provider, hooks, and AsyncStorage persistence
  */
 
-import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useColorScheme as useNativeColorScheme } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ThemeMode, ColorScheme, ThemeContextValue, Theme } from '@/src/types/theme';
@@ -22,7 +22,11 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   const systemColorScheme = useNativeColorScheme() ?? 'light';
   const [themeMode, setThemeModeState] = useState<ThemeMode>('system');
   const [highContrast, setHighContrastState] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  const [ready, setReady] = useState(false);
+  const modeEdited = useRef(false);
+  const contrastEdited = useRef(false);
+  const pending = useRef(Promise.resolve());
 
   // Load persisted theme preference on mount
   useEffect(() => {
@@ -33,17 +37,17 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
           AsyncStorage.getItem(HIGH_CONTRAST_KEY),
         ]);
 
-        if (savedThemeMode && ['light', 'dark', 'system'].includes(savedThemeMode)) {
+        if (!modeEdited.current && savedThemeMode && ['light', 'dark', 'system'].includes(savedThemeMode)) {
           setThemeModeState(savedThemeMode as ThemeMode);
         }
 
-        if (savedHighContrast !== null) {
+        if (!contrastEdited.current && savedHighContrast !== null) {
           setHighContrastState(savedHighContrast === 'true');
         }
       } catch (error) {
         logger.error('Failed to load theme preference', error as Error, 'THEME');
       } finally {
-        setIsLoading(false);
+        setReady(true);
       }
     }
 
@@ -76,9 +80,11 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   // Set theme mode with persistence
   const setThemeMode = useCallback(async (mode: ThemeMode) => {
+    modeEdited.current = true;
     setThemeModeState(mode);
     try {
-      await AsyncStorage.setItem(STORAGE_KEY, mode);
+      pending.current = pending.current.catch(() => {}).then(() => AsyncStorage.setItem(STORAGE_KEY, mode));
+      await pending.current;
     } catch (error) {
       logger.error('Failed to save theme mode', error as Error, 'THEME');
     }
@@ -92,9 +98,11 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   // Set high contrast with persistence
   const setHighContrast = useCallback(async (enabled: boolean) => {
+    contrastEdited.current = true;
     setHighContrastState(enabled);
     try {
-      await AsyncStorage.setItem(HIGH_CONTRAST_KEY, enabled.toString());
+      pending.current = pending.current.catch(() => {}).then(() => AsyncStorage.setItem(HIGH_CONTRAST_KEY, enabled.toString()));
+      await pending.current;
     } catch (error) {
       logger.error('Failed to save high contrast preference', error as Error, 'THEME');
     }
@@ -122,14 +130,9 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     theme,
   ]);
 
-  // Don't render until theme is loaded from storage
-  if (isLoading) {
-    return null;
-  }
-
   return (
     <ThemeContext.Provider value={value}>
-      {children}
+      {ready && children}
     </ThemeContext.Provider>
   );
 }

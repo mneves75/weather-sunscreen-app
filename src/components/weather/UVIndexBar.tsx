@@ -52,6 +52,8 @@ export const UVIndexBar: React.FC<UVIndexBarProps> = ({
   );
 
   const gradient = useMemo(() => getUVBarGradient(clampedValue), [clampedValue]);
+  const palette = isDark ? gradient.dark : gradient.light;
+  const stops: [string, string, ...string[]] = [palette[0], palette[1] ?? palette[0], ...palette.slice(2)];
   const barColor = useMemo(() => getUVBarColor(clampedValue), [clampedValue]);
   const indicatorColor = isDark ? barColor.dark : barColor.light;
 
@@ -102,12 +104,14 @@ export const UVIndexBar: React.FC<UVIndexBarProps> = ({
             backgroundColor: trackBackground,
           },
         ]}
+        accessible
+        accessibilityLabel={t('uv.index', 'UV Index')}
         accessibilityRole="progressbar"
         accessibilityValue={{
           min: 0,
           max,
           now: clampedValue,
-          text: t('uv.index', 'UV Index'),
+          text: clampedValue.toFixed(0) + ' · ' + uvLabel,
         }}
         accessibilityHint={t('uv.protection', 'Protection recommended')}
       >
@@ -120,7 +124,7 @@ export const UVIndexBar: React.FC<UVIndexBarProps> = ({
           ]}
         >
           <LinearGradient
-            colors={isDark ? gradient.dark : gradient.light}
+            colors={stops}
             start={{ x: 0, y: 0.5 }}
             end={{ x: 1, y: 0.5 }}
             style={StyleSheet.absoluteFill}

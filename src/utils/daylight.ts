@@ -104,23 +104,3 @@ export function getCurrentDaylightProgress(
   if (progress >= 1) return 1;
   return progress;
 }
-
-/**
- * Calculate the sun angle (degrees) for daylight arc visualization.
- * Returns angle in range [0, 180], where 0 = sunrise, 90 = solar noon, 180 = sunset.
- */
-export function getSunAngle(
-  time: Date | string,
-  sunriseIso: string,
-  sunsetIso: string
-): number {
-  const reference =
-    typeof time === 'string' ? new Date(time).getTime() : time instanceof Date ? time.getTime() : NaN;
-
-  if (Number.isNaN(reference)) {
-    return 0;
-  }
-
-  const progress = getCurrentDaylightProgress(sunriseIso, sunsetIso, new Date(reference));
-  return Math.max(0, Math.min(180, progress * 180));
-}

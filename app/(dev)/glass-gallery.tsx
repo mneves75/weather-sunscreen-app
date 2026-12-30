@@ -33,7 +33,33 @@ import {
   useGlassEffect,
 } from '@/src/components/glass';
 import { useTheme, useThemeTokens } from '@/src/theme';
-import { Ionicons } from '@expo/vector-icons';
+import Box from 'lucide-react-native/icons/box';
+import CircleCheck from 'lucide-react-native/icons/circle-check';
+import CircleX from 'lucide-react-native/icons/circle-x';
+import Contrast from 'lucide-react-native/icons/contrast';
+import Eye from 'lucide-react-native/icons/eye';
+import EyeOff from 'lucide-react-native/icons/eye-off';
+import Gauge from 'lucide-react-native/icons/gauge';
+import Heart from 'lucide-react-native/icons/heart';
+import House from 'lucide-react-native/icons/house';
+import Info from 'lucide-react-native/icons/info';
+import Layers from 'lucide-react-native/icons/layers';
+import Minus from 'lucide-react-native/icons/minus';
+import Plus from 'lucide-react-native/icons/plus';
+import Settings from 'lucide-react-native/icons/settings';
+import TriangleAlert from 'lucide-react-native/icons/triangle-exclamation-point';
+import Zap from 'lucide-react-native/icons/zap';
+
+const glyphs = {
+  'cube-outline': Box, 'layers-outline': Layers, home: House, heart: Heart, settings: Settings,
+  flash: Zap, speedometer: Gauge, remove: Minus, add: Plus, warning: TriangleAlert,
+  'eye-off': EyeOff, contrast: Contrast, 'information-circle': Info, 'checkmark-circle': CircleCheck,
+  'close-circle': CircleX, eye: Eye,
+};
+function GalleryIcon({ name, size, color }: { name: keyof typeof glyphs; size: number; color: string }) {
+  const Glyph = glyphs[name];
+  return <Glyph size={size} color={color} />;
+}
 
 export default function GlassGalleryScreen() {
   const { colors, isDark } = useTheme();
@@ -109,7 +135,7 @@ export default function GlassGalleryScreen() {
             disabled={isScrolling}
             style={[styles.example, { padding: spacing.lg }]}
           >
-            <Ionicons name="cube-outline" size={32} color={colors.primary} />
+            <GalleryIcon name="cube-outline" size={32} color={colors.primary} />
             <Text style={[styles.exampleText, { color: colors.text }]}>
               Basic glass effect
             </Text>
@@ -126,7 +152,7 @@ export default function GlassGalleryScreen() {
             disabled={isScrolling}
             style={styles.example}
           >
-            <Ionicons name="layers-outline" size={32} color={colors.primary} />
+            <GalleryIcon name="layers-outline" size={32} color={colors.primary} />
             <Text style={[styles.exampleText, { color: colors.text }]}>
               Elevation 1 (Subtle)
             </Text>
@@ -137,7 +163,7 @@ export default function GlassGalleryScreen() {
             disabled={isScrolling}
             style={styles.example}
           >
-            <Ionicons name="layers-outline" size={32} color={colors.primary} />
+            <GalleryIcon name="layers-outline" size={32} color={colors.primary} />
             <Text style={[styles.exampleText, { color: colors.text }]}>
               Elevation 3 (Medium)
             </Text>
@@ -148,7 +174,7 @@ export default function GlassGalleryScreen() {
             disabled={isScrolling}
             style={styles.example}
           >
-            <Ionicons name="layers-outline" size={32} color={colors.primary} />
+            <GalleryIcon name="layers-outline" size={32} color={colors.primary} />
             <Text style={[styles.exampleText, { color: colors.text }]}>
               Elevation 5 (High)
             </Text>
@@ -166,19 +192,19 @@ export default function GlassGalleryScreen() {
               disabled={isScrolling}
               style={[styles.mergedItem, { padding: spacing.md }]}
             >
-              <Ionicons name="home" size={24} color={colors.primary} />
+              <GalleryIcon name="home" size={24} color={colors.primary} />
             </GlassView>
             <GlassView
               disabled={isScrolling}
               style={[styles.mergedItem, { padding: spacing.md }]}
             >
-              <Ionicons name="heart" size={24} color="#FF3B30" />
+              <GalleryIcon name="heart" size={24} color="#FF3B30" />
             </GlassView>
             <GlassView
               disabled={isScrolling}
               style={[styles.mergedItem, { padding: spacing.md }]}
             >
-              <Ionicons name="settings" size={24} color="#8E8E93" />
+              <GalleryIcon name="settings" size={24} color="#8E8E93" />
             </GlassView>
           </GlassContainer>
         </Section>
@@ -188,7 +214,7 @@ export default function GlassGalleryScreen() {
           <GlassCard disabled={isScrolling}>
             <View style={styles.controlRow}>
               <View style={styles.controlLabel}>
-                <Ionicons name="flash" size={20} color={colors.primary} />
+                <GalleryIcon name="flash" size={20} color={colors.primary} />
                 <Text style={[styles.controlText, { color: colors.text }]}>
                   Performance Mode
                 </Text>
@@ -207,7 +233,7 @@ export default function GlassGalleryScreen() {
           <GlassCard disabled={isScrolling}>
             <View style={styles.controlRow}>
               <View style={styles.controlLabel}>
-                <Ionicons name="speedometer" size={20} color={colors.primary} />
+                <GalleryIcon name="speedometer" size={20} color={colors.primary} />
                 <Text style={[styles.controlText, { color: colors.text }]}>
                   Scroll State
                 </Text>
@@ -242,7 +268,7 @@ export default function GlassGalleryScreen() {
               style={[styles.countButton, { backgroundColor: colors.primary }]}
               onPress={() => setGlassCount(Math.max(1, glassCount - 1))}
             >
-              <Ionicons name="remove" size={20} color="#fff" />
+              <GalleryIcon name="remove" size={20} color="#fff" />
             </TouchableOpacity>
 
             <Text style={[styles.countText, { color: colors.text }]}>
@@ -253,7 +279,7 @@ export default function GlassGalleryScreen() {
               style={[styles.countButton, { backgroundColor: colors.primary }]}
               onPress={() => setGlassCount(Math.min(20, glassCount + 1))}
             >
-              <Ionicons name="add" size={20} color="#fff" />
+              <GalleryIcon name="add" size={20} color="#fff" />
             </TouchableOpacity>
           </View>
 
@@ -279,7 +305,7 @@ export default function GlassGalleryScreen() {
                 { backgroundColor: '#FF9500', borderRadius: borderRadius.md },
               ]}
             >
-              <Ionicons name="warning" size={20} color="#fff" />
+              <GalleryIcon name="warning" size={20} color="#fff" />
               <Text style={styles.warningText}>
                 ⚠️ Performance may degrade with {glassCount} glass elements
               </Text>
@@ -295,7 +321,7 @@ export default function GlassGalleryScreen() {
 
           <GlassCard disabled={isScrolling}>
             <View style={styles.accessibilityItem}>
-              <Ionicons name="eye-off" size={20} color={colors.primary} />
+              <GalleryIcon name="eye-off" size={20} color={colors.primary} />
               <Text style={[styles.accessibilityText, { color: colors.text }]}>
                 Settings → Accessibility → Display → Reduce Transparency
               </Text>
@@ -304,7 +330,7 @@ export default function GlassGalleryScreen() {
 
           <GlassCard disabled={isScrolling}>
             <View style={styles.accessibilityItem}>
-              <Ionicons name="contrast" size={20} color={colors.primary} />
+              <GalleryIcon name="contrast" size={20} color={colors.primary} />
               <Text style={[styles.accessibilityText, { color: colors.text }]}>
                 Settings → Accessibility → Display → Increase Contrast
               </Text>
@@ -373,13 +399,13 @@ function InfoCard({
 }: {
   label: string;
   value: string;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: keyof typeof glyphs;
   colors: any;
 }) {
   return (
     <GlassCard elevation={1} style={styles.infoCard}>
       <View style={styles.infoRow}>
-        <Ionicons name={icon} size={20} color={colors.primary} />
+        <GalleryIcon name={icon} size={20} color={colors.primary} />
         <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{label}</Text>
       </View>
       <Text style={[styles.infoValue, { color: colors.text }]}>{value}</Text>

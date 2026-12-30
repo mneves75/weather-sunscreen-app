@@ -2,6 +2,7 @@
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "strict": true,
+    "types": ["jest", "node", "react"],
     "paths": {
       "@/*": [
         "./*"
@@ -9,8 +10,8 @@
     }
   },
   "include": [
-    "**/*.ts",
-    "**/*.tsx",
+    "app",
+    "src",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
   ]

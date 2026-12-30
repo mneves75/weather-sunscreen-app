@@ -1,6 +1,6 @@
 # SunscreenTracker UI Improvements
 
-[Version 1.2.3 tracker behavior, iOS build and verification](ios-release.md)
+[Current tracker behavior, iOS build and verification](ios-release.md)
 
 **Date:** 2025-10-03
 **Component:** `src/components/weather/SunscreenTracker.tsx`

@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 1.4.0 candidate
+
+#### Changed
+
+- Moved to Expo SDK 58, React Native 0.88.2, React 19.3 and Jest 30.5.2. Updated the npm and Ruby lockfiles, native configuration and CI. The generated minimum iOS version is 16.4.
+- Kept the App Store bundle identifier `com.mneves.weather-suncreen-app` and restored the valid historical Android package `com.mneves.weather_sunscreen_app`.
+- Combined current conditions, hourly UV and ten forecast days in one Open-Meteo request. Limited transmitted precision to two decimal places. Added a five-minute cache and a labelled stale state.
+- Replaced font-dependent icons with local SVGs. Settings, alert history, forecast and UV details now share data and units.
+- Kept skin preferences, translation, weather alerts and reminders on device. Removed unused AI and translation clients.
+
+#### Fixed
+
+- Expired UV guidance now disappears during a slow refresh. A tap after five minutes leaves the existing reminder unchanged, even if the phone has just woken up.
+- Matched the current forecast to the observation's local date. Missing temperatures stay blank and tomorrow's rain no longer triggers today's alert.
+- Kept scheduled reminders intact when saved settings or a timer cannot be read. Retry can recover a temporary read failure. Personalized SPF waits for the saved skin profile.
+- Reserved the same space for the timer text and action icon during recovery so the forecast and button stay in place on Retry.
+- Reserved two lines for the timer heading and a consistent space for Clear and Limpar. Shorter titles keep the saved timer readable when changing languages after Undo.
+- Restored flat coordinates saved by older versions. On phones with denied permission, the saved location now includes a direct link to system settings.
+- Aligned displayed UV numbers and categories, kept missing readings unknown and grouped hourly samples by the forecast's local calendar date.
+- Prevented late requests and geocoding from overwriting a newer fix. Reused nearby saved locations and released late watcher subscriptions.
+- Kept saved timers available offline and preserved Undo after failed writes. Restored deadlines use the earlier of the saved time and the new maximum of two hours or 40 minutes in swimming mode.
+- Retired previous reminder identifiers. The app only schedules a replacement when reminders are enabled, iOS permits alerts and the deadline is still ahead. Unrelated notifications are preserved.
+- Updated Expo's static HTML template. Added cold-load browser checks, interaction measurements and bounded state model checks.
+- Kept zero wind readings distinct from missing wind data. Avoided requesting a system-wide accuracy change on Android.
+- Stacked location and settings controls for large text. Verified the selected simulator, foreground app and visible localized heading before saving a store screenshot.
+- Separated the iOS Release build from the simulator checks. Clean installation and reminder restoration now use fresh simulators and the same archived binary.
+
 ## [1.2.3] - 2026-12-29
 
 ### Changed

@@ -33,7 +33,7 @@
  */
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { AccessibilityInfo, AppState, AppStateStatus, Platform } from 'react-native';
+import { AccessibilityInfo, AppState,  Platform } from 'react-native';
 
 /**
  * Glass Effect Context Type Definition
@@ -96,7 +96,7 @@ export function GlassEffectProvider({
   const [reduceTransparency, setReduceTransparency] = useState(false);
 
   // STATE: Current app state (active, background, inactive)
-  const [appState, setAppState] = useState<AppStateStatus>(AppState.currentState);
+  const [appState, setAppState] = useState<string>(AppState.currentState ?? 'active');
 
   /**
    * EFFECT: Check accessibility settings on mount

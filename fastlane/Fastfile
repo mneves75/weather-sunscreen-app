@@ -1,43 +1,37 @@
 default_platform(:ios)
 
+private_lane :capture_apple_screen do |options|
+  ensure_bundle_exec
+  screen = options[:screen] || UI.user_error!("Supply screen:home, uv, forecast, settings, messages or details")
+  target = options[:ipad] ? "ios-ipad" : "ios"
+  sh("node", File.expand_path("../scripts/capture-store.mjs", __dir__), target, screen)
+end
+
+private_lane :capture_android_screens do
+  ensure_bundle_exec
+  screengrab(
+    clear_previous_screenshots: false,
+    app_package_name: "com.mneves.weather_sunscreen_app",
+    use_tests_in_packages: ["com.mneves.weather_sunscreen_app"]
+  )
+end
+
 platform :ios do
-  desc "Generate localized App Store screenshots"
-  lane :screenshots do
-    UI.important("Note: iOS screenshot automation requires UI test setup")
-    UI.important("This lane is temporarily disabled until UI tests are configured")
-    
-    # Alternative: launch simulator manually for screenshots
-    # ensure_bundle_exec
-    # snapshot(
-    #   clean: true,
-    #   reinstall_app: true,
-    #   erase_simulator: false
-    # )
-    
-    UI.message("For now, please take screenshots manually:")
-    UI.message("1. Run: bun run ios")
-    UI.message("2. Navigate through app screens")
-    UI.message("3. Use Xcode's Debug menu > Take Screenshot")
+  desc "Capture the selected screen of a running simulator"
+  lane :screenshots do |options|
+    capture_apple_screen(options)
   end
 end
 
 platform :android do
-  desc "Generate localized Play Store screenshots"
+  desc "Run the installed screenshot instrumentation"
   lane :screenshots do
-    ensure_bundle_exec
-    screengrab(
-      clear_previous_screenshots: true,
-      app_package_name: "com.mneves.weather_sunscreen_app",
-      use_tests_in_packages: ["com.mneves.weather_sunscreen_app"],
-      test_instrumentation_runner_argument: {
-        "clearPackageData" => "true"
-      }
-    )
+    capture_android_screens
   end
 end
 
-desc "Generate screenshots for both platforms"
-lane :store_screenshots do
-  ios.screenshots
-  android.screenshots
+desc "Capture an iOS screen and run Android instrumentation"
+lane :store_screenshots do |options|
+  capture_apple_screen(options)
+  capture_android_screens
 end

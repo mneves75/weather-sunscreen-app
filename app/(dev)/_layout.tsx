@@ -1,14 +1,8 @@
-/**
- * Developer routes layout
- */
+import { Redirect, Stack } from 'expo-router';
 
-import { Stack } from 'expo-router';
+export const unstable_settings = { initialRouteName: 'glass-gallery' };
 
-export default function DevLayout() {
-  return (
-    <Stack screenOptions={{ headerShown: true }}>
-      <Stack.Screen name="icon-gallery" options={{ title: 'Icon Gallery' }} />
-      <Stack.Screen name="glass-gallery" options={{ title: 'Glass Gallery' }} />
-    </Stack>
-  );
+export default function Layout() {
+  if (!__DEV__) return <Redirect href="/" />;
+  return <Stack screenOptions={{ headerShown: false }} />;
 }

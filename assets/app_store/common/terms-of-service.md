@@ -1,6 +1,9 @@
 # Terms of Service - Weather Sunscreen App
 
-Draft for review. The provider and support references were updated on December 29, 2026.
+> Historical text from 2025. The descriptions of providers, features and contact addresses predate 1.4.0. Do not submit this file as current store copy. See the [candidate notice](privacy-policy.md) and [publication checks](../ios/app-store-metadata.md#publication-checks).
+
+**Effective Date:** October 8, 2025  
+**Last Updated:** October 8, 2025
 
 ## Agreement Overview
 
@@ -101,7 +104,7 @@ We are not liable for:
 
 ## Privacy and Data Protection
 
-Your privacy is important. See our Privacy Policy at [Privacy Policy](privacy-policy.md) for complete information about:
+See the [privacy policy](privacy-policy.md) for details about
 - What data we collect (location, usage, preferences)
 - How we protect and use your data
 - Your rights and choices

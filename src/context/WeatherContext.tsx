@@ -1,283 +1,85 @@
-/**
- * Weather context for app-wide weather state management
- */
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState } from 'react-native';
+import { usePosition } from '@/src/hooks/useLocation';
+import { FRESH, MAX_STALE, locationKey, snapshotAt, weatherService, type Snapshot } from '@/src/services/WeatherService';
 
-import { alertRuleEngine, weatherService } from '@/src/services';
-import { logger } from '@/src/services/LoggerService';
-import { Coordinates, Forecast, Location, UVIndex, WeatherData } from '@/src/types';
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+type Reading = { key: string; busy: boolean; snapshot?: Snapshot };
 
-interface WeatherContextValue {
-  // State
-  weatherData: WeatherData | null;
-  forecast: Forecast | null;
-  uvIndex: UVIndex | null;
-  currentLocation: Coordinates | null;
-  currentLocationDetails: Location | null;
+function useConditions() {
+  const position = usePosition();
+  const { place } = position;
+  const point = place?.coordinates;
+  const key = point ? locationKey(point) : '';
+  const [reading, setReading] = useState<Reading>();
+  const request = useRef(0);
+  const refresh = useCallback(async (force = true) => {
+    if (!point) return;
+    const id = ++request.current;
+    setReading(previous => ({ key, busy: true, snapshot: previous?.key === key ? previous.snapshot : undefined }));
+    const snapshot = await weatherService.load({ coordinates: point }, force);
+    if (id === request.current) setReading({ key, busy: false, snapshot });
+  }, [point, key]);
 
-  // Loading states
-  isLoadingWeather: boolean;
-  isLoadingForecast: boolean;
-  isLoadingUV: boolean;
-
-  // Error states
-  weatherError: Error | null;
-  forecastError: Error | null;
-  uvError: Error | null;
-
-  // Actions
-  setLocation: (coords: Coordinates, details?: Partial<Location>) => void;
-  refreshWeather: () => Promise<void>;
-  refreshForecast: () => Promise<void>;
-  refreshUV: () => Promise<void>;
-  refreshAll: () => Promise<void>;
-}
-
-const WeatherContext = createContext<WeatherContextValue | undefined>(undefined);
-
-interface WeatherProviderProps {
-  children: React.ReactNode;
-}
-
-export function WeatherProvider({ children }: WeatherProviderProps) {
-  const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
-  const [forecast, setForecast] = useState<Forecast | null>(null);
-  const [uvIndex, setUVIndex] = useState<UVIndex | null>(null);
-  const [currentLocation, setCurrentLocation] = useState<Coordinates | null>(null);
-  const [currentLocationDetails, setCurrentLocationDetails] = useState<Location | null>(null);
-
-  const [isLoadingWeather, setIsLoadingWeather] = useState(false);
-  const [isLoadingForecast, setIsLoadingForecast] = useState(false);
-  const [isLoadingUV, setIsLoadingUV] = useState(false);
-
-  const [weatherError, setWeatherError] = useState<Error | null>(null);
-  const [forecastError, setForecastError] = useState<Error | null>(null);
-  const [uvError, setUVError] = useState<Error | null>(null);
-
-  const isRefreshingAllRef = useRef(false);
-
-  // Refresh weather data
-  const refreshWeather = useCallback(async () => {
-    if (!currentLocation) {
-      logger.warn('Cannot refresh weather: no location set', 'WEATHER');
-      return;
-    }
-
-    setIsLoadingWeather(true);
-    setWeatherError(null);
-
-    try {
-      logger.info('Refreshing weather data', 'WEATHER', {
-        location: currentLocation,
-        details: currentLocationDetails ?? undefined,
-      });
-      const data = await weatherService.getWeatherData(
-        currentLocation,
-        currentLocationDetails ?? undefined
-      );
-
-      const enrichedData = currentLocationDetails
-        ? {
-            ...data,
-            location: {
-              coordinates: data.location.coordinates ?? currentLocation,
-              city: currentLocationDetails.city ?? data.location.city,
-              country: currentLocationDetails.country ?? data.location.country,
-              timezone: data.location.timezone ?? currentLocationDetails.timezone,
-            },
-          }
-        : data;
-
-      setWeatherData(enrichedData);
-    } catch (error) {
-      logger.error('Failed to refresh weather', error as Error, 'WEATHER');
-      setWeatherError(error as Error);
-    } finally {
-      setIsLoadingWeather(false);
-    }
-  }, [currentLocation, currentLocationDetails]);
-
-  // Refresh forecast data
-  const refreshForecast = useCallback(async () => {
-    if (!currentLocation) {
-      logger.warn('Cannot refresh forecast: no location set', 'WEATHER');
-      return;
-    }
-
-    setIsLoadingForecast(true);
-    setForecastError(null);
-
-    try {
-      logger.info('Refreshing forecast', 'WEATHER', {
-        location: currentLocation,
-        details: currentLocationDetails ?? undefined,
-      });
-      const data = await weatherService.getForecast(
-        currentLocation,
-        currentLocationDetails ?? undefined
-      );
-      setForecast(data);
-    } catch (error) {
-      logger.error('Failed to refresh forecast', error as Error, 'WEATHER');
-      setForecastError(error as Error);
-    } finally {
-      setIsLoadingForecast(false);
-    }
-  }, [currentLocation, currentLocationDetails]);
-
-  const refreshUV = useCallback(async () => {
-    if (!currentLocation) {
-      logger.warn('Cannot refresh UV: no location set', 'WEATHER');
-      return;
-    }
-
-    setIsLoadingUV(true);
-    setUVError(null);
-
-    try {
-      logger.info('Refreshing UV index', 'WEATHER', { location: currentLocation });
-      const data = await weatherService.getUVIndex(currentLocation);
-
-      logger.info('UV index fetched successfully', 'WEATHER', {
-        location: currentLocation,
-        uvValue: data.value,
-        uvLevel: data.level,
-      });
-
-      // Update state with UV data (ensures UI has data to display)
-      setUVIndex(data);
-    } catch (error) {
-      logger.error('Failed to refresh UV', error as Error, 'WEATHER');
-      setUVIndex(null);
-      setUVError(error as Error);
-    } finally {
-      setIsLoadingUV(false);
-    }
-  }, [currentLocation]);
-
-  // Refresh all data with proper error handling
-  const refreshAll = useCallback(async () => {
-    if (isRefreshingAllRef.current) {
-      logger.debug('Skipping refreshAll: refresh already in progress', 'WEATHER');
-      return;
-    }
-
-    isRefreshingAllRef.current = true;
-    const sources = ['weather', 'forecast', 'uv'] as const;
-
-    try {
-      const results = await Promise.allSettled([
-        refreshWeather(),
-        refreshForecast(),
-        refreshUV(),
-      ]);
-
-      results.forEach((result, index) => {
-        if (result.status === 'rejected') {
-          const source = sources[index] ?? 'unknown';
-          logger.error(`Failed to refresh ${source}`, result.reason, 'WEATHER');
-        }
-      });
-
-      if (results.every(result => result.status === 'rejected')) {
-        logger.warn('All refresh operations failed', 'WEATHER');
-      }
-    } finally {
-      isRefreshingAllRef.current = false;
-    }
-  }, [refreshWeather, refreshForecast, refreshUV]);
-
-  // Set location and automatically fetch data
-  const setLocation = useCallback((coords: Coordinates, details?: Partial<Location>) => {
-    logger.info('Setting new location', 'WEATHER', { coords, details });
-    setCurrentLocation(coords);
-    setCurrentLocationDetails(prev => {
-      if (details) {
-        return {
-          coordinates: coords,
-          city: details.city,
-          country: details.country,
-          timezone: details.timezone ?? prev?.timezone,
-        };
-      }
-
-      if (
-        prev &&
-        prev.coordinates.latitude === coords.latitude &&
-        prev.coordinates.longitude === coords.longitude
-      ) {
-        return { ...prev, coordinates: coords };
-      }
-
-      return {
-        coordinates: coords,
-      };
+  useEffect(() => {
+    if (!key) return;
+    void refresh(false);
+    const listener = AppState.addEventListener('change', state => {
+      if (state === 'active') void refresh(false);
     });
-  }, []);
+    return () => {
+      ++request.current;
+      listener.remove();
+    };
+  }, [key, refresh]);
+  useEffect(() => () => weatherService.cancel(), []);
 
-  // Auto-refresh when location changes - detect coordinate changes
-  // Use ref to avoid dependency on refreshAll which causes excessive re-renders
-  const refreshAllRef = useRef(refreshAll);
-  refreshAllRef.current = refreshAll;
-
+  const current = key === reading?.key ? reading : undefined;
+  const snapshot = current?.snapshot && snapshotAt(current.snapshot, Date.now());
+  const liveAt = snapshot?.source === 'live' ? snapshot.at : undefined;
+  const expiresAt = snapshot?.data ? snapshot.at + MAX_STALE : undefined;
   useEffect(() => {
-    if (currentLocation) {
-      // Add small delay to prevent rapid successive calls
-      const timeoutId = setTimeout(() => {
-        void refreshAllRef.current();
-      }, 100);
-      return () => clearTimeout(timeoutId);
-    }
-  }, [currentLocation?.latitude, currentLocation?.longitude]);
-
-  // Trigger alert evaluation when weather data updates
-  useEffect(() => {
-    if (weatherData && !weatherData.isSample) {
-      // Evaluate alert rules when weather data is available
-      // This is non-blocking and will generate messages if conditions are met
-      alertRuleEngine.evaluateRules({
-        weather: weatherData,
-        // Note: UV data would be passed here if available
-      }).catch(error => {
-        logger.warn('Failed to evaluate alert rules', 'WEATHER', { error });
-        // Don't throw - alert evaluation is not critical for weather display
-      });
-    }
-  }, [weatherData]);
-
-  const value: WeatherContextValue = {
-    weatherData,
-    forecast,
-    uvIndex,
-    currentLocation,
-    currentLocationDetails,
-    isLoadingWeather,
-    isLoadingForecast,
-    isLoadingUV,
-    weatherError,
-    forecastError,
-    uvError,
-    setLocation,
-    refreshWeather,
-    refreshForecast,
-    refreshUV,
-    refreshAll,
+    if (!current?.snapshot) return;
+    const now = Date.now();
+    // A cache hit inherits the original deadline. A slow request must not postpone it.
+    const next = liveAt !== undefined ? liveAt + FRESH : Math.min(now + FRESH, expiresAt ?? Infinity);
+    const timer = setTimeout(() => {
+      if (AppState.currentState === 'active') void refresh(false);
+    }, Math.max(0, next - now));
+    return () => clearTimeout(timer);
+  }, [current, liveAt, expiresAt, refresh]);
+  const data = snapshot?.data;
+  const loading = position.phase === 'restoring' || (!place && position.phase === 'requesting')
+    || (!!place && (!current || current.busy));
+  const location = useMemo(() => place && {
+    ...place, timezone: data?.weather.location.timezone ?? place.timezone,
+  }, [place, data]);
+  const weatherData = useMemo(() => data && location ? {
+    ...data.weather, location, uvIndex: liveAt !== undefined ? data.weather.uvIndex : undefined,
+  } : null, [data, location, liveAt]);
+  const forecast = useMemo(() => {
+    if (!data?.days.length || !location) return null;
+    const days = liveAt === undefined ? data.days.map(day => ({ ...day, uvIndex: undefined })) : data.days;
+    return {
+      days, location, updatedAt: data.weather.current.timestamp,
+      today: days.find(day => day.date === data.localDate),
+      upcoming: days.filter(day => day.date > data.localDate),
+    };
+  }, [data, location, liveAt]);
+  return {
+    position, weatherData, forecast, uvIndex: weatherData?.uvIndex ?? null,
+    source: snapshot?.source, liveAt, currentLocation: place?.coordinates, loading, refresh,
   };
-
-  return (
-    <WeatherContext.Provider value={value}>
-      {children}
-    </WeatherContext.Provider>
-  );
 }
 
-/**
- * Hook to access weather context
- */
-export function useWeather(): WeatherContextValue {
-  const context = useContext(WeatherContext);
-  if (context === undefined) {
-    throw new Error('useWeather must be used within a WeatherProvider');
-  }
-  return context;
+const WeatherContext = createContext<ReturnType<typeof useConditions> | null>(null);
+
+export function WeatherProvider({ children }: React.PropsWithChildren) {
+  const value = useConditions();
+  return <WeatherContext.Provider value={value}>{children}</WeatherContext.Provider>;
+}
+
+export function useWeather() {
+  const value = useContext(WeatherContext);
+  if (!value) throw new Error('Missing WeatherProvider');
+  return value;
 }

@@ -1,0 +1,45 @@
+appId: ${APP_ID}
+name: Read the old location and deadline after permission denial
+---
+- launchApp:
+    permissions:
+      all: deny
+- assertVisible: "Saved location"
+- assertVisible: "Open Settings"
+- scrollUntilVisible:
+    element: "Reapply Now"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "(5[0-9]|60) min"
+- tapOn: "Clear"
+- assertVisible: "Application cleared"
+- tapOn: "Undo"
+- assertVisible: "Change undone"
+- assertVisible: "(5[0-9]|60) min"
+- stopApp
+- launchApp:
+    permissions:
+      all: deny
+- assertVisible: "Saved location"
+- scrollUntilVisible:
+    element: "Reapply Now"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "(5[0-9]|60) min"
+- stopApp
+- openLink: "weathersunscreenapp:///settings"
+# iOS can ask for confirmation on the first link or open Settings directly.
+- assertVisible: "^(Open|Appearance)$"
+- runFlow:
+    when:
+      visible: "^Open$"
+    commands:
+      - tapOn:
+          text: "^Open$"
+          enabled: true
+          retryTapIfNoChange: true
+      - assertNotVisible: "^Open$"
+- assertVisible: "Appearance"
+- openLink: "weathersunscreenapp:///weather"
+- assertVisible: "Details"
+- assertNotVisible: "Appearance"

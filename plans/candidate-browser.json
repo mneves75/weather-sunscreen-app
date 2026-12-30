@@ -1,0 +1,4684 @@
+{
+  "headline": {
+    "revision": "ae8908a",
+    "chrome": "159.0.8154.113",
+    "coldVisits": 77,
+    "standardVisits": 68,
+    "clicks": 116,
+    "failed": 0,
+    "shifts": {
+      "standard": 0,
+      "allCold": 0,
+      "interactions": 2,
+      "afterRecentInput": 2,
+      "interactionOrigins": [
+        [
+          390,
+          "Portuguese",
+          1
+        ],
+        [
+          1440,
+          "Portuguese",
+          1
+        ]
+      ]
+    },
+    "minimumObservedTarget": 48,
+    "matched": {
+      "pages": 60,
+      "received": {
+        "before": 104462694,
+        "after": 26541152,
+        "reductionPercent": 74.59
+      },
+      "sumWithHeaderEstimates": {
+        "before": 104736236,
+        "after": 26902682,
+        "reductionPercent": 74.31
+      },
+      "shifts": [
+        66,
+        0
+      ]
+    },
+    "totalReceived": {
+      "before": 118718502,
+      "after": 30194480,
+      "reductionPercent": 74.57
+    },
+    "canonical": [
+      {
+        "path": "/",
+        "bytes": {
+          "before": 1781976,
+          "after": 453896,
+          "reductionPercent": 74.53
+        },
+        "fcpMs": {
+          "before": 7132,
+          "after": 2668,
+          "reductionPercent": 62.59
+        },
+        "lcpMs": {
+          "before": 7136,
+          "after": 2668,
+          "reductionPercent": 62.61
+        },
+        "shifts": [
+          3,
+          0
+        ],
+        "calls": [
+          4,
+          1
+        ]
+      },
+      {
+        "path": "/uv",
+        "bytes": {
+          "before": 2644872,
+          "after": 457131,
+          "reductionPercent": 82.72
+        },
+        "fcpMs": {
+          "before": 7088,
+          "after": 2696,
+          "reductionPercent": 61.96
+        },
+        "lcpMs": {
+          "before": 7848,
+          "after": 2696,
+          "reductionPercent": 65.65
+        },
+        "shifts": [
+          1,
+          0
+        ],
+        "calls": [
+          5,
+          1
+        ]
+      },
+      {
+        "path": "/forecast",
+        "bytes": {
+          "before": 1323206,
+          "after": 454997,
+          "reductionPercent": 65.61
+        },
+        "fcpMs": {
+          "before": 7168,
+          "after": 2768,
+          "reductionPercent": 61.38
+        },
+        "lcpMs": {
+          "before": 7168,
+          "after": 2768,
+          "reductionPercent": 61.38
+        },
+        "shifts": [
+          0,
+          0
+        ],
+        "calls": [
+          0,
+          1
+        ]
+      },
+      {
+        "path": "/weather",
+        "bytes": {
+          "before": 1323206,
+          "after": 455174,
+          "reductionPercent": 65.6
+        },
+        "fcpMs": {
+          "before": 7088,
+          "after": 2688,
+          "reductionPercent": 62.08
+        },
+        "lcpMs": {
+          "before": 7088,
+          "after": 2688,
+          "reductionPercent": 62.08
+        },
+        "shifts": [
+          0,
+          0
+        ],
+        "calls": [
+          0,
+          1
+        ]
+      },
+      {
+        "path": "/settings",
+        "bytes": {
+          "before": 1781976,
+          "after": 456270,
+          "reductionPercent": 74.4
+        },
+        "fcpMs": {
+          "before": 7112,
+          "after": 2712,
+          "reductionPercent": 61.87
+        },
+        "lcpMs": {
+          "before": 7160,
+          "after": 2712,
+          "reductionPercent": 62.12
+        },
+        "shifts": [
+          0,
+          0
+        ],
+        "calls": [
+          4,
+          1
+        ]
+      },
+      {
+        "path": "/site/",
+        "bytes": {
+          "before": 1951058,
+          "after": 47637,
+          "reductionPercent": 97.56
+        },
+        "fcpMs": {
+          "before": 3024,
+          "after": 188,
+          "reductionPercent": 93.78
+        },
+        "lcpMs": {
+          "before": 9876,
+          "after": 188,
+          "reductionPercent": 98.1
+        },
+        "shifts": [
+          1,
+          0
+        ],
+        "calls": [
+          0,
+          0
+        ]
+      }
+    ],
+    "latency": [
+      {
+        "width": 390,
+        "clicks": 40,
+        "medianMs": {
+          "before": 51,
+          "after": 65,
+          "reductionPercent": -27.45
+        },
+        "p95Ms": {
+          "before": 53,
+          "after": 79,
+          "reductionPercent": -49.06
+        },
+        "postGcBytes": {
+          "before": 18846512,
+          "after": 11299688,
+          "reductionPercent": 40.04
+        },
+        "firstWarm": 10187256,
+        "round20": {
+          "width": 390,
+          "cycles": 20,
+          "bytes": 11299688,
+          "documents": 1,
+          "nodes": 514,
+          "jsEventListeners": 289
+        }
+      },
+      {
+        "width": 1440,
+        "clicks": 40,
+        "medianMs": {
+          "before": 51,
+          "after": 65,
+          "reductionPercent": -27.45
+        },
+        "p95Ms": {
+          "before": 53,
+          "after": 67,
+          "reductionPercent": -26.42
+        },
+        "postGcBytes": {
+          "before": 18811112,
+          "after": 11262532,
+          "reductionPercent": 40.13
+        },
+        "firstWarm": 10151500,
+        "round20": {
+          "width": 1440,
+          "cycles": 20,
+          "bytes": 11262532,
+          "documents": 1,
+          "nodes": 514,
+          "jsEventListeners": 289
+        }
+      }
+    ]
+  },
+  "profile": {
+    "delay": 150,
+    "download": 200000,
+    "upload": 93750,
+    "cache": false
+  },
+  "scope": "Cold normal routes are independent browser contexts. Retention uses a separate unthrottled session with cache off. The matched set excludes four removed grouped aliases and four new message aliases at two widths. Timing on the baseline does not imply all content was visible. Browser request headers are estimates. Weather calls are intercepted separately from live measurements.",
+  "failures": [],
+  "cold": [
+    {
+      "path": "/",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5161,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2668,
+      "fcp": 2668,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5161,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2664,
+      "fcp": 2664,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index",
+        "Reapplication timer",
+        "Next Days"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(dev)/glass-gallery",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 458814,
+      "requestHeaderEstimateBytes": 7050,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2720,
+      "fcp": 2720,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(home)",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5601,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2652,
+      "fcp": 2652,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index",
+        "Reapplication timer",
+        "Next Days"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(home)",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5607,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2656,
+      "fcp": 2656,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(dev)/glass-gallery",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 458814,
+      "requestHeaderEstimateBytes": 7056,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2720,
+      "fcp": 2720,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index",
+        "Reapplication timer",
+        "Next Days"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(home)/forecast",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 454997,
+      "requestHeaderEstimateBytes": 6159,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2688,
+      "fcp": 2688,
+      "overflow": 0,
+      "visibleHeaders": [
+        "10-day forecast"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(home)/forecast",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 454997,
+      "requestHeaderEstimateBytes": 6159,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2684,
+      "fcp": 2684,
+      "overflow": 0,
+      "visibleHeaders": [
+        "10-day forecast"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(home)/uv",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 457131,
+      "requestHeaderEstimateBytes": 6074,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2676,
+      "fcp": 2676,
+      "overflow": 0,
+      "visibleHeaders": [
+        "UV Index",
+        "UV by hour",
+        "8",
+        "8",
+        "8",
+        "8",
+        "Daylight"
+      ],
+      "controlCount": 9,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(home)/weather",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 455174,
+      "requestHeaderEstimateBytes": 6146,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2684,
+      "fcp": 2684,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Details",
+        "Mainly clear"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(home)/uv",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 457131,
+      "requestHeaderEstimateBytes": 6081,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2688,
+      "fcp": 2688,
+      "overflow": 0,
+      "visibleHeaders": [
+        "UV Index",
+        "UV by hour",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "Daylight"
+      ],
+      "controlCount": 9,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(home)/weather",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 455174,
+      "requestHeaderEstimateBytes": 6139,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2676,
+      "fcp": 2676,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Details",
+        "Mainly clear"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(messages)/detail",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 457642,
+      "requestHeaderEstimateBytes": 7088,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2712,
+      "fcp": 2712,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Message"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(messages)/detail",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 457642,
+      "requestHeaderEstimateBytes": 7088,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2716,
+      "fcp": 2716,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Message"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(messages)/messages",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 456666,
+      "requestHeaderEstimateBytes": 6660,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2700,
+      "fcp": 2700,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Messages",
+        "No messages yet"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(messages)/messages",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 456666,
+      "requestHeaderEstimateBytes": 6660,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2716,
+      "fcp": 2716,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Messages",
+        "No messages yet"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(styles)/settings",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 456270,
+      "requestHeaderEstimateBytes": 6636,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2724,
+      "fcp": 2724,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Settings",
+        "Appearance",
+        "Units"
+      ],
+      "controlCount": 39,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(styles)/settings",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 456270,
+      "requestHeaderEstimateBytes": 6636,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2704,
+      "fcp": 2704,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Settings",
+        "Appearance",
+        "Units"
+      ],
+      "controlCount": 39,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5607,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2684,
+      "fcp": 2684,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index",
+        "Reapplication timer",
+        "Next Days"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(home)",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5677,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2664,
+      "fcp": 2664,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5607,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2684,
+      "fcp": 2684,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(home)",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5677,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2672,
+      "fcp": 2672,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index",
+        "Reapplication timer",
+        "Next Days"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(home)/forecast",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 454997,
+      "requestHeaderEstimateBytes": 6236,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2704,
+      "fcp": 2704,
+      "overflow": 0,
+      "visibleHeaders": [
+        "10-day forecast"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(home)/forecast",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 454997,
+      "requestHeaderEstimateBytes": 6236,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2704,
+      "fcp": 2704,
+      "overflow": 0,
+      "visibleHeaders": [
+        "10-day forecast"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(home)/uv",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 457131,
+      "requestHeaderEstimateBytes": 6158,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2700,
+      "fcp": 2700,
+      "overflow": 0,
+      "visibleHeaders": [
+        "UV Index",
+        "UV by hour",
+        "8",
+        "8",
+        "8",
+        "8",
+        "Daylight"
+      ],
+      "controlCount": 9,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(home)/uv",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 457131,
+      "requestHeaderEstimateBytes": 6158,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2696,
+      "fcp": 2696,
+      "overflow": 0,
+      "visibleHeaders": [
+        "UV Index",
+        "UV by hour",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "Daylight"
+      ],
+      "controlCount": 9,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(home)/weather",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 455174,
+      "requestHeaderEstimateBytes": 6223,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2696,
+      "fcp": 2696,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Details",
+        "Mainly clear"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(home)/weather",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 455174,
+      "requestHeaderEstimateBytes": 6223,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        51
+      ],
+      "lcp": 2728,
+      "fcp": 2728,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Details",
+        "Mainly clear"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(messages)/detail",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 457642,
+      "requestHeaderEstimateBytes": 7161,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        55
+      ],
+      "lcp": 2752,
+      "fcp": 2752,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Message"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(messages)/detail",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 457642,
+      "requestHeaderEstimateBytes": 7179,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        54
+      ],
+      "lcp": 2752,
+      "fcp": 2752,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Message"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(messages)/messages",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 456666,
+      "requestHeaderEstimateBytes": 6744,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2728,
+      "fcp": 2728,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Messages",
+        "No messages yet"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(messages)/messages",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 456666,
+      "requestHeaderEstimateBytes": 6744,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2720,
+      "fcp": 2720,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Messages",
+        "No messages yet"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(styles)/settings",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 456270,
+      "requestHeaderEstimateBytes": 6720,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2712,
+      "fcp": 2712,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Settings",
+        "Appearance",
+        "Units"
+      ],
+      "controlCount": 39,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/detail",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 457642,
+      "requestHeaderEstimateBytes": 7036,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2736,
+      "fcp": 2736,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Message"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/detail",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 457642,
+      "requestHeaderEstimateBytes": 7036,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2732,
+      "fcp": 2732,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Message"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/(styles)/settings",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 456270,
+      "requestHeaderEstimateBytes": 6720,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2748,
+      "fcp": 2748,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Settings",
+        "Appearance",
+        "Units"
+      ],
+      "controlCount": 39,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/forecast",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 454997,
+      "requestHeaderEstimateBytes": 6159,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2708,
+      "fcp": 2708,
+      "overflow": 0,
+      "visibleHeaders": [
+        "10-day forecast"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/forecast",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 454997,
+      "requestHeaderEstimateBytes": 6159,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2708,
+      "fcp": 2708,
+      "overflow": 0,
+      "visibleHeaders": [
+        "10-day forecast"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/messages",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 456666,
+      "requestHeaderEstimateBytes": 6612,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2724,
+      "fcp": 2724,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Messages",
+        "No messages yet"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/messages",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 456666,
+      "requestHeaderEstimateBytes": 6612,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        58
+      ],
+      "lcp": 2764,
+      "fcp": 2764,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Messages",
+        "No messages yet"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/settings",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 456270,
+      "requestHeaderEstimateBytes": 6612,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2816,
+      "fcp": 2816,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Settings",
+        "Appearance",
+        "Units"
+      ],
+      "controlCount": 39,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/settings",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 456270,
+      "requestHeaderEstimateBytes": 6612,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2848,
+      "fcp": 2848,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Settings",
+        "Appearance",
+        "Units"
+      ],
+      "controlCount": 39,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/uv",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 457131,
+      "requestHeaderEstimateBytes": 6081,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2708,
+      "fcp": 2708,
+      "overflow": 0,
+      "visibleHeaders": [
+        "UV Index",
+        "UV by hour",
+        "8",
+        "8",
+        "8",
+        "8",
+        "Daylight"
+      ],
+      "controlCount": 9,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/uv",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 457131,
+      "requestHeaderEstimateBytes": 6081,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2708,
+      "fcp": 2708,
+      "overflow": 0,
+      "visibleHeaders": [
+        "UV Index",
+        "UV by hour",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "Daylight"
+      ],
+      "controlCount": 9,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/weather",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 455174,
+      "requestHeaderEstimateBytes": 6139,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2688,
+      "fcp": 2688,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Details",
+        "Mainly clear"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/+not-found",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 453894,
+      "requestHeaderEstimateBytes": 5712,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        61
+      ],
+      "lcp": 2708,
+      "fcp": 2708,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Page not found"
+      ],
+      "controlCount": 1,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/+not-found",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 453894,
+      "requestHeaderEstimateBytes": 5712,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        62
+      ],
+      "lcp": 2728,
+      "fcp": 2728,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Page not found"
+      ],
+      "controlCount": 1,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/(tabs)/weather",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 455174,
+      "requestHeaderEstimateBytes": 6139,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        68
+      ],
+      "lcp": 2752,
+      "fcp": 2752,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Details",
+        "Mainly clear"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/_sitemap",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 456228,
+      "requestHeaderEstimateBytes": 6220,
+      "hits": 0,
+      "weatherCalls": 0,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        53
+      ],
+      "lcp": 2688,
+      "fcp": 2688,
+      "overflow": 0,
+      "visibleHeaders": [],
+      "controlCount": 2,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/_sitemap",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 456228,
+      "requestHeaderEstimateBytes": 6220,
+      "hits": 0,
+      "weatherCalls": 0,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        54
+      ],
+      "lcp": 2676,
+      "fcp": 2676,
+      "overflow": 0,
+      "visibleHeaders": [],
+      "controlCount": 2,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/detail",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 457642,
+      "requestHeaderEstimateBytes": 6553,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        54,
+        89
+      ],
+      "lcp": 2840,
+      "fcp": 2840,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Message"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/detail",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 457642,
+      "requestHeaderEstimateBytes": 6553,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        63
+      ],
+      "lcp": 2800,
+      "fcp": 2800,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Message"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/forecast",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 454997,
+      "requestHeaderEstimateBytes": 5688,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        55
+      ],
+      "lcp": 2740,
+      "fcp": 2740,
+      "overflow": 0,
+      "visibleHeaders": [
+        "10-day forecast"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/forecast",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 454997,
+      "requestHeaderEstimateBytes": 5688,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        58
+      ],
+      "lcp": 2768,
+      "fcp": 2768,
+      "overflow": 0,
+      "visibleHeaders": [
+        "10-day forecast"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/messages",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 456666,
+      "requestHeaderEstimateBytes": 6134,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [
+        51
+      ],
+      "lcp": 2740,
+      "fcp": 2740,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Messages",
+        "No messages yet"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/glass-gallery",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 458814,
+      "requestHeaderEstimateBytes": 6585,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2768,
+      "fcp": 2768,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/glass-gallery",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 458814,
+      "requestHeaderEstimateBytes": 6585,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2772,
+      "fcp": 2772,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index",
+        "Reapplication timer",
+        "Next Days"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/modal",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 454749,
+      "requestHeaderEstimateBytes": 5652,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2696,
+      "fcp": 2696,
+      "overflow": 0,
+      "visibleHeaders": [
+        "About this forecast",
+        "Weather Sunscreen"
+      ],
+      "controlCount": 4,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/modal",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 454749,
+      "requestHeaderEstimateBytes": 5652,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2692,
+      "fcp": 2692,
+      "overflow": 0,
+      "visibleHeaders": [
+        "About this forecast",
+        "Weather Sunscreen"
+      ],
+      "controlCount": 4,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/messages",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 456666,
+      "requestHeaderEstimateBytes": 6134,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2740,
+      "fcp": 2740,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Messages",
+        "No messages yet"
+      ],
+      "controlCount": 13,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/site/",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 47637,
+      "requestHeaderEstimateBytes": 1190,
+      "hits": 0,
+      "weatherCalls": 0,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 188,
+      "fcp": 188,
+      "overflow": 0,
+      "visibleHeaders": [],
+      "controlCount": 0,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/settings",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 456270,
+      "requestHeaderEstimateBytes": 6134,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2712,
+      "fcp": 2712,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Settings",
+        "Appearance",
+        "Units"
+      ],
+      "controlCount": 39,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/settings",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 456270,
+      "requestHeaderEstimateBytes": 6134,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2716,
+      "fcp": 2716,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Settings",
+        "Appearance",
+        "Units"
+      ],
+      "controlCount": 39,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/site/",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 47637,
+      "requestHeaderEstimateBytes": 1190,
+      "hits": 0,
+      "weatherCalls": 0,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 212,
+      "fcp": 212,
+      "overflow": 0,
+      "visibleHeaders": [],
+      "controlCount": 0,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/uv",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 457131,
+      "requestHeaderEstimateBytes": 5616,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2696,
+      "fcp": 2696,
+      "overflow": 0,
+      "visibleHeaders": [
+        "UV Index",
+        "UV by hour",
+        "8",
+        "8",
+        "8",
+        "8",
+        "Daylight"
+      ],
+      "controlCount": 9,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/uv",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 457131,
+      "requestHeaderEstimateBytes": 5616,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2700,
+      "fcp": 2700,
+      "overflow": 0,
+      "visibleHeaders": [
+        "UV Index",
+        "UV by hour",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "8",
+        "Daylight"
+      ],
+      "controlCount": 9,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/weather",
+      "width": 390,
+      "scenario": "normal",
+      "receivedBytes": 455174,
+      "requestHeaderEstimateBytes": 5676,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2688,
+      "fcp": 2688,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Details",
+        "Mainly clear"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/weather",
+      "width": 1440,
+      "scenario": "normal",
+      "receivedBytes": 455174,
+      "requestHeaderEstimateBytes": 5676,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2716,
+      "fcp": 2716,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Details",
+        "Mainly clear"
+      ],
+      "controlCount": 6,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "scenario": "denied",
+      "receivedBytes": 445953,
+      "requestHeaderEstimateBytes": 4280,
+      "hits": 0,
+      "weatherCalls": 0,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2684,
+      "fcp": 2672,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Use your location for a local forecast and UV readings.",
+        "Reapplication timer"
+      ],
+      "controlCount": 8,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "scenario": "offline",
+      "receivedBytes": 445953,
+      "requestHeaderEstimateBytes": 5161,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 3916,
+      "fcp": 2664,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Weather unavailable. Check your connection and try again.",
+        "Reapplication timer"
+      ],
+      "controlCount": 9,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "scenario": "stress",
+      "receivedBytes": 454669,
+      "requestHeaderEstimateBytes": 5161,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2660,
+      "fcp": 2660,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Thunderstorm with heavy hail",
+        "UV Index"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "scenario": "missing",
+      "receivedBytes": 454646,
+      "requestHeaderEstimateBytes": 5161,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 3908,
+      "fcp": 2652,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/messages",
+      "width": 390,
+      "scenario": "inbox",
+      "receivedBytes": 456666,
+      "requestHeaderEstimateBytes": 6134,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 3972,
+      "fcp": 2700,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Messages",
+        "High UV",
+        "Rain expected",
+        "Strong wind"
+      ],
+      "controlCount": 28,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "scenario": "early",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5161,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2708,
+      "fcp": 2708,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "scenario": "early",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5161,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 2644,
+      "fcp": 2644,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index",
+        "Reapplication timer",
+        "Next Days"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "scenario": "retention",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5161,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 140,
+      "fcp": 140,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "scenario": "retention",
+      "receivedBytes": 453896,
+      "requestHeaderEstimateBytes": 5161,
+      "hits": 0,
+      "weatherCalls": 1,
+      "errors": [],
+      "injectedFailures": [],
+      "http": 200,
+      "events": [],
+      "longTasks": [],
+      "lcp": 136,
+      "fcp": 136,
+      "overflow": 0,
+      "visibleHeaders": [
+        "Today",
+        "Mainly clear",
+        "UV Index",
+        "Reapplication timer",
+        "Next Days"
+      ],
+      "controlCount": 12,
+      "shortTargets": [],
+      "transparent": []
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Details",
+      "latency": 82,
+      "width": 390,
+      "path": "/weather",
+      "events": [],
+      "press": {
+        "role": "link",
+        "rect": [
+          37,
+          635,
+          316,
+          48
+        ],
+        "x": 196,
+        "y": 659,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "Back",
+      "latency": 48,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          18,
+          16,
+          48,
+          48
+        ],
+        "x": 42,
+        "y": 40,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "UV & SPF",
+      "latency": 45,
+      "width": 390,
+      "path": "/uv",
+      "events": [],
+      "press": {
+        "role": "link",
+        "rect": [
+          37,
+          537,
+          316,
+          48
+        ],
+        "x": 196,
+        "y": 561,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Back",
+      "latency": 46,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          18,
+          16,
+          48,
+          48
+        ],
+        "x": 42,
+        "y": 40,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "10-day forecast",
+      "latency": 48,
+      "width": 390,
+      "path": "/forecast",
+      "events": [],
+      "press": {
+        "role": "link",
+        "rect": [
+          37,
+          695,
+          316,
+          48
+        ],
+        "x": 196,
+        "y": 719,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Back",
+      "latency": 47,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          18,
+          16,
+          48,
+          48
+        ],
+        "x": 42,
+        "y": 40,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "Apply",
+      "latency": 45,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          37,
+          368,
+          316,
+          48
+        ],
+        "x": 195,
+        "y": 392,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Reapply",
+      "latency": 47,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          37,
+          368,
+          316,
+          48
+        ],
+        "x": 195,
+        "y": 392,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "Clear",
+      "latency": 46,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          283.2,
+          160,
+          69.8,
+          48
+        ],
+        "x": 318.0899963378906,
+        "y": 184,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Settings",
+      "latency": 46,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "Fahrenheit",
+      "latency": 43,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          199,
+          493,
+          154,
+          48
+        ],
+        "x": 276,
+        "y": 517,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Dark",
+      "latency": 48,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          253,
+          171,
+          100,
+          48
+        ],
+        "x": 303,
+        "y": 195,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "Light",
+      "latency": 58,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          145,
+          171,
+          100,
+          48
+        ],
+        "x": 195,
+        "y": 195,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "Home",
+      "latency": 48,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Settings",
+      "latency": 43,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Portuguese",
+      "latency": 48,
+      "width": 390,
+      "path": "/settings",
+      "events": [
+        {
+          "ms": 23431,
+          "score": 0.00030663063282150343,
+          "recentInput": true,
+          "affected": [
+            {
+              "node": "#text",
+              "from": [
+                143,
+                818,
+                104,
+                15
+              ],
+              "to": [
+                143,
+                818,
+                104,
+                15
+              ]
+            },
+            {
+              "node": "#text",
+              "from": [
+                273,
+                818,
+                104,
+                15
+              ],
+              "to": [
+                273,
+                818,
+                104,
+                15
+              ]
+            },
+            {
+              "node": "#text",
+              "from": [
+                261,
+                185.5,
+                84,
+                18
+              ],
+              "to": [
+                261,
+                185.5,
+                84,
+                18
+              ]
+            }
+          ]
+        }
+      ],
+      "press": {
+        "role": "button",
+        "rect": [
+          199,
+          323,
+          154,
+          48
+        ],
+        "x": 276,
+        "y": 347,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Início",
+      "latency": 48,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "Messages",
+      "latency": 46,
+      "width": 390,
+      "path": "/messages",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          130,
+          785,
+          130,
+          59
+        ],
+        "x": 195,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Details",
+      "latency": 71,
+      "width": 1440,
+      "path": "/weather",
+      "events": [],
+      "press": {
+        "role": "link",
+        "rect": [
+          327,
+          637,
+          367,
+          48
+        ],
+        "x": 511.5,
+        "y": 661,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Back",
+      "latency": 47,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          308,
+          16,
+          48,
+          48
+        ],
+        "x": 332,
+        "y": 40,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "UV & SPF",
+      "latency": 47,
+      "width": 1440,
+      "path": "/uv",
+      "events": [],
+      "press": {
+        "role": "link",
+        "rect": [
+          327,
+          537,
+          367,
+          48
+        ],
+        "x": 511.5,
+        "y": 561,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Back",
+      "latency": 47,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          308,
+          16,
+          48,
+          48
+        ],
+        "x": 332,
+        "y": 40,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "10-day forecast",
+      "latency": 47,
+      "width": 1440,
+      "path": "/forecast",
+      "events": [],
+      "press": {
+        "role": "link",
+        "rect": [
+          327,
+          697,
+          367,
+          48
+        ],
+        "x": 511.5,
+        "y": 721,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Back",
+      "latency": 47,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          308,
+          16,
+          48,
+          48
+        ],
+        "x": 332,
+        "y": 40,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "Apply",
+      "latency": 47,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          746,
+          623,
+          367,
+          48
+        ],
+        "x": 929.5,
+        "y": 647,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Reapply",
+      "latency": 48,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          746,
+          623,
+          367,
+          48
+        ],
+        "x": 929.5,
+        "y": 647,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Clear",
+      "latency": 49,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          1043.2,
+          415,
+          69.8,
+          48
+        ],
+        "x": 1078.0899658203125,
+        "y": 439,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Settings",
+      "latency": 61,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "Fahrenheit",
+      "latency": 47,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          724,
+          493,
+          389,
+          48
+        ],
+        "x": 918.5,
+        "y": 517,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "Dark",
+      "latency": 48,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          856.3,
+          171,
+          256.7,
+          48
+        ],
+        "x": 984.6599731445312,
+        "y": 195,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Light",
+      "latency": 66,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "button",
+        "rect": [
+          591.7,
+          171,
+          256.7,
+          48
+        ],
+        "x": 719.989990234375,
+        "y": 195,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Home",
+      "latency": 47,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Settings",
+      "latency": 45,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Portuguese",
+      "latency": 48,
+      "width": 1440,
+      "path": "/settings",
+      "events": [
+        {
+          "ms": 23433,
+          "score": 0.00014728345831725823,
+          "recentInput": true,
+          "affected": [
+            {
+              "node": "#text",
+              "from": [
+                864.3,
+                185.5,
+                240.7,
+                18
+              ],
+              "to": [
+                864.3,
+                185.5,
+                240.7,
+                18
+              ]
+            },
+            {
+              "node": "#text",
+              "from": [
+                335,
+                783.5,
+                240.7,
+                18
+              ],
+              "to": [
+                335,
+                783.5,
+                240.7,
+                18
+              ]
+            },
+            {
+              "node": "#text",
+              "from": [
+                949,
+                97.5,
+                175,
+                18
+              ],
+              "to": [
+                949,
+                97.5,
+                175,
+                18
+              ]
+            },
+            {
+              "node": "#text",
+              "from": [
+                680,
+                862.5,
+                104,
+                15
+              ],
+              "to": [
+                680,
+                862.5,
+                104,
+                15
+              ]
+            },
+            {
+              "node": "#text",
+              "from": [
+                1160,
+                862.5,
+                104,
+                15
+              ],
+              "to": [
+                1160,
+                862.5,
+                104,
+                15
+              ]
+            }
+          ]
+        }
+      ],
+      "press": {
+        "role": "button",
+        "rect": [
+          724,
+          323,
+          389,
+          48
+        ],
+        "x": 918.5,
+        "y": 347,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "Início",
+      "latency": 47,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "Messages",
+      "latency": 47,
+      "width": 1440,
+      "path": "/messages",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          480,
+          841,
+          480,
+          59
+        ],
+        "x": 720,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 79,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 46
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 64,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 30
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 57,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 26
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 65,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 66,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 66,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 65,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 66,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 57,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 65,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 65,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 66,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 66,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 66,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 34
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 56,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 65,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 66,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 148,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 22
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 25
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 89,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 18
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 68,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 29
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 70,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 64,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 30
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 65,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 65,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 66,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 65,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 66,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 390,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          260,
+          785,
+          130,
+          59
+        ],
+        "x": 325,
+        "y": 814.5,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 66,
+      "width": 390,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          785,
+          130,
+          59
+        ],
+        "x": 65,
+        "y": 814.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 81,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 44
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 69,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 30
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 66,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 64,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 65,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 64,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 58,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 64,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 65,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 66,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 63,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 67,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 63,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 57,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 64,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 64,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 31
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 62,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 57,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 30
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 64,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    },
+    {
+      "name": "loop Settings",
+      "latency": 65,
+      "width": 1440,
+      "path": "/settings",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          960,
+          841,
+          480,
+          59
+        ],
+        "x": 1200,
+        "y": 870.5,
+        "twoFrameMs": 33
+      }
+    },
+    {
+      "name": "loop Home",
+      "latency": 65,
+      "width": 1440,
+      "path": "/",
+      "events": [],
+      "press": {
+        "role": "tab",
+        "rect": [
+          0,
+          841,
+          480,
+          59
+        ],
+        "x": 240,
+        "y": 870.5,
+        "twoFrameMs": 32
+      }
+    }
+  ],
+  "memory": [
+    {
+      "width": 390,
+      "cycles": 0,
+      "bytes": 8265852,
+      "documents": 1,
+      "nodes": 340,
+      "jsEventListeners": 208
+    },
+    {
+      "width": 390,
+      "cycles": 1,
+      "bytes": 10187256,
+      "documents": 1,
+      "nodes": 514,
+      "jsEventListeners": 288
+    },
+    {
+      "width": 390,
+      "cycles": 5,
+      "bytes": 10778348,
+      "documents": 1,
+      "nodes": 514,
+      "jsEventListeners": 289
+    },
+    {
+      "width": 390,
+      "cycles": 10,
+      "bytes": 11003604,
+      "documents": 1,
+      "nodes": 514,
+      "jsEventListeners": 289
+    },
+    {
+      "width": 390,
+      "cycles": 15,
+      "bytes": 11198496,
+      "documents": 1,
+      "nodes": 514,
+      "jsEventListeners": 289
+    },
+    {
+      "width": 390,
+      "cycles": 20,
+      "bytes": 11299688,
+      "documents": 1,
+      "nodes": 514,
+      "jsEventListeners": 289
+    },
+    {
+      "width": 1440,
+      "cycles": 0,
+      "bytes": 8231268,
+      "documents": 1,
+      "nodes": 340,
+      "jsEventListeners": 208
+    },
+    {
+      "width": 1440,
+      "cycles": 1,
+      "bytes": 10151500,
+      "documents": 1,
+      "nodes": 514,
+      "jsEventListeners": 288
+    },
+    {
+      "width": 1440,
+      "cycles": 5,
+      "bytes": 10744572,
+      "documents": 1,
+      "nodes": 514,
+      "jsEventListeners": 289
+    },
+    {
+      "width": 1440,
+      "cycles": 10,
+      "bytes": 10971564,
+      "documents": 1,
+      "nodes": 514,
+      "jsEventListeners": 289
+    },
+    {
+      "width": 1440,
+      "cycles": 15,
+      "bytes": 11160300,
+      "documents": 1,
+      "nodes": 514,
+      "jsEventListeners": 289
+    },
+    {
+      "width": 1440,
+      "cycles": 20,
+      "bytes": 11262532,
+      "documents": 1,
+      "nodes": 514,
+      "jsEventListeners": 289
+    }
+  ]
+}

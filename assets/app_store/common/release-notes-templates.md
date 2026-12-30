@@ -1,5 +1,7 @@
 # Release Notes and What's New Templates
 
+> Historical examples. For the 1.4.0 candidate use the reviewed feature list in the [changelog](../../../CHANGELOG.md) and the [English and Portuguese draft](../ios/app-store-metadata.md). The sample WeatherKit and other future feature descriptions below are unverified.
+
 ## Template Structure Guidelines
 
 ### Best Practices

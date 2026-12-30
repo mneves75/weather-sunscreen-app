@@ -1,6 +1,5 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
-import { View } from 'react-native';
 import { UVIndexBar } from '../UVIndexBar';
 
 jest.mock('expo-linear-gradient', () => {
@@ -57,8 +56,8 @@ jest.mock('@/src/theme', () => {
 });
 
 describe('UVIndexBar', () => {
-  it('renders UV value and label', () => {
-    const renderResult = render(
+  it('renders UV value and label', async () => {
+    const renderResult = await render(
       <UVIndexBar value={8} showLabel />
     );
 
@@ -67,20 +66,16 @@ describe('UVIndexBar', () => {
     expect(serialized).toContain('UV Index');
     expect(serialized).toContain('Very High');
 
-    const progress = renderResult.UNSAFE_getAllByType(View).find(
-      (node) => node.props?.accessibilityRole === 'progressbar'
-    );
+    const progress = renderResult.getByRole('progressbar');
     expect(progress).toBeDefined();
   });
 
-  it('renders compact variant without container chrome', () => {
-    const renderResult = render(
+  it('renders compact variant without container chrome', async () => {
+    const renderResult = await render(
       <UVIndexBar value={3} variant="compact" />
     );
 
-    const progress = renderResult.UNSAFE_getAllByType(View).find(
-      (node) => node.props?.accessibilityRole === 'progressbar'
-    );
+    const progress = renderResult.getByRole('progressbar');
     expect(progress?.props?.accessibilityValue?.now).toBe(3);
   });
 });

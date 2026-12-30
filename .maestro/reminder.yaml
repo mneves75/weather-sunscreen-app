@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Block a new application without a current reading
+---
+- launchApp:
+    permissions:
+      all: deny
+- assertVisible: "Today"
+- assertVisible: "Allow Location"
+- scrollUntilVisible:
+    element: "Apply Sunscreen"
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    text: "Apply Sunscreen"
+    enabled: false
+- assertVisible: "A current UV reading is required.*"
+- assertNotVisible: "Reapply Now"

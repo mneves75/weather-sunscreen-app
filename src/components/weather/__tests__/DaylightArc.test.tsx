@@ -31,6 +31,7 @@ jest.mock('react-native-svg', () => {
   return {
     __esModule: true,
     default: create,
+    Svg: create,
     Path: create,
     Circle: create,
     Defs: create,
@@ -72,17 +73,8 @@ describe('DaylightArc', () => {
   const sunset = '2025-07-01T20:15:00-04:00';
   const solarNoon = '2025-07-01T12:52:30-04:00';
 
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
-
-  afterEach(() => {
-    jest.runOnlyPendingTimers();
-    jest.useRealTimers();
-  });
-
-  it('renders sunrise and sunset times', () => {
-    const { getAllByText, getByText } = render(
+  it('renders sunrise and sunset times', async () => {
+    const { getAllByText, getByText } = await render(
       <DaylightArc
         sunrise={sunrise}
         sunset={sunset}
@@ -98,8 +90,8 @@ describe('DaylightArc', () => {
     expect(getByText('9 • Very High')).toBeTruthy();
   });
 
-  it('exposes accessibility label for daylight description', () => {
-    const { getByLabelText } = render(
+  it('exposes accessibility label for daylight description', async () => {
+    const { getByLabelText } = await render(
       <DaylightArc
         sunrise={sunrise}
         sunset={sunset}
