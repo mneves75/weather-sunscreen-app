@@ -65,6 +65,8 @@ The smallest reduction across all matching pairs was 65.21%. A tab change took a
 
 Chrome saw zero shifts on load and zero during the four storage retries. Switching to Portuguese after undoing Clear produced two events. At 1,440 px every reported rectangle stayed fixed. At 390 px five rectangles changed, including Reapply at y=368 → 372. Chrome marks both as [recent input](https://web.dev/articles/cls). A good page-load score would miss this movement.
 
+The 48 px header could fit the English title. With Clear beside it, the Portuguese title needed two 26 px lines. The header now reserves both lines as a minimum and can still grow with larger type. The [browser replay](../scripts/browser-replay.mjs) fails on any cold shift and on a changed rectangle after a press. It retains the full trace even on failure.
+
 The [Android job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236/job/162953588007) verified the ARM64 release APK was nonempty. The [iOS Release simulator](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236/job/162953587725) blocked applying with no current reading. After permission denial, it restored a legacy location, exposed Open Settings, cleared and undid a saved reminder, and relaunched. The persisted reminder matched the original byte for byte. A cold link opened Settings and a warm link opened Weather. A physical upgrade, notification delivery and OS suspension still need [device acceptance](../docs/ios-release.md).
 
 ## Browser evidence after the second review, before integration

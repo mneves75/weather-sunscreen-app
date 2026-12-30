@@ -2664,7 +2664,7 @@
     "memory100x": "unmet in the measured JS heap. Native baseline unavailable",
     "tests100x": "unmet",
     "appBytes50Percent": "met on the matched browser sample and three public forecast probes. Full mobile sessions not measured",
-    "productionSourceReduction50Percent": "met on measured app source only, 23952 to 7367 physical lines at ded4582, excluding tests",
+    "productionSourceReduction50Percent": "met on measured app source only, 23952 to 7368 physical lines after the heading adjustment, excluding tests",
     "weatherApiBytes50Percent": "met for three matched live samples"
   },
   "implementation": {
@@ -5899,6 +5899,30 @@
             56
           ],
           "interpretation": "Synthetic Chrome replay. After Undo, switching languages displaced five mobile elements by 4 CSS pixels despite a passing job. Both shifts had recent input. Desktop rectangles were identical. Different hosts, no native memory baseline."
+        }
+      },
+      "languageSwitch": {
+        "command": "node scripts/browser-replay.mjs dist .scratch/browser flows",
+        "expected": "No shift during load and no changed rectangle after an action, including recent input after restoring a saved timer.",
+        "before": {
+          "source": "plans/integration-browser.json",
+          "action": "Portuguese",
+          "changedRectangles390": 5,
+          "changedRectangles1440": 0,
+          "reapplyTopPx": [368, 372],
+          "guardExit": 1,
+          "unchangedControl": "plans/review-browser.json"
+        },
+        "fix": "Reserve two title lines, 52 px by default, on both states of the timer.",
+        "complexity": "cccc --no-cache --min 0 measured SunscreenTracker at 27",
+        "local": {
+          "typecheck": 0,
+          "syntax": 0,
+          "command": "jest --ci --runInBand --runTestsByPath src/components/weather/__tests__/SunscreenTracker.test.tsx",
+          "cold": "1 timeout on the first test at 5000 ms, 4 passed",
+          "warm": "Same command and timeouts, 5 passed in 4.668 s",
+          "beforeExport": "Lock exit 75 before command startup",
+          "combinedModels": "Lock exit 75 before command startup. See targeted Expiry and Undo results above."
         }
       },
       "pending": [

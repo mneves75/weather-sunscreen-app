@@ -35,7 +35,7 @@ export function SunscreenTracker() {
   const current = unavailable ? null : timer.currentApplication;
   const label = timer.phase === 'due' ? t('sunscreen.reapplyNeeded') : t('ui.reminder');
   return <Card>
-    <View style={s.row}>
+    <View style={styles.heading}>
       <AlarmClock color={colors.primary} size={24} />
       <View style={s.flex}><Copy tone="title">{label}</Copy></View>
       {current && <Action label={t('sunscreen.clear')} disabled={timer.busy} onPress={timer.clear} />}
@@ -69,6 +69,7 @@ export function SunscreenTracker() {
 }
 
 const styles = StyleSheet.create({
+  heading: { ...s.row, minHeight: 2 * s.title.lineHeight },
   guidance: { minHeight: 60 },
   state: { minHeight: 64, justifyContent: 'center', gap: 4 },
 });

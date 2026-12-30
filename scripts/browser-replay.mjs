@@ -198,6 +198,7 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
     stats.body.slice(0, 38).replaceAll('\n', ' '), stats.errors[0]?.slice(0, 88) ?? '');
   if (stats.http !== 200 || stats.overflow > 0 || !stats.body || stats.hits || stats.errors.length || stats.transparent.length)
     report.failures.push([width, path, scenario, 'load']);
+  if (stats.events.length) report.failures.push([width, path, scenario, 'layout shifted during load']);
   if (path === '/' && ['normal', 'early', 'retention'].includes(scenario) && (!stats.body.includes('20°C') || stats.weatherCalls !== 1))
     report.failures.push([width, path, scenario, 'reading']);
   if (path === '/' && ['denied','offline','missing'].includes(scenario)) {
@@ -235,6 +236,9 @@ async function act(page, name, click, after = 1100) {
     events: window.probe.events.slice(before), press: window.probe.lastPress, body: document.body.innerText.slice(0, 200) }), before);
   if (!info.press || !Number.isFinite(info.press.twoFrameMs))
     report.failures.push([info.width, name, 'missing hit target or frame sample']);
+  for (const { node, from, to } of info.events.flatMap(event => event.affected)) {
+    if (from.some((value, i) => value !== to[i])) report.failures.push([info.width, name, 'layout shifted', node, from, to]);
+  }
   report.interactions.push({ name, latency, ...info });
   return info;
 }
