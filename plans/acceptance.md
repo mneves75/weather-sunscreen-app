@@ -119,6 +119,26 @@ After the second stop, Maestro reported completion of both the Settings URL comm
 
 The [updated flow](../.maestro/upgrade.yaml) handles direct navigation and the [first-link confirmation](https://docs.maestro.dev/reference/commands-available/openlink) separately. [Maestro can repeat an ignored tap](https://docs.maestro.dev/reference/commands-available/tapon) if the screen stays unchanged. A replay of the parsed commands accepted direct entry, one successful tap and a first tap ignored by a simulated prompt. It rejected a persistent prompt, arrival on Home, failure to leave Settings and simultaneous Settings and Weather headings. The replay tests the script's decisions. Only a simulator can verify how iOS handles the URL.
 
+### Verification on d588ef3
+
+All five [jobs](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52701706789) passed on the first attempt. Both iPhone 17 Pro simulators running iOS 26.5 received the same [Release archive](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52701706789/job/163102442672). The downloaded archive matched the SHA-256 digest in both jobs. Its embedded JavaScript matched the failed run byte for byte. The [clean install](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52701706789/job/163111394100) left no timer. The [upgrade flow](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52701706789/job/163111394199) saw Open, tapped the enabled button, confirmed dismissal and found Appearance. The second link displayed Details and removed Appearance. The saved reminder matched the original bytes after both launches. This run exercised the prompt path. It cannot establish why the previous run failed.
+
+The [browser run](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52701706789/job/163102443070) completed 83 visits and 124 actions with zero failures. There were no cold shifts. All ten rectangles Chrome reported during the two language changes stayed fixed. The measured title, Clear and Reapply boxes in both languages and widths matched the [earlier recording](timer-browser.json).
+
+For bytes, match normal visits to the [settled baseline](layout-shifts.json) by path and width. Exclude the four obsolete group aliases at each width. The seven-screen check uses `/`, `/detail`, `/forecast`, `/modal`, `/settings`, `/uv` and `/weather`. The first value in each pair is for 390 px and the second for 1,440 px.
+
+| Measurement | Original | d588ef3 |
+| --- | ---: | ---: |
+| Received bytes across 60 matching visits | 104,462,694 | 26,637,816 (−74.50%) |
+| Received bytes plus estimated request headers | 104,736,236 | 26,987,116 (−74.23%) |
+| Received bytes for seven screens at both widths | 25,212,084 | 6,402,970 (−74.60%) |
+| Weather requests across 60 matching visits | 152 | 56 |
+| Home largest contentful paint in ms | 7,136 / 7,144 | 3,172 / 3,248 |
+| JavaScript heap after collection at 20 round trips in bytes | 18,846,512 / 18,811,112 | 11,757,276 / 11,686,984 |
+| Median tab dispatch through two frames in ms | 51 / 51 | 63 / 63 |
+
+The runners differed. Weather responses were synthetic. The unthrottled heap measurement covers browser JavaScript only. The 12 ms increase in median tab time needs a same-host comparison to isolate the cause. The [job IDs and digests](../tests.json) are under `implementation.integration.settingsLink.hosted`.
+
 ## Browser evidence after the second review, before integration
 
 The [production web replay](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572550) used revision `896fd03`. In [the event log](review-browser.json), each visit includes the first visible heading and every observed layout shift. Match normal visits to the [baseline](layout-shifts.json) by both path and width. Use the settled sweep for bytes and shifts and the cold sweep for largest contentful paint. The runners differed. Both used synthetic weather and disabled caching. The two retention visits ran without network throttling.

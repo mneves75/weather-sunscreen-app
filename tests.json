@@ -6329,10 +6329,63 @@
           "before": "The simulated ignored tap failed the old Appearance assertion.",
           "after": "Only the unchanged prompt needed the second tap. Direct entry needed no tap."
         },
-        "hosted": "Pending iOS verification of the revised prompt handling and both destinations"
+        "hosted": {
+          "revision": "d588ef3efd7f20238189937a09bdfb67a0b05617",
+          "run": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52701706789",
+          "attempt": 1,
+          "passed": 5,
+          "failed": 0,
+          "app": {
+            "job": 163102443070,
+            "exit": 0,
+            "suites": 10,
+            "tests": 69,
+            "jestSeconds": 5.502,
+            "webArtifactId": 18219633809,
+            "webArtifactSha256": "a9e525c972ac60cd4515c9af4b71294f694c941d65aeb469d5a63ca74cd7584c",
+            "visits": 83,
+            "actions": 124,
+            "failures": 0,
+            "coldShifts": 0,
+            "languageEvents": 2,
+            "reportedSourceRectangles": 10,
+            "changedSourceRectangles": 0,
+            "timerGeometry": "All six English and Portuguese box pairs matched plans/timer-browser.json.",
+            "matchedVisits": 60,
+            "receivedBytes": 26637816,
+            "includingEstimatedRequestHeaders": 26987116,
+            "sevenScreensWithoutAliasesReceivedBytes": 6402970,
+            "weatherCalls": 56,
+            "widths": [390, 1440],
+            "homeLcpMs": [3172, 3248],
+            "heapAfter20CyclesBytes": [11757276, 11686984],
+            "tabDispatchMedianMs": [63, 63],
+            "pointerDownToTwoFramesMedianMs": [31, 31]
+          },
+          "android": { "job": 163102443121, "exit": 0, "gradleSeconds": 809, "tasksExecuted": 825 },
+          "ios": {
+            "buildJob": 163102442672,
+            "buildExit": 0,
+            "artifactId": 18221781711,
+            "artifactSha256": "b3af1e2a647ab3af893595fd3d83cc1cdf72249d95855c651a8b06004ac6e8c9",
+            "bothDownloadsMatched": true,
+            "independentInspection": "Downloaded and verified the archive digest, app ID, 1.4.0 build 3, minimum iOS 16.4, simulator platform, executable mode 0755, scheme weathersunscreenapp and WeatherSunscreen.SceneDelegate.",
+            "bundleBytes": 3381712,
+            "bundleSha256": "96658975631d5d2350c1319c6c19d1cb836605b1e0f9d007e2b718143354310a",
+            "simulator": "iPhone 17 Pro iOS 26.5",
+            "reminder": { "job": 163111394100, "seconds": 437, "exit": 0, "applyDisabled": true, "timerAbsent": true },
+            "upgrade": {
+              "job": 163111394199,
+              "seconds": 672,
+              "exit": 0,
+              "passed": ["saved location after denial", "active timer", "Clear", "Undo", "restoration on relaunch", "cold Settings URL", "enabled Open tapped", "Open dismissed", "Appearance visible", "warm Weather URL", "Details visible", "Appearance absent"],
+              "originalReminderBytesMatched": true,
+              "limits": "Seeded simulator storage. Signed installation over an earlier version and delivery while suspended require hardware."
+            }
+          }
+        }
       },
       "pending": [
-        "cold Settings and warm Weather URLs and exact reminder comparison",
         "App Privacy and public links for 1.4.0",
         "physical-device upgrade and delivery",
         "independent acceptance and security gate"
