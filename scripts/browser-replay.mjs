@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { extname, resolve, sep } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { gzipSync } from 'node:zlib';
 
 const root = resolve(process.argv[2] ?? 'dist');
@@ -49,7 +50,7 @@ await once(server, 'listening');
 const base = 'http://127.0.0.1:' + server.address().port;
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const report = { browser: browser.version(), conditions: { delay: 150, download: 200000, upload: 93750, cache: false },
-  cold: [], interactions: [], memory: [], failures: [] };
+  cold: [], interactions: [], timerGeometry: [], memory: [], failures: [] };
 
 function weather(scenario) {
   const now = new Date(Date.now() - 3 * 3600_000);
@@ -315,10 +316,20 @@ async function navigate(profile) {
     await act(page, 'Light', () => button('Light'));
     await act(page, 'Home', () => tab(page, 'Home'));
     await page.getByText('68°F', { exact: true }).first().waitFor();
+    // Chrome may only attribute the shift to other elements. Check the actual targets on Home.
+    const timerBoxes = async (title, clear, reapply) => ({
+      title: await page.getByRole('heading', { name: title, exact: true }).boundingBox(),
+      clear: await page.getByRole('button', { name: clear, exact: true }).boundingBox(),
+      reapply: await page.getByRole('button', { name: reapply, exact: true }).boundingBox(),
+    });
+    const en = await timerBoxes('Reapply timer', 'Clear', 'Reapply Now');
     await act(page, 'Settings', () => tab(page, 'Settings'));
     await act(page, 'Portuguese', () => exact('Português'));
     await act(page, 'Início', () => tab(page, 'Início'));
     await page.getByText('68°F', { exact: true }).first().waitFor();
+    const pt = await timerBoxes('Reaplicação', 'Limpar', 'Reaplicar Agora');
+    report.timerGeometry.push({ width: profile[0], en, pt });
+    if (Object.values(en).includes(null) || !isDeepStrictEqual(en, pt)) throw Error('Timer geometry changed across languages');
     await act(page, 'Messages', () => tab(page, 'Mensagens'));
     if (stats.errors.length) throw new Error(stats.errors.join(', '));
   } catch (error) { report.failures.push(['interaction', profile[0], String(error).slice(0, 340)]); }

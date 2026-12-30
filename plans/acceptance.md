@@ -67,6 +67,10 @@ Chrome saw zero shifts on load and zero during the four storage retries. Switchi
 
 The 48 px header could fit the English title. With Clear beside it, the Portuguese title needed two 26 px lines. The header now reserves both lines as a minimum and can still grow with larger type. The [browser replay](../scripts/browser-replay.mjs) fails on any cold shift and on a changed rectangle after a press. It retains the full trace even on failure.
 
+The [next run](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52664257945/job/162979861271) kept the countdown, Reapply and forecast in place. The new check still failed. At 390 px, Clear grew from 69.5 to 82 px as Limpar, narrowing the title by 12.5 px. Wrapping moved its top from 169 to 156 px. Both traces are in `implementation.integration.languageSwitch` in [tests.json](../tests.json).
+
+The action now has a 96 px minimum width. Both titles are shorter and still scale with the device text size. As well as checking Chrome's reported sources, the replay compares the visible title and both buttons on Home before and after the language change. This catches a movement even when Chrome attributes the event to other elements.
+
 The [Android job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236/job/162953588007) verified the ARM64 release APK was nonempty. The [iOS Release simulator](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236/job/162953587725) blocked applying with no current reading. After permission denial, it restored a legacy location, exposed Open Settings, cleared and undid a saved reminder, and relaunched. The persisted reminder matched the original byte for byte. A cold link opened Settings and a warm link opened Weather. A physical upgrade, notification delivery and OS suspension still need [device acceptance](../docs/ios-release.md).
 
 ## Browser evidence after the second review, before integration

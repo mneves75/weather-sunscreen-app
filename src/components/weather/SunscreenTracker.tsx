@@ -38,7 +38,7 @@ export function SunscreenTracker() {
     <View style={styles.heading}>
       <AlarmClock color={colors.primary} size={24} />
       <View style={s.flex}><Copy tone="title">{label}</Copy></View>
-      {current && <Action label={t('sunscreen.clear')} disabled={timer.busy} onPress={timer.clear} />}
+      {current && <Action style={styles.clear} label={t('sunscreen.clear')} disabled={timer.busy} onPress={timer.clear} />}
     </View>
     <View style={styles.state}>
       {unavailable ? <>
@@ -70,6 +70,7 @@ export function SunscreenTracker() {
 
 const styles = StyleSheet.create({
   heading: { ...s.row, minHeight: 2 * s.title.lineHeight },
+  clear: { minWidth: 96, paddingHorizontal: 8 },
   guidance: { minHeight: 60 },
   state: { minHeight: 64, justifyContent: 'center', gap: 4 },
 });

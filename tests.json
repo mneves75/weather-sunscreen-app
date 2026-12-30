@@ -2664,7 +2664,7 @@
     "memory100x": "unmet in the measured JS heap. Native baseline unavailable",
     "tests100x": "unmet",
     "appBytes50Percent": "met on the matched browser sample and three public forecast probes. Full mobile sessions not measured",
-    "productionSourceReduction50Percent": "met on measured app source only, 23952 to 7368 physical lines after the heading adjustment, excluding tests",
+    "productionSourceReduction50Percent": "met on measured app source only, 23952 to 7369 physical lines after the heading and action adjustments, excluding tests",
     "weatherApiBytes50Percent": "met for three matched live samples"
   },
   "implementation": {
@@ -5913,7 +5913,69 @@
           "guardExit": 1,
           "unchangedControl": "plans/review-browser.json"
         },
-        "fix": "Reserve two title lines, 52 px by default, on both states of the timer.",
+        "firstFix": "Reserve two title lines, 52 px by default, on both states of the timer.",
+        "replayAfterFirstFix": {
+          "revision": "21fcc03d85a3e0544d850f257da3c0e9296307d4",
+          "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52664257945/job/162979861271",
+          "command": "node scripts/browser-replay.mjs dist .scratch/browser all",
+          "tests": 69,
+          "suites": 10,
+          "visits": 83,
+          "actions": 124,
+          "coldShifts": 0,
+          "changedRectangles": 2,
+          "exit": 1,
+          "cause": "The row height held. Limpar took 12.5 more pixels than Clear, narrowing the title. The translated title wrapped and moved up 13 px.",
+          "shifts": [
+            {
+              "width": 390,
+              "name": "Portuguese",
+              "path": "/settings",
+              "events": [
+                {
+                  "ms": 24875,
+                  "score": 0.001578518531876919,
+                  "recentInput": true,
+                  "affected": [
+                    { "node": "Lembrete de reaplicação", "from": [71,169,202.5,26], "to": [71,156,190,52] },
+                    { "node": "#text", "from": [37,266,316,16], "to": [37,266,316,16] },
+                    { "node": "Limpar", "from": [283.5,158,69.5,48], "to": [271,158,82,48] },
+                    { "node": "#text", "from": [273,818,104,14], "to": [273,818,104,14] },
+                    { "node": "#text", "from": [143,818,104,14], "to": [143,818,104,14] }
+                  ]
+                }
+              ]
+            },
+            {
+              "width": 1440,
+              "name": "Portuguese",
+              "path": "/settings",
+              "events": [
+                {
+                  "ms": 24737,
+                  "score": 0.0003404211810913923,
+                  "recentInput": true,
+                  "affected": [
+                    { "node": "#text", "from": [746,525,367,16], "to": [746,525,367,16] },
+                    { "node": "#text", "from": [599.7,784.5,240.7,17], "to": [599.7,784.5,240.7,17] },
+                    { "node": "#text", "from": [864.3,784.5,240.7,17], "to": [864.3,784.5,240.7,17] },
+                    { "node": "#text", "from": [864.3,186.5,240.7,17], "to": [864.3,186.5,240.7,17] },
+                    { "node": "#text", "from": [335,784.5,240.7,17], "to": [335,784.5,240.7,17] }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "secondFix": "Clear and Limpar share a minimum width of 96. Short localized titles fit beside the action. Compare the visible heading and both button rectangles on Home in English and Portuguese.",
+        "focused": {
+          "command": "npm run typecheck && jest --ci --runInBand --runTestsByPath src/components/weather/__tests__/SunscreenTracker.test.tsx src/i18n/__tests__/language.test.ts",
+          "expected": "Valid types and all tracker and language cases pass",
+          "exit": 0,
+          "tests": 6,
+          "suites": 2,
+          "translationKeysPerLanguage": 353
+        },
         "complexity": "cccc --no-cache --min 0 measured SunscreenTracker at 27",
         "local": {
           "typecheck": 0,

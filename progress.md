@@ -6,6 +6,9 @@ Marcus approved implementation after reviewing the traces. [PR 4](https://github
 
 ### Integration with v1.2.3
 
+- The [browser job on `21fcc03`](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52664257945/job/162979861271) correctly failed after 69 tests, 83 visits and 124 actions. The 4 px movement below the title disappeared. Within the header, Limpar occupied 12.5 px more than Clear and the title moved up 13 px. The trace is preserved in [tests.json](tests.json).
+- Clear and Limpar now have the same minimum width. Both languages use concise timer titles. The browser replay directly compares all three rectangles on Home across the language change. Strict types, six focused tests and the comparison of 353 translation keys per language passed.
+
 - All three [checks on `ded4582`](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236) passed. A clean install, strict types, 69 tests in ten suites and a web export preceded 83 visits and 124 actions. Android built a nonempty ARM64 release APK. The iOS Release simulator blocked new applications without UV, preserved an older timer byte for byte after Clear, Undo and restart, and opened both deep links.
 - On 60 matched visits, received bytes fell 74.50%. Including estimated request headers they fell 74.24%. Post-collection browser heap dropped 37.80% on mobile and 37.88% on desktop. The median automated tab change increased from 51 to 62 ms on different runners. [Raw observations](plans/integration-browser.json) and [comparison limits](plans/acceptance.md) are preserved.
 - The app and source directories contained 7,367 physical JS and TS lines excluding tests at `ded4582`, down 69.24% from 23,952. There is no repository-wide reduction or 100× claim.

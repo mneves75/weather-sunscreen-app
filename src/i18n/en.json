@@ -389,7 +389,7 @@
     "today": "Today",
     "hourly": "UV by hour",
     "rain": "Rain",
-    "reminder": "Reapplication timer",
+    "reminder": "Reapply timer",
     "label": "Follow the label. Reapply at least every two hours and sooner after swimming, sweating or towel drying.",
     "timer": "Timer running",
     "needsUV": "A current UV reading is required for a new timer. Any saved timer keeps running.",
