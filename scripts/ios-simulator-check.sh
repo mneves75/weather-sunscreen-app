@@ -69,7 +69,8 @@ fi
 
 export MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_DRIVER_STARTUP_TIMEOUT=300000
 echo "Starting Maestro for $flow"
-"$RUNNER_TEMP/maestro/bin/maestro" --device "$device" test -e "APP_ID=$app_id" ".maestro/$flow.yaml"
+"$RUNNER_TEMP/maestro/bin/maestro" --device "$device" test \
+  --test-output-dir="$out/maestro" -e "APP_ID=$app_id" ".maestro/$flow.yaml"
 if [[ $flow == reminder ]]; then
   xcrun simctl io "$device" screenshot "$out/reminder.png"
   xcrun simctl terminate "$device" "$app_id"

@@ -6253,10 +6253,86 @@
           "expectedOutcomes": 8,
           "observedOutcomes": 8
         },
-        "hosted": "Pending both independent jobs on the same archive"
+        "hosted": {
+          "revision": "b2458e08116acb14b44f76c08f4089386ee365a1",
+          "run": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52695612671",
+          "passed": 4,
+          "failed": 1,
+          "app": {
+            "job": 163082558078,
+            "exit": 0,
+            "suites": 10,
+            "tests": 69,
+            "jestSeconds": 4.398,
+            "webArtifactId": 18218081738,
+            "webArtifactSha256": "ae849df08b559052212035388403f15e735ab87514ac25b62f145af02178926f",
+            "visits": 83,
+            "actions": 124,
+            "failures": 0,
+            "coldShifts": 0,
+            "languageEvents": 2,
+            "changedSourceRectangles": 0,
+            "timerGeometry": "Matched both languages and both widths in plans/timer-browser.json",
+            "matchedVisits": 60,
+            "receivedBytes": 26637708,
+            "includingEstimatedRequestHeaders": 26987008,
+            "weatherCalls": 56,
+            "widths": [390, 1440],
+            "homeLcpMs": [2928, 2940],
+            "heapAfter20CyclesBytes": [11381224, 11735524],
+            "tabDispatchMedianMs": [64, 64],
+            "pointerDownToTwoFramesMedianMs": [32, 32]
+          },
+          "android": { "job": 163082558541, "exit": 0, "gradleSeconds": 631, "tasksExecuted": 825 },
+          "ios": {
+            "buildJob": 163082558437,
+            "buildExit": 0,
+            "artifactId": 18218961252,
+            "artifactSha256": "799848cac4c37941ed613fa7a713dee75568f09063e2ac20d7c3f11d5783c97e",
+            "bothDownloadsMatched": true,
+            "independentInspection": "Verified the archive digest, app identity, 1.4.0 build 3, simulator platform, executable mode, scheme weathersunscreenapp and scene delegate WeatherSunscreen.SceneDelegate.",
+            "bundleBytes": 3381712,
+            "bundleSha256": "96658975631d5d2350c1319c6c19d1cb836605b1e0f9d007e2b718143354310a",
+            "simulator": "iPhone 17 Pro iOS 26.5",
+            "reminder": { "job": 163090389109, "seconds": 493, "exit": 0, "timerAbsent": true },
+            "upgrade": {
+              "job": 163090389219,
+              "seconds": 684,
+              "exit": 1,
+              "passed": ["saved location", "Open Settings", "active timer", "Clear", "Undo", "saved location and active timer on restart"],
+              "lastSteps": ["Stop app", "Open weathersunscreenapp:///settings", "Optional tap on Open"],
+              "failed": "Appearance was not visible",
+              "notReached": ["warm Weather link", "exact saved timer comparison"],
+              "limits": "No failure image was retained. The log alone does not establish that the prompt closed or the app opened on a particular screen."
+            }
+          }
+        }
+      },
+      "settingsLink": {
+        "expected": "After a cold Settings URL, handle any iOS Open prompt and require Appearance. The warm Weather URL must replace Appearance with Details. Exact saved timer contents must survive.",
+        "commands": [
+          "maestro check-syntax .maestro/reminder.yaml .maestro/upgrade.yaml",
+          "actionlint .github/workflows/verify.yml",
+          "shellcheck scripts/ios-simulator-check.sh",
+          "/bin/bash -n scripts/ios-simulator-check.sh",
+          "git diff --check"
+        ],
+        "maestro": "2.14.0 verified against the workflow download checksum",
+        "localExit": 0,
+        "localSimulator": "Two lock waits ended with exit 75 before the isolated iOS 27.3 probe started. No local device was created. The hosted runtime was iOS 26.5.",
+        "invalidCommandExit": 1,
+        "offlineRunnerControls": "Eight expected results, including the explicit output directory and propagation of driver exit 19.",
+        "boundedReplay": {
+          "boundary": "Parsed the YAML and replayed hypothetical prompt and destination states without a device. This isolates flow behavior and cannot diagnose which state occurred on the hosted runner.",
+          "accepted": ["direct entry", "one confirmation", "initial tap ignored with unchanged screen"],
+          "rejected": ["prompt remained", "Home instead of Settings", "stayed on Settings after Weather", "both destination headings visible"],
+          "before": "The simulated ignored tap failed the old Appearance assertion.",
+          "after": "Only the unchanged prompt needed the second tap. Direct entry needed no tap."
+        },
+        "hosted": "Pending iOS verification of the revised prompt handling and both destinations"
       },
       "pending": [
-        "iOS clean and upgrade jobs with both final storage checks",
+        "cold Settings and warm Weather URLs and exact reminder comparison",
         "App Privacy and public links for 1.4.0",
         "physical-device upgrade and delivery",
         "independent acceptance and security gate"

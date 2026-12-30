@@ -1,5 +1,12 @@
 # Weather Sunscreen performance work
 
+## Cold launch into Settings · 30 December 2026
+
+- At `b2458e0`, four of the [five jobs](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52695612671) passed. The separate iOS jobs used the same archive. The clean install left the timer absent. Upgrade passed restoration, Clear, Undo and restart, then [failed at Appearance](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52695612671/job/163090389219) after the Settings link. The warm link and byte comparison remain unverified.
+- Both browser widths passed again. The 69 Jest tests took 4.398 s. Across 83 cold visits and 124 actions there were no moving rectangles. The 60 matched visits received 26,637,708 bytes. Median tab dispatch through two frames stayed at 64 ms. Android built a nonempty ARM64 APK.
+- The [revised flow](.maestro/upgrade.yaml) distinguishes an iOS confirmation prompt from direct entry, checks dismissal and still requires both destination headings in order. CI preserves only Maestro failure screenshots for one day. The previous run had no screenshot of the failed assertion, so its exact cause remains open.
+- Maestro 2.14.0 parsed both flows and rejected a deliberately invalid command. Seven [scripted state cases](plans/acceptance.md#settings-link-on-b2458e0) and eight offline runner checks gave the expected results. Two lock waits ended before the local simulator could start. Hosted acceptance is pending. No app code or time limits changed.
+
 ## Separate iOS runners · 30 December 2026
 
 - On `d4a45da`, the [web job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52687507656/job/163056087591) passed 69 tests in 4.822 s and repeated all 83 visits and 124 interactions. The two language events occurred 10 and 39 ms earlier than on `6fa1ffd`. All ten reported text rectangles and the six direct title and button comparisons matched. Received bytes fell 74.50% across 60 matched visits. The [Android ARM64 build](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52687507656/job/163056087991) passed.

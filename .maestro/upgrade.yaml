@@ -28,9 +28,17 @@ name: Read the old location and deadline after permission denial
 - assertVisible: "(5[0-9]|60) min"
 - stopApp
 - openLink: "weathersunscreenapp:///settings"
-- tapOn:
-    text: "Open"
-    optional: true
+# iOS can ask for confirmation on the first link or open Settings directly.
+- assertVisible: "^(Open|Appearance)$"
+- runFlow:
+    when:
+      visible: "^Open$"
+    commands:
+      - tapOn:
+          text: "^Open$"
+          enabled: true
+          retryTapIfNoChange: true
+      - assertNotVisible: "^Open$"
 - assertVisible: "Appearance"
 - openLink: "weathersunscreenapp:///weather"
 - assertVisible: "Details"

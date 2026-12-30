@@ -109,7 +109,15 @@ The [first acceptance job](https://github.com/mneves75/weather-sunscreen-app/act
 | Last clean-install assertion to upgrade flow | 143.36 | 129.69 |
 | Upgrade flow to cancellation | 18.29 | 104.65 |
 
-The [two scenarios](../docs/ios-release.md#hosted-ios-verification) now have independent starting states. Compare both downloaded digests to the same build, then check all seven clean-install and 22 upgrade commands plus both storage assertions. The additional runner downloads its own copy of Maestro and the app. The effect on elapsed time remains unmeasured until the hosted jobs finish.
+The [two scenarios](../docs/ios-release.md#hosted-ios-verification) now have independent starting states. Compare both downloaded digests to the same build, then check both Maestro flows and their final storage assertions. The additional runner downloads its own copy of Maestro and the app.
+
+### Settings link on b2458e0
+
+The [clean install](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52695612671/job/163090389109) passed in 8 min 13 s. The [upgrade job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52695612671/job/163090389219) ran for 11 min 24 s and exited 1. Both verified the digest of the [same archive](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52695612671/job/163082558437). The upgrade job reached a saved place and active timer, cleared it, undid the change, restarted and saw the timer again.
+
+After the second stop, Maestro reported completion of both the Settings URL command and an optional tap on Open. The next assertion could not find Appearance. No screenshot from that failure was uploaded. The log cannot distinguish a missed tap, a slow launch or arrival on a different screen. The warm link and final byte comparison never ran.
+
+The [updated flow](../.maestro/upgrade.yaml) handles direct navigation and the [first-link confirmation](https://docs.maestro.dev/reference/commands-available/openlink) separately. [Maestro can repeat an ignored tap](https://docs.maestro.dev/reference/commands-available/tapon) if the screen stays unchanged. A replay of the parsed commands accepted direct entry, one successful tap and a first tap ignored by a simulated prompt. It rejected a persistent prompt, arrival on Home, failure to leave Settings and simultaneous Settings and Weather headings. The replay tests the script's decisions. Only a simulator can verify how iOS handles the URL.
 
 ## Browser evidence after the second review, before integration
 

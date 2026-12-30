@@ -30,6 +30,10 @@ Both jobs start on fresh simulators. Each has a 12-minute limit and reports inde
 
 Only accept a run if both jobs pass against the same build. Neither depends on the other's data or launch order.
 
+The first Settings link can open the app directly or show the [iOS confirmation dialog](https://docs.maestro.dev/reference/commands-available/openlink). The upgrade flow must see either the exact Open button or the Appearance heading. If the prompt appears, the test taps the enabled button and verifies that the prompt disappears. Both paths must reach Appearance. The warm Weather link must then show Details and remove Appearance.
+
+On failure, inspect the last completed step and the matching `ios-reminder-failure` or `ios-upgrade-failure` artifact. CI keeps available Maestro screenshots for one day. It excludes raw command logs. A completed tap alone cannot establish which screen opened.
+
 ## Verify on an isolated simulator
 
 1. Start with denied permission and empty storage. Verify that Apply stays disabled. Grant location access with simulated coordinates and open Home. Tap near the edge of Apply Sunscreen. Confirm a single timer appears.
