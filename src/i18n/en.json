@@ -388,6 +388,7 @@
     "noNotification": "Notifications unavailable. Check device settings.",
     "saveFailed": "Couldn’t save. Try again.",
     "restoreFailed": "Couldn’t load saved data. Existing reminders haven’t been changed.",
+    "remindersKept": "Existing reminders are unchanged.",
     "stale": "Offline · Last known conditions. UV guidance is paused.",
     "saved": "Saved location",
     "useLocation": "Update location",

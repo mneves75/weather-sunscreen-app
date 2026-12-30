@@ -388,6 +388,7 @@
     "noNotification": "Notificações indisponíveis. Confira os ajustes do aparelho.",
     "saveFailed": "Não foi possível salvar. Tente novamente.",
     "restoreFailed": "Não foi possível carregar os dados salvos. Os lembretes existentes foram mantidos.",
+    "remindersKept": "Os lembretes salvos foram mantidos.",
     "stale": "Sem conexão · Últimas condições. Orientação UV pausada.",
     "saved": "Localização salva",
     "useLocation": "Atualizar localização",

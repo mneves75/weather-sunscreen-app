@@ -29,7 +29,10 @@ export function SunscreenTracker() {
       {current && <Action label={t('sunscreen.clear')} disabled={timer.busy} onPress={timer.clear} />}
     </View>
     <View style={styles.state}>
-      {unavailable ? <Copy tone="label">{t('ui.restoreFailed')}</Copy> : current ? <>
+      {unavailable ? <>
+        <Copy tone="value">{t('ui.noData')}</Copy>
+        <Copy tone="label">{t('ui.remindersKept')}</Copy>
+      </> : current ? <>
         <Copy tone="value">{timer.phase === 'due' ? t('sunscreen.expired') : timer.remaining + ' min'}</Copy>
         <Copy tone="label">{t('sunscreen.appliedAt')} {new Date(current.appliedAt).toLocaleTimeString(preferences.locale, {
           hour: '2-digit', minute: '2-digit', hour12: preferences.timeFormat === 'system' ? undefined : preferences.timeFormat === '12h',
@@ -42,7 +45,7 @@ export function SunscreenTracker() {
     </View>
     {timer.failed && <Copy>{t('ui.saveFailed')}</Copy>}
     {timer.notificationFailed && <Copy>{t('ui.noNotification')}</Copy>}
-    {unavailable ? <Action primary label={t('common.retry')} onPress={timer.retryRestore} /> :
+    {unavailable ? <Action primary icon={TimerReset} label={t('common.retry')} onPress={timer.retryRestore} /> :
       <Action primary label={t(current ? 'sunscreen.reapply' : 'sunscreen.apply')}
         disabled={timer.busy} onPress={async () => {
           if (await timer.apply()) confirmTimer();
