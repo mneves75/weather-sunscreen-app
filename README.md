@@ -2,7 +2,7 @@
 
 Check the weather and UV index, compare the next ten days and set a sunscreen reminder. The app runs on iOS, Android and the web. It supports English and Brazilian Portuguese, light and dark themes, larger text, high contrast, local alerts and selectable units.
 
-[App Store](https://apps.apple.com/br/app/weather-sunscreen/id6753883444) · [Privacy](assets/app_store/common/privacy-policy.md) · [Support](SUPPORT.md) · [Release history](CHANGELOG.md) · [Measurements](progress.md)
+[App Store](https://apps.apple.com/br/app/weather-sunscreen/id6753883444) · [Privacy](assets/app_store/common/privacy-policy.md) · [Support](SUPPORT.md) · [Private reports](SECURITY.md) · [Release history](CHANGELOG.md) · [Measurements](progress.md)
 
 This branch contains the 1.4.0 candidate for iOS 16.4 or later. The [release criteria and device evidence](plans/acceptance.md) distinguish the [iOS simulator checks](docs/ios-release.md) from verification of a signed upgrade on a physical phone.
 
@@ -23,7 +23,8 @@ The browser asks for location when you select the location action. A saved timer
 - The [Open-Meteo forecast](https://open-meteo.com/en/docs) supplies a modelled UV value for the location's current hour. A blank value means unavailable. Zero is a valid reading. The daily maximum is a separate forecast.
 - The app shares one forecast request across screens. UV guidance stops five minutes after the last successful response, including while the next request is pending. Other conditions can remain visible for up to an hour. The cache stays in memory. The local date at the forecast location determines which day counts as today.
 - After a successful application, reapplication or clear, **Undo** restores the previous deadline and swimming mode. It lasts until the next tracker change or restart. Failed writes leave the saved state and Undo intact.
-- If saved preferences or the timer cannot be read, tap **Retry**. The app leaves existing reminders alone until both reads succeed. If settings are unavailable, the app also pauses personalized SPF recommendations.
+- After an update, check **Settings → Reapplication reminders** and allow iOS notifications. When the switch is off, the timer stays visible and pending reapplication alerts are cancelled. Existing intervals are capped at 120 minutes after application or 40 minutes in swimming mode.
+- If a timer or preference read fails, tap **Retry**. The app leaves existing reminders alone until both reads succeed. Retry can recover a temporary error but cannot repair damaged JSON. While settings are unavailable, the app pauses personalized SPF recommendations.
 - A reminder is a prompt. It cannot determine safe exposure. Follow your product label and [sun protection guidance](https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen). Reapply after swimming, sweating or towel drying. Native notifications require opt-in and device permission. Web reminders stay in the open page.
 - The app stores preferences, the last location, alerts and the timer locally. It sends approximate coordinates to Open-Meteo. See the [privacy notice](assets/app_store/common/privacy-policy.md) and [provider terms](https://open-meteo.com/en/terms).
 

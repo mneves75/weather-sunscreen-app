@@ -26,7 +26,7 @@ The [build job](../scripts/build-ios-simulator.sh) compiles one unsigned arm64 s
 Both jobs start on fresh simulators. Each has a 12-minute limit and reports independently.
 
 - [Clean install](../.maestro/reminder.yaml) starts with no saved timer. A missing UV reading must disable Apply. The job saves a screenshot, stops the app and confirms no timer was written.
-- [Upgrade](../.maestro/upgrade.yaml) writes a legacy location and reminder into the installed app's container before launch. An existing manifest fails setup. With permission denied, Maestro checks the saved location, Clear, Undo, restart and two deep links. The stored timer must match the original byte for byte.
+- [Upgrade](../.maestro/upgrade.yaml) writes a legacy location and a current-format timer into the app container. An existing manifest fails setup. With permission denied, Maestro checks the saved location, Clear, Undo, restart and two deep links. Byte equality applies to this fixture.
 
 Only accept a run if both jobs pass against the same build. Neither depends on the other's data or launch order.
 
@@ -42,6 +42,14 @@ On failure, inspect the last completed step and the matching `ios-reminder-failu
 4. Terminate the app and open `weathersunscreenapp:///settings`. Verify Appearance opens directly. With the app running, open `weathersunscreenapp:///weather` and check the temperature accessibility label includes the translated condition.
 5. Simulate a failed UV request without a cache. Check that retry replaces the reading and new timer actions are unavailable. Return a current zero reading and verify the tracker is enabled again.
 6. Run the tracker and settings tests for delayed writes, failed rollback, notification isolation and rapid edits. Use synthetic fixtures for failure checks.
+
+## Signed update on a device
+
+Record the original version, application time, expected deadline, swimming mode and reminder preference without recording the user’s location. Update in place. Never uninstall the old app or put simulator fixtures on a physical device.
+
+For data saved by 1.0 or 1.2.3, compare application time and swimming mode after restore. Expect the earlier of the saved deadline and the new limit measured from application, 120 minutes normally or 40 minutes in swimming mode. The obsolete alert flag disappears on re-save. An interval that has already elapsed should read as due.
+
+Check alerts separately from the visible timer. With permission and reminders enabled, suspend the app and observe actual delivery at the expected time. A scheduled request alone is insufficient. With the in-app switch off, expect no replacement alert. Do not remove unrelated notifications.
 
 ## Distribution
 

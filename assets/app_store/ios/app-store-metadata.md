@@ -12,13 +12,15 @@ Local weather and UV reminders
 
 Check today's UV index, see when the sun rises and sets, and plan around a ten-day forecast. Review current conditions, hourly UV and the daily chance of rain. Choose your preferred units, language and appearance.
 
-Start a reminder with a current UV reading. Saved timers keep counting down offline. Undo restores your last change. Turn on notifications in Settings to receive a local reminder, subject to device permission. Choose the alerts you want to see in your inbox.
+Start a reminder with a current UV reading. Saved timers keep counting down offline. Undo restores your last change. Turn on Reapplication reminders in Settings to receive a local reminder, subject to device permission. Choose the alerts you want to see in your inbox.
 
 Weather forecasts come from Open-Meteo. The app sends approximate coordinates to request the forecast and stores your last location locally. Forecasts can change. Follow the sunscreen label and reapply after swimming, sweating or towel drying. The timer cannot tell you how long it is safe to stay in the sun.
 
 **What's new**
 
-The home screen now shares one forecast with the detail screens. Saved timers work offline, saved locations are labelled and missing UV data is clearly marked. This update also improves unit changes, weather alerts and Portuguese translations.
+After updating, open Settings and turn on Reapplication reminders if you want alerts. If the switch is off, the app cancels pending alerts. Allow notifications in iOS too.
+
+Saved timers work offline. Older timers now count down for up to two hours from application, or 40 minutes in swimming mode. Some may already be due. Home and the detail screens share one forecast and clearly flag a saved location or missing UV reading.
 
 ## Português do Brasil
 
@@ -30,17 +32,19 @@ Previsão, índice UV e lembrete
 
 Confira o índice UV de hoje, os horários do nascer e do pôr do sol e a previsão para dez dias. Consulte as condições atuais, o UV por hora e a chance de chuva. Escolha as unidades, o idioma e a aparência do aplicativo.
 
-Com a leitura de UV atual, registre a aplicação de protetor solar. O lembrete salvo continua sem conexão. Use Desfazer para recuperar o estado anterior. Ative as notificações nos Ajustes e autorize o envio no aparelho para receber um aviso local. Escolha quais alertas deseja ver em Mensagens.
+Com a leitura de UV atual, registre a aplicação de protetor solar. O contador continua funcionando sem internet. Use Desfazer para recuperar o estado anterior. Ative Lembretes de reaplicação em Configurações e autorize o envio no aparelho para receber um aviso local. Escolha quais alertas deseja ver em Mensagens.
 
 O app consulta o Open-Meteo com coordenadas aproximadas e salva o último local no aparelho. As previsões podem mudar. Siga as instruções do rótulo e reaplique após nadar, suar ou se secar com a toalha. O temporizador não determina um tempo seguro de exposição ao sol.
 
 **Novidades**
 
-A tela inicial e os detalhes agora usam a mesma previsão. Lembretes salvos funcionam sem internet. O app identifica o local salvo e avisa quando o índice UV está indisponível. Melhoramos a troca de unidades, os alertas e a tradução.
+Após atualizar, abra Configurações e ative Lembretes de reaplicação se quiser receber avisos. Se a opção estiver desligada, o app cancela os avisos pendentes. Autorize também as notificações no iOS.
+
+O contador funciona sem internet. Os intervalos salvos agora duram até duas horas após a aplicação ou 40 minutos no modo natação. Alguns podem ter terminado. A tela inicial e os detalhes usam a mesma previsão e indicam quando o local foi salvo ou o índice UV está indisponível.
 
 ## App Review notes
 
-No account is required. Allow foreground location and refresh Home. With a current UV reading, record an application, clear it and tap Undo. In Settings check the version, privacy policy and temperature unit. Weather and UV requests send approximate coordinates to Open-Meteo. [Product information](https://github.com/mneves75/weather-sunscreen-app).
+No account is required. Allow foreground location and refresh Home. With a current UV reading, record an application, clear it and tap Undo. In Settings, enable Reapplication reminders and allow iOS notifications to receive alerts. If this switch is off, saved timers still work without alerts. Check the version, privacy policy and temperature unit. Weather and UV requests send approximate coordinates to Open-Meteo. Product information at https://github.com/mneves75/weather-sunscreen-app.
 
 ## Publication checks
 
