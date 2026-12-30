@@ -7,6 +7,11 @@ const work = resolve('.scratch/verification');
 mkdirSync(work, { recursive: true });
 const tla = process.env.TLA_BIN ? resolve(process.env.TLA_BIN) : 'tla';
 const baseline = JSON.parse(readFileSync('tests.json', 'utf8')).checks.formal.models;
+const followUp = {
+  Expiry: ['FreshWhenApplied', 'ExpiredHidden'],
+  LocalDay: ['SameCalendarDay'],
+  Restoration: ['PreserveUnknown', 'MatchesRestored'],
+};
 const checks = [];
 const controls = [];
 function check(name, tool, args, violation) {
@@ -38,11 +43,12 @@ function verify(name, source, predicates, violation) {
 
 for (const file of readdirSync('verification').filter(file => file.endsWith('.tla'))) {
   const name = file.slice(0, -4);
-  const properties = baseline.filter(row => row.model === name).map(row => row.property);
+  const properties = followUp[name] ?? baseline.filter(row => row.model === name).map(row => row.property);
   if (!properties.length) throw new Error('Missing predicates for ' + name);
   verify(name, readFileSync('verification/' + file, 'utf8'), properties);
 }
-if (checks.length !== 2 * new Set(baseline.map(item => item.model)).size) throw new Error('Missing model');
+const required = new Set([...baseline.map(item => item.model), ...Object.keys(followUp)]);
+if (checks.length !== 2 * required.size) throw new Error('Missing model');
 
 function body(path, name) {
   const source = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true);
@@ -90,6 +96,9 @@ for (const [name, property, from, to] of [
   ['Presentation', 'VisibleAfterEntrance', 'UNCHANGED <<settingsReady, snapshot, visible>>',
     "visible' = FALSE /\\ UNCHANGED <<settingsReady, snapshot>>"],
   ['Reminder', 'CompletionSchedules', "fired' = TRUE", "fired' = FALSE"],
+  ['Expiry', 'FreshWhenApplied', 'rendered = "live" /\\ age < 5', 'rendered = "live"'],
+  ['LocalDay', 'SameCalendarDay', 'IF row = "absent" THEN "none"', 'IF row # "complete" THEN "tomorrow"'],
+  ['Restoration', 'PreserveUnknown', '~reconciled /\\ Known', '~reconciled'],
 ]) {
   const source = readFileSync('verification/' + name + '.tla', 'utf8');
   if (source.split(from).length !== 2) throw new Error('Review control for ' + name);

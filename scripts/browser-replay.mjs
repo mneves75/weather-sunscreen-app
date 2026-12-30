@@ -10,7 +10,7 @@ const root = resolve(process.argv[2] ?? 'dist');
 const output = resolve(process.argv[3] ?? '.scratch/browser');
 const site = resolve('website-weather');
 const mode = process.argv[4] ?? 'all';
-if (!['all', 'flows', 'smoke', 'retention'].includes(mode)) throw Error('Unsupported profile ' + mode);
+if (!['all', 'flows', 'smoke', 'retention', 'recovery'].includes(mode)) throw Error('Unsupported profile ' + mode);
 const fast = mode === 'smoke';
 const profiles = [[390, 844], [1440, 900]];
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
@@ -58,7 +58,7 @@ function weather(scenario) {
   const temperature = scenario === 'stress' ? -19 : 20;
   const code = scenario === 'stress' ? 99 : 1;
   const uv = scenario === 'missing' ? null : scenario === 'stress' ? 2.1 : 8;
-  return {
+  const payload = {
     timezone: 'America/Sao_Paulo', utc_offset_seconds: -10800,
     current: { time: days[0] + 'T12:15', temperature_2m: temperature, apparent_temperature: temperature > 0 ? 21 : -25,
       relative_humidity_2m: 99, pressure_msl: 1012, wind_speed_10m: 100, wind_direction_10m: 251, visibility: 0,
@@ -70,6 +70,12 @@ function weather(scenario) {
       wind_speed_10m_max: days.map(() => 25), wind_direction_10m_dominant: days.map(() => 90),
       sunrise: days.map(d => d + 'T06:00'), sunset: days.map(d => d + 'T19:00'), daylight_duration: days.map(() => 46800) },
   };
+  if (scenario === 'expiry') {
+    // Tomorrow's record must remain in Next Days, never in the current card or today's alerts.
+    for (const values of Object.values(payload.daily)) values.shift();
+    payload.daily.temperature_2m_max[0] = 43;
+  }
+  return payload;
 }
 
 async function open(path, [width, height], scenario = 'normal', slow = !fast) {
@@ -133,6 +139,25 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
     }));
     if (scenario === 'inbox') localStorage.setItem('@WeatherSunscreen:settings',
       JSON.stringify({ weatherAlerts: true, uvAlerts: true }));
+    if (scenario === 'expiry') {
+      localStorage.setItem('@WeatherSunscreen:lastLocation', JSON.stringify({ latitude: -23.55, longitude: -46.63 }));
+      localStorage.setItem('@WeatherSunscreen:settings', JSON.stringify({ weatherAlerts: true }));
+    }
+    if (scenario === 'timer-read' || scenario === 'settings-read') {
+      const appliedAt = Date.now();
+      window.probe.deadline = appliedAt + 3600000;
+      localStorage.setItem('@sunscreen_application', JSON.stringify({
+        currentApplication: { appliedAt, reapplyAt: window.probe.deadline, uvIndex: 9 },
+      }));
+      localStorage.setItem('@WeatherSunscreen:settings', JSON.stringify({ notificationsEnabled: true }));
+      const blocked = scenario === 'timer-read' ? '@sunscreen_application' : '@WeatherSunscreen:settings';
+      const read = Storage.prototype.getItem;
+      Storage.prototype.getItem = function (key) {
+        if (key !== blocked) return read.call(this, key);
+        Storage.prototype.getItem = read;
+        throw new Error('Injected read failure');
+      };
+    }
   }, scenario);
   await page.route('https://api.open-meteo.com/**', async route => {
     stats.weatherCalls++;
@@ -214,6 +239,44 @@ async function act(page, name, click, after = 1100) {
 
 function tab(page, name) {
   return page.getByRole('tab', { name, exact: true }).click();
+}
+
+async function recover(profile, scenario) {
+  const { context, page, stats } = await open('/', profile, scenario);
+  const press = name => page.getByRole('button', { name, exact: true }).click();
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('@sunscreen_application')).currentApplication);
+  try {
+    if (scenario === 'expiry') {
+      const rules = await page.evaluate(() => JSON.parse(localStorage.getItem('@WeatherSunscreen:messages')).map(m => m.data.ruleName));
+      if (!rules.includes('High Wind Warning') || rules.includes('Rain Alert') ||
+          !stats.body.includes('43°C') || stats.body.includes('↑ 43°C') || !stats.body.includes('Saved location'))
+        throw Error('Missing or misdated forecast');
+      const spf = page.getByText(/^SPF \d+\+$/);
+      await spf.waitFor();
+      // Hold the response until after Apply. A fast fixture would mask the race.
+      let held;
+      await page.route('https://api.open-meteo.com/**', route => { held = route; });
+      await page.clock.setFixedTime(new Date(Date.now() + 6 * 60_000));
+      const requested = page.waitForRequest('https://api.open-meteo.com/**');
+      await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+      await requested;
+      await spf.waitFor({ state: 'hidden' });
+      await act(page, 'Apply while refreshing', () => press('Apply Sunscreen'));
+      const timer = await saved();
+      if (timer.uvIndex !== null || timer.reapplyAt - timer.appliedAt !== 7200000) throw Error('Used expired UV');
+      await held.fulfill({ json: weather('normal'), headers: { 'Access-Control-Allow-Origin': '*' } });
+      await spf.waitFor();
+    } else {
+      if (!stats.body.includes('Existing reminders') || stats.body.includes('Apply Sunscreen')) throw Error('Read failure hidden');
+      if (scenario === 'settings-read' && stats.body.includes('SPF 50+')) throw Error('Used default skin profile');
+      await act(page, 'Retry ' + scenario, () => press('Retry'));
+      await page.getByText('60 min', { exact: true }).waitFor();
+      await page.getByText('SPF 50+', { exact: true }).waitFor();
+      if ((await saved()).reapplyAt !== stats.deadline) throw Error('Saved reminder changed');
+    }
+    if (stats.errors.length) throw Error(stats.errors.join(', '));
+  } catch (error) { report.failures.push([scenario, profile[0], String(error).slice(0, 320)]); }
+  finally { await context.close(); }
 }
 
 async function navigate(profile) {
@@ -302,10 +365,13 @@ try {
       await context.close();
     }
   }
-  if (mode !== 'retention') await Promise.all([visit(), visit(), visit()]);
-  if (!fast) {
+  if (!['retention', 'recovery'].includes(mode)) await Promise.all([visit(), visit(), visit()]);
+  if (!fast && mode !== 'recovery') {
     if (mode !== 'retention') for (const size of profiles) await navigate(size);
     for (const size of profiles) await memory(size);
+  }
+  if (mode === 'all' || mode === 'recovery') for (const scenario of ['expiry', 'timer-read', 'settings-read']) {
+    await Promise.all(profiles.map(profile => recover(profile, scenario)));
   }
 } finally {
   writeFileSync(output + '/report.json', JSON.stringify(report, null, 2) + '\n');
