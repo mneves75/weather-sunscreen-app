@@ -1,5 +1,7 @@
 # SunscreenTracker Visual Comparison
 
+[Current tracker behavior, iOS build and verification](ios-release.md)
+
 ## Before & After - Complete Redesign
 
 ### Issue: Invisible Time Text

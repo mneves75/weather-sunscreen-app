@@ -33,14 +33,14 @@ Add `[measure-native]` before a push to enable clean iOS and Android jobs. The A
 
 ## Device acceptance
 
-1. Build and open a Release binary with clean app storage. Check first launch in light and dark mode, large text, reduced motion and denied location. The user must still be able to start, restore and clear a reminder.
+1. Build and open a Release binary with clean app storage. Check first launch in light and dark mode, large text, reduced motion and denied location. Without live UV, Apply and Reapply must stay disabled. Restore, clear and undo a saved reminder offline.
 2. Use a simulated location. Verify the correct local day and time, metric and imperial values, a single refresh and missing UV without a fabricated zero. Move to a second location while the first response is pending.
 3. Enable reminders on the device. Apply, reapply, background and return, then clear. Inspect scheduled alerts and exercise an expired timer. Verify permission denial and unrelated notifications.
 4. Turn off connectivity, restart, inspect the remaining time and reconnect. Check that language, readings and alert counts update without stale data replacing a newer request.
 5. Compare App Store privacy declarations, policy and support links with the actual shipped service. Verify localized copy, screenshots, signing, the next build number and release notes. Check the final revision and independent review before merging, tagging or submitting.
-6. Upgrade a device that already has a place and a running reminder. Deny access and check the saved-place label and **Open Settings**. Suspend for at least five minutes. Return with a slow connection and tap Apply before the forecast completes. Check that the new timer has no UV value and that unrelated scheduled notifications remain intact.
+6. Upgrade a device that already has a place and a running reminder. Deny access and check the saved-place label and **Open Settings**. Suspend for at least five minutes. Return with a slow connection and tap Apply before the forecast completes. Check that the previous timer and unrelated notifications remain intact. A valid zero enables Apply again.
 
-The hosted [upgrade flow](.maestro/upgrade.yaml) exercises legacy storage on a disposable simulator. The [runner](scripts/ios-simulator-check.sh) seeds a flat location and a one-hour timer after the clean-install test. It compares the stored reminder before and after two launches. A real update from the App Store also exercises signing, data migration on installation and background delivery on hardware.
+The hosted [upgrade flow](.maestro/upgrade.yaml) exercises legacy storage on a disposable simulator. The [runner](scripts/ios-simulator-check.sh) seeds a flat location and a one-hour timer after the clean-install test. It clears and undoes the saved timer, compares the stored record across launches and checks cold and warm links. See [iOS acceptance](docs/ios-release.md). A real update from the App Store also exercises signing, data migration on installation and background delivery on hardware.
 
 For a GPS-only emulator, check the OS provider's last location before interpreting a failed forecast. The console can accept a synthetic fix that never reaches a provider. For screenshot automation, parse accessibility JSON before comparing text, including units containing a slash. Require the expected foreground app and heading.
 

@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import Constants from 'expo-constants';
 import Info from 'lucide-react-native/icons/info';
 import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Action, Card, Copy, Row, Screen, Toggle, s } from '@/src/components/ui/Layout';
+import { Action, Card, Copy, PrivacyLink, Row, SaveStatus, Screen, Toggle, s } from '@/src/components/ui/Layout';
+import { confirmSave } from '@/src/services/Haptics';
 import { useSettings } from '@/src/context/SettingsContext';
 import { useTheme } from '@/src/theme/theme';
 import { enableNotifications, supportsNotifications } from '@/src/services/NotificationService';
@@ -27,11 +29,44 @@ const styles = StyleSheet.create({
   largeChoice: { width: '100%' },
 });
 
+function ResetSettings() {
+  const { t } = useTranslation();
+  const { resetPreferences } = useSettings();
+  const { setThemeMode, setHighContrast } = useTheme();
+  const [phase, setPhase] = useState<'idle' | 'confirm' | 'saving' | 'saved' | 'error'>('idle');
+  const writing = useRef(false);
+  async function reset() {
+    if (writing.current) return;
+    writing.current = true;
+    setPhase('saving');
+    try {
+      await resetPreferences();
+      await Promise.all([setThemeMode('system'), setHighContrast(false)]);
+      setPhase('saved');
+      confirmSave();
+    } catch {
+      setPhase('error');
+    } finally {
+      writing.current = false;
+    }
+  }
+  const saving = phase === 'saving';
+  if (phase === 'confirm' || saving) return <>
+    <Copy>{t('settings.resetConfirmMessage')}</Copy>
+    <Action primary label={t('settings.resetConfirm')} disabled={saving} onPress={reset} />
+    <Action label={t('common.cancel')} disabled={saving} onPress={() => setPhase('idle')} />
+    {saving && <SaveStatus saving />}
+  </>;
+  return <>
+    <Action label={t('settings.reset')} icon={RotateCcw} onPress={() => setPhase('confirm')} />
+    {phase !== 'idle' && <SaveStatus saving={false} message={t(phase === 'saved' ? 'settings.resetSaved' : 'settings.resetError')} />}
+  </>;
+}
+
 export default function Settings() {
   const { t } = useTranslation();
-  const { preferences: p, updatePreference: set, resetPreferences, saveFailed, restoreFailed, retryRestore } = useSettings();
+  const { preferences: p, updatePreference: set, saveFailed, restoreFailed, retryRestore } = useSettings();
   const { themeMode, setThemeMode, highContrast, setHighContrast } = useTheme();
-  const [confirm, setConfirm] = useState(false);
   const [denied, setDenied] = useState(false);
   const skins: SkinType[] = ['very-fair', 'fair', 'medium', 'olive', 'brown', 'black'];
   async function notifications(on: boolean) {
@@ -46,7 +81,7 @@ export default function Settings() {
     </Card>
   </Screen>;
   return <Screen title={t('settings.title')}>
-    {saveFailed && <Copy>{t('ui.saveFailed')}</Copy>}
+    {saveFailed && <Copy>{t('settings.saveError')}</Copy>}
     <Card>
       <Copy tone="title">{t('settings.appearance')}</Copy>
       <Choice title={t('settings.theme')} selected={themeMode} change={setThemeMode}
@@ -79,15 +114,9 @@ export default function Settings() {
       {denied && <Copy>{t('ui.noNotification')}</Copy>}
     </Card>
     <Card>
-      <Row title={t('settings.about')} to="/modal" icon={Info} />
-      {confirm ? <>
-        <Copy>{t('settings.resetConfirmMessage')}</Copy>
-        <Action primary label={t('settings.resetConfirm')} onPress={async () => {
-          await Promise.all([resetPreferences(), setThemeMode('system'), setHighContrast(false)]);
-          setConfirm(false);
-        }} />
-        <Action label={t('common.cancel')} onPress={() => setConfirm(false)} />
-      </> : <Action label={t('settings.reset')} icon={RotateCcw} onPress={() => setConfirm(true)} />}
+      <Row title={t('settings.about')} description={t('settings.versionLabel', { version: Constants.expoConfig?.version })} to="/modal" icon={Info} />
+      <PrivacyLink />
+      <ResetSettings />
     </Card>
   </Screen>;
 }

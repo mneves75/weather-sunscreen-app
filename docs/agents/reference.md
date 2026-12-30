@@ -20,7 +20,8 @@ The [model inventory](../../plans/verification.md) explains the original violati
 
 Use the layout and route groups under [app](../../app). The visible tabs are Home, Messages and Settings. Home links to UV, weather and forecast. Message detail accepts a local ID. The information modal links to the weather source, policy and sun guidance. Keep route names stable for deep links.
 
-- The timer must stay visible without a live UV reading. Keep incomplete data neutral and explain the action that restores it.
+- Keep saved timers visible offline. Require live UV to apply or reapply. A valid zero is sufficient. Store one session-only Undo snapshot and consume it only on a successful change. Retire the 1.2.3 reminder ID and exact older notification copies. Keep unrelated alerts intact.
+- Expo 58 generates a scene delegate that starts React Native and forwards incoming URLs. Do not inject the separate SDK 54 delegate. Check both launch paths in [iOS acceptance](../ios-release.md).
 - Use theme tokens, `StyleSheet.create`, 48 dp press targets and tabular numbers for changing data. Verify translated and enlarged text. Preserve reduced motion and transparency settings.
 - Use public per-icon exports. Keep images at known dimensions. Compare mobile and desktop production renders under throttling.
 - Follow the [Expo static rendering contract](https://docs.expo.dev/router/web/static-rendering/) in the HTML shell. Every cold page needs its bootstrap scripts, CSS and metadata.

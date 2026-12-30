@@ -61,6 +61,8 @@ it('arms exactly one saved timer, re-localizes it and leaves other notifications
     { identifier: 'earlier', content: { title: '☀️ Reaplicar Protetor Solar',
       body: 'É hora de reaplicar o protetor solar para manter a proteção!' } },
     { identifier: 'other', content: { title: 'A different app feature' } },
+    { identifier: 'sunscreen-reapply', content: { title: 'Earlier version' } },
+    { identifier: 'collision', content: { title: '☀️ Reaplicar Protetor Solar', body: 'Other message' } },
   ] as Notifications.NotificationRequest[]);
   const { result } = await renderHook(() => ({ timer: useSunscreen(), settings: useSettings() }), { wrapper: TimerProviders });
   let release!: () => void;
@@ -81,6 +83,8 @@ it('arms exactly one saved timer, re-localizes it and leaves other notifications
   expect(result.current.timer.phase).toBe('idle');
   expect(calls).toHaveLength(2);
   expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('earlier');
+  expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('sunscreen-reapply');
+  expect(Notifications.cancelScheduledNotificationAsync).not.toHaveBeenCalledWith('collision');
   expect(Notifications.cancelScheduledNotificationAsync).not.toHaveBeenCalledWith('other');
   expect(JSON.parse((await AsyncStorage.getItem('@sunscreen_application'))!).currentApplication).toBeNull();
 });
@@ -118,21 +122,25 @@ it('uses the current clock when a tap precedes the foreground render', async () 
   const { result } = await renderHook(useSunscreen, { wrapper: TimerProviders });
   await act(async () => { await result.current.apply(); });
   expect(result.current.currentApplication?.uvIndex).toBe(9);
+  const original = await AsyncStorage.getItem(timerKey);
   clock.mockReturnValue(300_100);
-  await act(async () => { await result.current.apply(); });
-  expect(result.current.currentApplication).toMatchObject({ uvIndex: null, reapplicationMinutes: 120 });
+  await act(async () => { expect(await result.current.apply()).toBe(false); });
+  expect(await AsyncStorage.getItem(timerKey)).toBe(original);
+  expect(result.current.currentApplication?.uvIndex).toBe(9);
 });
 
-it('keeps a generic offline timer after restart and lets the due notification fire', async () => {
+it('preserves a saved offline timer without creating a new one and lets the due notification fire', async () => {
   jest.useFakeTimers();
   try {
     jest.mocked(useWeather).mockReturnValue({ weatherData: null } as ReturnType<typeof useWeather>);
-    const first = await renderHook(useSunscreen, { wrapper: TimerProviders });
-    await act(async () => { await first.result.current.apply(); });
-    expect(first.result.current.currentApplication).toMatchObject({ uvIndex: null, reapplicationMinutes: 120 });
-    await first.unmount();
+    const appliedAt = Date.now();
+    await AsyncStorage.setItem(timerKey, JSON.stringify({ isSwimming: false, currentApplication: {
+      appliedAt, reapplyAt: appliedAt + 7200000, reapplicationMinutes: 120, uvIndex: null,
+    } }));
     const { result } = await renderHook(useSunscreen, { wrapper: TimerProviders });
     expect(result.current.phase).toBe('armed');
+    await act(async () => { expect(await result.current.apply()).toBe(false); });
+    expect(result.current.currentApplication).toMatchObject({ uvIndex: null, reapplicationMinutes: 120, appliedAt });
     const prior = jest.mocked(Notifications.cancelScheduledNotificationAsync).mock.calls.length;
     // Flush React after each one-shot timeout, as happens between foreground minute ticks.
     for (let minute = 0; minute < 120; minute++) {

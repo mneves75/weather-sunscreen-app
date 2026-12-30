@@ -242,7 +242,8 @@ it('never extends a reminder with cloud cover or storage restoration across all 
         for (const cloudCover of [0, 50, 51, 75, 76, 100]) {
           const state = startTimer({ ...weather, current: { ...weather.current, humidity, cloudCover },
             uvIndex: { ...weather.uvIndex!, value } }, isSwimming, startedAt);
-          const { reapplicationMinutes, reapplyAt } = state.currentApplication!;
+          if (!state?.currentApplication) throw new Error('A valid reading must produce a timer');
+          const { reapplicationMinutes, reapplyAt } = state.currentApplication;
           clearMinutes ??= reapplicationMinutes;
           if (reapplicationMinutes !== clearMinutes || reapplicationMinutes < 30 || reapplicationMinutes > previous ||
               restoreTimer(JSON.stringify(state), startedAt + 1).currentApplication?.reapplyAt !== reapplyAt) {
@@ -264,7 +265,7 @@ it('keeps the displayed integer, alert category and reminder deadline consistent
     const value = Math.round(uv / 10);
     const level = ['low', 'moderate', 'high', 'very-high', 'extreme'][[3, 6, 8, 11].filter(n => n <= value).length];
     expect(data?.weather.uvIndex).toMatchObject({ value, level });
-    const app = startTimer(data!.weather, swimming, 100).currentApplication!;
+    const app = startTimer(data!.weather, swimming, 100)!.currentApplication!;
     expect(app.reapplyAt).toBe(100 + 60000 * app.reapplicationMinutes);
     expect(app.reapplicationMinutes).toBeGreaterThan(0);
     expect(app.reapplicationMinutes).toBeLessThanOrEqual(swimming ? 40 : 120);

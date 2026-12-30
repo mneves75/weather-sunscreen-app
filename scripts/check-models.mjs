@@ -8,9 +8,10 @@ mkdirSync(work, { recursive: true });
 const tla = process.env.TLA_BIN ? resolve(process.env.TLA_BIN) : 'tla';
 const baseline = JSON.parse(readFileSync('tests.json', 'utf8')).checks.formal.models;
 const followUp = {
-  Expiry: ['FreshWhenApplied', 'ExpiredHidden'],
+  Expiry: ['FreshWhenApplied', 'ExpiredHidden', 'MissingBlocked', 'ZeroAllowed'],
   LocalDay: ['SameCalendarDay'],
   Restoration: ['PreserveUnknown', 'MatchesRestored'],
+  Undo: ['ConfirmedOnly', 'RetryUndo'],
 };
 const checks = [];
 const controls = [];
@@ -99,6 +100,7 @@ for (const [name, property, from, to] of [
   ['Expiry', 'FreshWhenApplied', 'rendered = "live" /\\ age < 5', 'rendered = "live"'],
   ['LocalDay', 'SameCalendarDay', 'IF row = "absent" THEN "none"', 'IF row # "complete" THEN "tomorrow"'],
   ['Restoration', 'PreserveUnknown', '~reconciled /\\ Known', '~reconciled'],
+  ['Undo', 'RetryUndo', "previous' = previous", "previous' = \"none\""],
 ]) {
   const source = readFileSync('verification/' + name + '.tla', 'utf8');
   if (source.split(from).length !== 2) throw new Error('Review control for ' + name);

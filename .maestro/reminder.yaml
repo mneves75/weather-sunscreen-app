@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: Use and restore a reminder without location
+name: Block a new application without a current reading
 ---
 - launchApp:
     permissions:
@@ -10,19 +10,8 @@ name: Use and restore a reminder without location
     element: "Apply Sunscreen"
     direction: DOWN
     centerElement: true
-- tapOn: "Apply Sunscreen"
-- assertVisible: "Reapply Now"
-- assertVisible: "120 min"
-- stopApp
-- launchApp:
-    permissions:
-      all: deny
-- scrollUntilVisible:
-    element: "Reapply Now"
-    direction: DOWN
-    centerElement: true
-- assertVisible: "120 min"
-- tapOn: "Reapply Now"
-- tapOn: "Clear"
-- assertVisible: "Apply Sunscreen"
+- assertVisible:
+    text: "Apply Sunscreen"
+    enabled: false
+- assertVisible: "A current UV reading is required.*"
 - assertNotVisible: "Reapply Now"

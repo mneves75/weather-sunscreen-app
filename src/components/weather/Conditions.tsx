@@ -64,7 +64,10 @@ export function Conditions() {
     <Horizon />
     <Copy invert tone="label">{t('ui.localTime')}   ·   {time ?? '—'}</Copy>
     <View style={styles.content}>
-      <Text adjustsFontSizeToFit numberOfLines={1} style={styles.temp}>{c ? getTemperatureWithUnit(c.temperature) : '—'}</Text>
+      <Text adjustsFontSizeToFit numberOfLines={1} style={styles.temp}
+        accessibilityLabel={c && getTemperatureWithUnit(c.temperature) + ', ' + t(c.condition.description)}>
+        {c ? getTemperatureWithUnit(c.temperature) : '—'}
+      </Text>
       <View style={styles.condition}>
         <Copy tone="title" invert>{c ? t(c.condition.description) : t('common.loading')}</Copy>
       </View>

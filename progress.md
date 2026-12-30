@@ -4,6 +4,16 @@
 
 Marcus approved implementation after reviewing the traces. [PR 4](https://github.com/mneves75/weather-sunscreen-app/pull/4) remains a draft. Production depends on verification.
 
+### Integration with v1.2.3
+
+While the iOS runner was building `896fd03`, [v1.2.3](https://github.com/mneves75/weather-sunscreen-app/tree/ec1b1937334095f01f428d1fb1d21f21f4343e92) landed on main. Its application rules supersede the earlier generic offline timer described below. The [earlier iOS run](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572762) passed both simulator flows, including the byte-for-byte check on a legacy timer. That result predates the integration.
+
+- Resolved 33 conflicting paths. Expo 58 supplies the scene delegate and forwards cold and warm links. The SDK 54 plugin would duplicate the delegate. Retained the app identifier, scheme and the candidate's SDK-compatible lockfile.
+- New entries require a current UV reading. A real zero qualifies. A tap after expiry cannot replace an existing timer, even before a foreground render. Saved timers remain accessible offline. Undo lasts until the next successful tracker change or the end of the session.
+- Nine of 19 focused checks failed before the integration changes. All 19 passed afterward. The tests cover a slow save, a failed Undo, the 1.2.3 notification ID, a title collision, missing and zero readings, a failed reset and a stale language cache. Strict types, shell checks and translation key comparison passed.
+- Both checkers reached 30 states for Expiry and 57 for Undo. Both rejected trusting the last rendered UV after suspension and losing Undo after a failed write. [Acceptance criteria and traces](plans/acceptance.md) describe the checks.
+- The public support guide returned HTTP 200. The policy on main now describes 1.2.3, dated 29 December. The Brazilian lookup still returned 1.0. Authenticated store answers, device acceptance and independent release approval remain open.
+
 ### Follow-up to the second release review
 
 The reviewer inspected `d4e9aa4`. The same faults were present at `0600628`. Seven new cases failed there, and the existing alert test reproduced an extra rain alert. A separate check exposed an SPF recommendation based on default preferences during a read error.

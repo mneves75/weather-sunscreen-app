@@ -202,7 +202,8 @@ async function open(path, [width, height], scenario = 'normal', slow = !fast) {
     report.failures.push([width, path, scenario, 'reading']);
   if (path === '/' && ['denied','offline','missing'].includes(scenario)) {
     const expected = { denied: 'Allow Location', offline: 'Weather unavailable', missing: 'No current UV reading' };
-    if (!stats.body.includes(expected[scenario]) || !stats.body.includes('Apply Sunscreen') ||
+    const apply = page.getByRole('button', { name: 'Apply Sunscreen', exact: true });
+    if (!stats.body.includes(expected[scenario]) || await apply.count() !== 1 || !await apply.isDisabled() ||
         stats.body.includes('SPF 50+') || (scenario === 'denied' && stats.weatherCalls !== 0))
       report.failures.push([width, path, scenario, 'fallback']);
   }
@@ -245,7 +246,7 @@ function tab(page, name) {
 async function recover(profile, scenario) {
   const { context, page, stats } = await open('/', profile, scenario);
   const press = name => page.getByRole('button', { name, exact: true }).click();
-  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('@sunscreen_application')).currentApplication);
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('@sunscreen_application'))?.currentApplication);
   try {
     if (scenario === 'expiry') {
       const rules = await page.evaluate(() => JSON.parse(localStorage.getItem('@WeatherSunscreen:messages')).map(m => m.data.ruleName));
@@ -262,11 +263,16 @@ async function recover(profile, scenario) {
       await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
       await requested;
       await spf.waitFor({ state: 'hidden' });
-      await act(page, 'Apply while refreshing', () => press('Apply Sunscreen'));
-      const timer = await saved();
-      if (timer.uvIndex !== null || timer.reapplyAt - timer.appliedAt !== 7200000) throw Error('Used expired UV');
-      await held.fulfill({ json: weather('normal'), headers: { 'Access-Control-Allow-Origin': '*' } });
+      const apply = page.getByRole('button', { name: 'Apply Sunscreen', exact: true });
+      if (!await apply.isDisabled()) throw Error('Expired UV still actionable');
+      await apply.evaluate(el => el.click());
+      if (await saved()) throw Error('Used expired UV');
+      const live = weather('normal');
+      live.hourly.uv_index.fill(0);
+      await held.fulfill({ json: live, headers: { 'Access-Control-Allow-Origin': '*' } });
       await spf.waitFor();
+      await act(page, 'Apply with UV zero', () => press('Apply Sunscreen'));
+      if ((await saved())?.uvIndex !== 0) throw Error('Valid UV zero did not restore Apply');
     } else {
       if (!stats.body.includes('Existing reminders') || stats.body.includes('Apply Sunscreen')) throw Error('Read failure hidden');
       if (scenario === 'settings-read' && stats.body.includes('SPF 50+')) throw Error('Used default skin profile');
@@ -292,7 +298,12 @@ async function navigate(profile) {
     }
     await act(page, 'Apply', () => button('Apply Sunscreen'));
     await act(page, 'Reapply', () => button('Reapply Now'));
+    const record = () => page.evaluate(() => localStorage.getItem('@sunscreen_application'));
+    const earlier = await record();
     await act(page, 'Clear', () => button('Clear'));
+    if (!earlier || JSON.parse(await record()).currentApplication !== null) throw Error('Clear did not persist');
+    await act(page, 'Undo clear', () => button('Undo'));
+    if (await record() !== earlier) throw Error('Undo changed the saved deadline');
     await act(page, 'Settings', () => tab(page, 'Settings'));
     await act(page, 'Fahrenheit', () => exact('°F'));
     await act(page, 'Dark', () => button('Dark'));

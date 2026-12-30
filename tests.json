@@ -5278,7 +5278,6 @@
       ],
       "strictTypecheckExit": 0,
       "pending": [
-        "hosted iOS job",
         "store privacy and public notice",
         "TestFlight and physical-device acceptance",
         "independent release approval"
@@ -5684,6 +5683,14 @@
           "gradleSeconds": 623,
           "executedTasks": 825,
           "hardware": false
+        },
+        "ios": {
+          "revision": "896fd03",
+          "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572762",
+          "result": "pass",
+          "bundleBytes": 3375981,
+          "scope": "Earlier unsigned simulator. A synthetic 1.x timer survived two launches byte for byte. This test permitted new offline reminders, superseded by 1.2.3 integration.",
+          "hardware": false
         }
       },
       "localChecks": {
@@ -5698,6 +5705,91 @@
         },
         "hostedSuiteSkips": 0
       }
+    },
+    "integration": {
+      "base": "ec1b1937334095f01f428d1fb1d21f21f4343e92",
+      "previous": "9831c69f7aa7d80262934cc9f8b5870f9b26d7b5",
+      "conflicts": 33,
+      "source": "Incorporate the 1.2.3 tracker, locale, notification, privacy and iOS changes into Expo 58.",
+      "behavior": "Missing or expired UV blocks Apply and Reapply. New zero is valid. Saved timers and Undo work offline.",
+      "tests": {
+        "command": "jest --runInBand --ci --runTestsByPath src/components/weather/__tests__/SunscreenTracker.test.tsx src/context/__tests__/{SettingsContext,state}.test.tsx src/i18n/__tests__/language.test.ts",
+        "expected": "Retain the 1.2.3 user-visible behavior plus stale and failed-storage protection.",
+        "red": {
+          "exit": 1,
+          "failed": 9,
+          "passed": 10
+        },
+        "green": {
+          "exit": 0,
+          "passed": 19,
+          "suites": 4,
+          "seconds": 3.294
+        },
+        "typecheck": 0,
+        "shellcheck": 0,
+        "maestroSyntaxSteps": [
+          7,
+          22
+        ]
+      },
+      "models": {
+        "tools": [
+          "TLA-ts 0.0.36",
+          "Everystate 0.4.14"
+        ],
+        "cases": [
+          {
+            "name": "Expiry",
+            "states": 30,
+            "normalExit": [
+              0,
+              0
+            ],
+            "mutationExit": [
+              12,
+              12
+            ],
+            "rejected": "FreshWhenApplied",
+            "actions": [
+              "Suspend",
+              "Tap"
+            ]
+          },
+          {
+            "name": "Undo",
+            "states": 57,
+            "normalExit": [
+              0,
+              0
+            ],
+            "mutationExit": [
+              12,
+              12
+            ],
+            "rejected": "RetryUndo",
+            "actions": [
+              "Begin",
+              "Confirm",
+              "Begin",
+              "Reject"
+            ]
+          }
+        ],
+        "scope": "New and changed models only. Normal versions must agree. Each mutated version must fail on the intended property."
+      },
+      "store": {
+        "lookupBR": "1.0",
+        "mainNotice": "2026-12-29 for 1.2.3",
+        "supportHTTP": 200,
+        "submitted": false
+      },
+      "pending": [
+        "post-merge CI",
+        "App Privacy and public links for 1.4.0",
+        "physical-device upgrade and delivery",
+        "independent acceptance and security gate"
+      ]
     }
   },
   "baselineScope": "source and checks describe the original app. See implementation.latest for candidate results and remaining checks."

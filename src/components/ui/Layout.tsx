@@ -5,8 +5,8 @@ import LocateFixed from 'lucide-react-native/icons/locate-fixed';
 import RefreshCw from 'lucide-react-native/icons/refresh-cw';
 import Sun from 'lucide-react-native/icons/sun';
 import { type LucideIcon } from 'lucide-react-native';
-import React, { type PropsWithChildren, type ReactNode } from 'react';
-import { Linking, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import React, { type PropsWithChildren, type ReactNode, useEffect, useState } from 'react';
+import { AccessibilityInfo, ActivityIndicator, Linking, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useWeather } from '@/src/context/WeatherContext';
@@ -21,6 +21,46 @@ export function Copy({ children, tone = 'body', invert = false, numeric = false 
   return <Text accessibilityRole={tone === 'headline' || tone === 'title' ? 'header' : undefined}
     dynamicTypeRamp={Platform.OS === 'ios' && tone === 'headline' ? 'largeTitle' : undefined}
     style={[s.copy, s[tone], numeric && s.numeric, { color }]}>{children}</Text>;
+}
+
+function PendingSave() {
+  const [slow, setSlow] = useState(false);
+  const { t } = useTranslation();
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 175);
+    return () => clearTimeout(timer);
+  }, []);
+  return slow ? <ActivityIndicator accessible accessibilityRole="progressbar" accessibilityLabel={t('common.loading')} /> : null;
+}
+
+export function SaveStatus({ saving, message, hint, children }: PropsWithChildren<{ saving: boolean; message?: string; hint?: string }>) {
+  const colors = useColors();
+  useEffect(() => {
+    if (message && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(message);
+  }, [message]);
+  return <View style={s.row}>
+    {saving && <PendingSave />}
+    <Text accessibilityLiveRegion="polite" style={[s.flex, s.small, { color: colors.onSurfaceVariant }]}>{message ?? hint}</Text>
+    {children}
+  </View>;
+}
+
+export function ExternalLink({ label, url }: { label: string; url: string }) {
+  const { t } = useTranslation();
+  const [failed, setFailed] = useState(false);
+  return <>
+    <Action label={label} onPress={() => {
+      setFailed(false);
+      void Linking.openURL(url).catch(() => setFailed(true));
+    }} />
+    {failed && <Copy>{t('settings.linkError')}</Copy>}
+  </>;
+}
+
+export function PrivacyLink() {
+  const { t } = useTranslation();
+  return <ExternalLink label={t('settings.privacy')}
+    url="https://github.com/mneves75/weather-sunscreen-app/blob/main/assets/app_store/common/privacy-policy.md" />;
 }
 
 export function Action({ label, onPress, icon: Icon, primary, compact, disabled, selected, style }: {

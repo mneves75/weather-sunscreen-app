@@ -11,6 +11,11 @@ name: Read the old location and deadline after permission denial
     direction: DOWN
     centerElement: true
 - assertVisible: "(5[0-9]|60) min"
+- tapOn: "Clear"
+- assertVisible: "Application cleared"
+- tapOn: "Undo"
+- assertVisible: "Change undone"
+- assertVisible: "(5[0-9]|60) min"
 - stopApp
 - launchApp:
     permissions:
@@ -21,3 +26,12 @@ name: Read the old location and deadline after permission denial
     direction: DOWN
     centerElement: true
 - assertVisible: "(5[0-9]|60) min"
+- stopApp
+- openLink: "weathersunscreenapp:///settings"
+- tapOn:
+    text: "Open"
+    optional: true
+- assertVisible: "Appearance"
+- openLink: "weathersunscreenapp:///weather"
+- assertVisible: "Details"
+- assertNotVisible: "Appearance"

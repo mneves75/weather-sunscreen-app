@@ -11,7 +11,8 @@ The [before-state](verification.md) has 19 counterexamples. Marcus approved the 
 | Return a valid zero UV, then a null reading | Zero has a category. Null has no personalized recommendation | Null becomes a numerical reading or combines with the next full hour |
 | Return adjacent dates with conflicting observations at noon | Group observations by the provider's day and hour | Yesterday's sample changes today's humidity or temperature |
 | Omit the current day's low or the entire row while tomorrow is rainy | Preserve valid fields and the next day in the preview | Tomorrow's low, daylight or rain appears in today's guidance |
-| Pause at a cache age of five minutes, hold the next request and tap Apply | General timer without UV, then restore live guidance on success | A cache hit renews the old reading or a late tap uses the earlier UV |
+| Pause at a cache age of five minutes, hold the next request and tap Apply | No change to the saved timer. A fresh reading of zero enables Apply | A cache hit renews the old reading or a late tap changes the deadline |
+| Save, clear, fail Undo, then retry | The failed Undo keeps the option available. A successful retry restores the exact saved deadline and swimming mode | Undo changes the timestamp, disappears after a failed write or cancels a different alert |
 | Fail either settings or timer storage, then retry | Leave the alarm intact. Recover its deadline and saved skin profile | A default profile supplies a recommendation or either error causes cancellation |
 | Lose connectivity before restart | Persisted timer remains accessible and clearable | Expiry is reset, hidden or presented as a safe exposure duration |
 | Reapply while a save is pending | A successful save precedes the scheduled alert | Duplicate scheduled IDs, unrelated cancellation or a failed write made visible |
@@ -32,6 +33,7 @@ The 720-case reminder grid crosses UV 0, 2, 3, 5, 6, 7, 8, 10, 11 and 12 with si
 | [Refresh](../verification/Refresh.tla) | Begin A, change place, begin B, ignore obsolete completion | [Weather provider](../src/context/WeatherContext.tsx) also checks request identity |
 | [Fetch](../verification/Fetch.tla) | Cold request → join → shared immutable result | [Weather service](../src/services/WeatherService.ts) tests check cancellation and stale age with actual promises |
 | [Expiry](../verification/Expiry.tla) | Suspend with a live snapshot → tap before or during refresh | [Provider tests](../src/services/__tests__/WeatherService.test.ts) hold the request at five and sixty minutes of age |
+| [Undo](../verification/Undo.tla) | Stage a change, reject or confirm the write, undo or restart | The [tracker tests](../src/components/weather/__tests__/SunscreenTracker.test.tsx) use actual storage records and delayed writes. The model has two possible deadlines, an empty record and one session-only Undo slot |
 | [LocalDay](../verification/LocalDay.tla) | Select a complete, partial or absent daily row while tomorrow is present | The provider test crosses UTC midnight at offset +14. Chrome checks the preview and persisted alert rules |
 | [Restoration](../verification/Restoration.tla) | Either read fails → retry one or both records → reconcile | [Integration tests](../src/context/__tests__/state.test.tsx) check cancellation calls, restored deadline and the SPF shown after retry |
 | [Timer](../verification/Timer.tla) | HTTP start → headers → body or failure. Both phases can time out | [HTTP client](../src/services/OpenMeteoClient.ts) must clean up the timer and abort listener on each attempt |
@@ -79,7 +81,7 @@ Classifications, unit conversions, retries, eligibility, opt-in, expiry and save
 
 ## How to check that the models catch failures
 
-The runner changes disposable copies of seven specifications, then requires both checkers to exit 12 on the intended predicate. These traces describe the injected mistakes. The [original 19 violations](verification.md) are separate. The normal specifications must pass without the mutations.
+The runner changes disposable copies of eight specifications, then requires both checkers to exit 12 on the intended predicate. These traces describe the injected mistakes. The [original 19 violations](verification.md) are separate. The normal specifications must pass without the mutations.
 
 | Failed predicate | Shortest observed sequence from the initial state | Effect of the mutation |
 | --- | --- | --- |
@@ -90,6 +92,7 @@ The runner changes disposable copies of seven specifications, then requires both
 | `Expiry.FreshWhenApplied` | Suspend → tap before the foreground render | The tap trusts the last render and uses an expired reading |
 | `LocalDay.SameCalendarDay` | Start without today's row → join | Tomorrow's rain becomes today's |
 | `Restoration.PreserveUnknown` | Start with a failed read → reconcile | A valid alarm can be cancelled while its saved state is unknown |
+| `Undo.RetryUndo` | Begin application → confirm → begin Undo → reject | A failed write discards the only record that would allow the user to retry Undo |
 
 ### Expiry negative control
 

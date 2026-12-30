@@ -11,10 +11,10 @@ function reminderMinutes(uv: number, humidity: number, isSwimming: boolean) {
   return adjusted < 30 ? 30 : isSwimming && adjusted > 40 ? 40 : adjusted;
 }
 
-export function startTimer(weather: WeatherData | null, isSwimming: boolean, appliedAt = Date.now()): SunscreenState {
-  const reading = weather?.uvIndex?.value;
-  const uv = reading != null && Number.isFinite(reading) && reading >= 0 ? reading : null;
-  const minutes = uv == null ? (isSwimming ? 40 : 120) : reminderMinutes(uv, weather?.current.humidity ?? 0, isSwimming);
+export function startTimer(weather: WeatherData, isSwimming: boolean, appliedAt: number): SunscreenState | null {
+  const uv = weather.uvIndex?.value;
+  if (uv == null || !Number.isFinite(uv) || uv < 0) return null;
+  const minutes = reminderMinutes(uv, weather.current.humidity ?? 0, isSwimming);
   return {
     isSwimming,
     currentApplication: {

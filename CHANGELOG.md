@@ -19,17 +19,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Fixed
 
-- Expired UV guidance now disappears during a slow refresh. A tap after five minutes uses the general interval even if the phone has just woken up.
+- Expired UV guidance now disappears during a slow refresh. A tap after five minutes leaves the existing reminder unchanged, even if the phone has just woken up.
 - Matched the current forecast to the observation's local date. Missing temperatures stay blank and tomorrow's rain no longer triggers today's alert.
 - Kept scheduled reminders intact when saved settings or a timer cannot be read. Retry restores the original deadline. Personalized SPF waits for the saved skin profile.
 - Reserved the same space for the timer text and action icon during recovery so the forecast and button stay in place on Retry.
 - Restored flat coordinates saved by older versions. On phones with denied permission, the saved location now includes a direct link to system settings.
 - Aligned displayed UV numbers and categories, kept missing readings unknown and grouped hourly samples by the forecast's local calendar date.
 - Prevented late requests and geocoding from overwriting a newer fix. Reused nearby saved locations and released late watcher subscriptions.
-- Preserved an offline timer and earlier reminders. Stopped clearing unrelated notifications and cancelling the scheduled alert at expiry.
+- Preserved saved timers offline, including Undo after a failed write. Migrated the 1.2.3 notification ID. Stopped clearing unrelated notifications and cancelling the scheduled alert at expiry.
 - Updated Expo's static HTML template. Added cold-load browser checks, interaction measurements and bounded state model checks.
 - Kept zero wind readings distinct from missing wind data. Avoided requesting a system-wide accuracy change on Android.
 - Stacked location and settings controls for large text. Verified the selected simulator, foreground app and visible localized heading before saving a store screenshot.
+
+## [1.2.3] - 2026-12-29
+
+### Changed
+- Keep touch targets stationary and give delayed progress feedback on mobile actions.
+- **Bundle ID Standardization** - Aligned Android package name with iOS format
+  - Updated Android package from `com.mneves.weather_sunscreen_app` to `com.mneves.weather-suncreen-app`
+  - Changed Android namespace in build.gradle to match iOS bundle ID format
+  - Android applicationId now uses consistent hyphenated format across both platforms
+  - Note: Intentional typo maintained for App Store Connect compatibility
+- **Agent instructions match the repository** - `CLAUDE.md`, `AGENTS.md` and four `.cursor/rules` files
+  - Removed commands, scripts, routes, flags and doc paths that do not exist (sync-versions, Maestro flows, `android:*`, `fix-pods`, `constants/Colors.ts`, `docs/EXPO_REACT_NATIVE_DOCS/`)
+  - Corrected the version (1.2.1), CNG native folders, React Compiler (not enabled), Java 17 setup and service export style
+  - `CLAUDE.md` now imports `AGENTS.md`
+  - New `.claude/settings.json`: deny reading or editing `.env`, ask before changing the pinned Jest version, Stop gate on `npm test`
+
+### Added
+- Undo the last sunscreen application, reapplication or clear after it saves on the device.
+
+### Fixed
+- Withhold UV recommendations and new timers when readings are missing. Keep valid zero readings and provide a retry.
+- Document Open-Meteo data use and link the privacy policy from Settings.
+- Start the iOS app in a connected window scene, route cold links to their destination and translate the weather accessibility label.
+- Preserve unrelated reminders, show failed sunscreen writes and keep rapid preference changes in order.
+- Restore the saved settings language after a reset even when the language cache is stale.
 
 ## [1.2.1] - 2025-10-16
 

@@ -45,7 +45,9 @@ manifest="$data/Library/Application Support/$app_id/RCTAsyncLocalStorage_V1/mani
 node - "$manifest" "$out/timer.json" <<'NODE'
 const fs = require('node:fs');
 const [manifest, fixture] = process.argv.slice(2);
-const stored = JSON.parse(fs.readFileSync(manifest));
+fs.mkdirSync(require('node:path').dirname(manifest), { recursive: true });
+const stored = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest)) : {};
+require('node:assert/strict').equal(stored['@sunscreen_application'], undefined);
 const appliedAt = Date.now();
 stored['@WeatherSunscreen:lastLocation'] = JSON.stringify({ latitude: -23.55, longitude: -46.63 });
 stored['@sunscreen_application'] = JSON.stringify({

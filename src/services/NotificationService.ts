@@ -21,7 +21,7 @@ export async function enableNotifications() {
   return current.granted || (current.canAskAgain && (await Notifications.requestPermissionsAsync()).granted);
 }
 
-// Versions before 1.4 scheduled without a stable ID. Match only exact former app copy.
+// 1.2.3 used a fixed ID. Earlier versions used random IDs and two known translations.
 async function retireLegacyReminders() {
   const pending = await Notifications.getAllScheduledNotificationsAsync();
   for (const { identifier, content } of pending) {
@@ -30,7 +30,7 @@ async function retireLegacyReminders() {
       content.body === "It's time to reapply your sunscreen for continued protection!";
     const pt = content.title === '☀️ Reaplicar Protetor Solar' &&
       content.body === 'É hora de reaplicar o protetor solar para manter a proteção!';
-    if (en || pt) await Notifications.cancelScheduledNotificationAsync(identifier);
+    if (identifier === 'sunscreen-reapply' || en || pt) await Notifications.cancelScheduledNotificationAsync(identifier);
   }
 }
 

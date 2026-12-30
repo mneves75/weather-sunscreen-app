@@ -10,6 +10,7 @@ import { useSettings } from './SettingsContext';
 import { useWeather } from './WeatherContext';
 
 const KEY = '@sunscreen_application';
+type Result = 'saved' | 'cleared' | 'undone' | 'saveError';
 
 function useTimer() {
   const { weatherData, liveAt } = useWeather();
@@ -19,7 +20,8 @@ function useTimer() {
   const [timer, setTimer] = useState<SunscreenState | null>();
   const [attempt, setAttempt] = useState(0);
   const [now, setNow] = useState(Date.now);
-  const [failed, setFailed] = useState(false);
+  const [previous, setPrevious] = useState<SunscreenState>();
+  const [result, setResult] = useState<Result>();
   const [notificationFailed, setNotificationFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const writing = useRef(false);
@@ -59,18 +61,19 @@ function useTimer() {
     return () => { live = false; };
   }, [ready, preferences.notificationsEnabled, deadline, title, body]);
 
-  async function commit(next: SunscreenState) {
-    if (!ready || writing.current) return false;
+  async function commit(next: SunscreenState | null, action?: Exclude<Result, 'saveError'>) {
+    if (!ready || !next || writing.current) return false;
     writing.current = true;
     setBusy(true);
     try {
       await AsyncStorage.setItem(KEY, JSON.stringify(next));
+      setPrevious(action === 'saved' || action === 'cleared' ? timer : undefined);
       setTimer(next);
       setNow(Date.now());
-      setFailed(false);
+      setResult(action);
       return true;
     } catch {
-      setFailed(true);
+      setResult('saveError');
       return false;
     } finally {
       writing.current = false;
@@ -80,14 +83,17 @@ function useTimer() {
 
   const remaining = deadline ? Math.max(0, Math.ceil((deadline - now) / 60000)) : 0;
   return {
-    ...timer, busy: busy || !ready, failed, notificationFailed, remaining,
+    ...timer, busy: busy || !ready, saving: busy, result, notificationFailed, remaining,
     phase: unavailable ? 'unavailable' : !ready ? 'restoring' : !deadline ? 'idle' : armed ? 'armed' : 'due',
     retryRestore,
-    apply: () => {
+    canApply: !!weatherData?.uvIndex && isFresh(liveAt, Date.now()),
+    apply: async () => {
       const at = Date.now();
-      return commit(startTimer(isFresh(liveAt, at) ? weatherData : null, !!timer?.isSwimming, at));
+      if (!weatherData || !isFresh(liveAt, at)) return false;
+      return commit(startTimer(weatherData, !!timer?.isSwimming, at), 'saved');
     },
-    clear: () => commit(emptyTimer),
+    clear: () => commit(emptyTimer, 'cleared'),
+    undo: previous ? () => commit(previous, 'undone') : undefined,
     toggleSwimming: () => { if (!deadline) return commit({ ...emptyTimer, isSwimming: !timer?.isSwimming }); },
   };
 }

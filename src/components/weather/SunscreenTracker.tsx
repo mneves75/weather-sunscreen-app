@@ -9,14 +9,26 @@ import { useSunscreen } from '@/src/context/SunscreenContext';
 import { useWeather } from '@/src/context/WeatherContext';
 import { supportsNotifications } from '@/src/services/NotificationService';
 import { useColors } from '@/src/theme/theme';
-import { confirmTimer } from '@/src/services/Haptics';
-import { Action, Card, Copy, Toggle, s } from '../ui/Layout';
+import { confirmSave } from '@/src/services/Haptics';
+import { Action, Card, Copy, SaveStatus, Toggle, s } from '../ui/Layout';
+
+function TimerFeedback() {
+  const { t } = useTranslation();
+  const timer = useSunscreen();
+  const { loading, weatherData, refresh } = useWeather();
+  const missing = !timer.canApply && !loading && timer.phase !== 'unavailable';
+  const message = timer.result && !timer.saving ? t('sunscreen.' + timer.result) : undefined;
+  return <SaveStatus saving={timer.saving} message={message} hint={supportsNotifications ? undefined : t('ui.webTimer')}>
+    {timer.undo ? <Action label={t('sunscreen.undo')} disabled={timer.busy} onPress={timer.undo} /> :
+      missing && weatherData && <Action label={t('common.retry')} onPress={() => void refresh()} />}
+  </SaveStatus>;
+}
 
 export function SunscreenTracker() {
   const { t } = useTranslation();
   const timer = useSunscreen();
   const router = useRouter();
-  const { uvIndex, loading } = useWeather();
+  const { loading } = useWeather();
   const { preferences } = useSettings();
   const colors = useColors();
   const unavailable = timer.phase === 'unavailable';
@@ -41,18 +53,18 @@ export function SunscreenTracker() {
         value={!!timer.isSwimming} change={timer.toggleSwimming} />}
     </View>
     <View style={styles.guidance}>
-      <Copy tone="label">{t(timer.isSwimming ? 'ui.swimming' : 'ui.label')}</Copy>
+      <Copy tone="label">{t(!unavailable && !loading && !timer.canApply ? 'ui.needsUV' :
+        timer.isSwimming ? 'ui.swimming' : 'ui.label')}</Copy>
     </View>
-    {timer.failed && <Copy>{t('ui.saveFailed')}</Copy>}
     {timer.notificationFailed && <Copy>{t('ui.noNotification')}</Copy>}
     {unavailable ? <Action primary icon={TimerReset} label={t('common.retry')} onPress={timer.retryRestore} /> :
       <Action primary label={t(current ? 'sunscreen.reapply' : 'sunscreen.apply')}
-        disabled={timer.busy} onPress={async () => {
-          if (await timer.apply()) confirmTimer();
+        disabled={timer.busy || !timer.canApply} onPress={() => {
+          void timer.apply().then(saved => { if (saved) confirmSave(); });
         }} icon={current ? TimerReset : Check} />}
-    {!loading && !uvIndex && <Copy>{t('ui.genericTimer')}</Copy>}
-    {!supportsNotifications ? <Copy tone="small">{t('ui.webTimer')}</Copy> :
-      !unavailable && !preferences.notificationsEnabled && <Action label={t('ui.enableReminder')} onPress={() => router.push('/settings')} />}
+    <TimerFeedback />
+    {supportsNotifications && !unavailable && !preferences.notificationsEnabled &&
+      <Action label={t('ui.enableReminder')} onPress={() => router.push('/settings')} />}
   </Card>;
 }
 

@@ -1,5 +1,7 @@
 # SunscreenTracker UI Improvements
 
+[Current tracker behavior, iOS build and verification](ios-release.md)
+
 **Date:** 2025-10-03
 **Component:** `src/components/weather/SunscreenTracker.tsx`
 **Issue:** Time text not visible when user applies sunscreen

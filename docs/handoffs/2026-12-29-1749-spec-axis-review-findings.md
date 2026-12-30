@@ -8,7 +8,7 @@ The independent requirements review used the range `896b3c8..de269af`. It preced
 | --- | --- |
 | Notification opt-in could be hard to find | The tracker links directly to Settings on supported devices. No notification permission is requested until the user opts in. |
 | At expiry the foreground tick could cancel its own scheduled notification | Keep the deadline independent of the displayed countdown. The foreground provider test and the [expiry control](../../plans/acceptance.md) cover the transition. Delivery needs OS evidence. |
-| Offline startup hid the saved timer | Keep the tracker available on Home and UV with location denied or the network unavailable. A general reminder can run with a null UV reading. |
+| Offline startup hid the saved timer | Keep the tracker available on Home and UV with location denied or the network unavailable. The final integration preserves existing timers and requires a current reading for new entries. |
 | Saved location followed by the first stationary fix could duplicate the request | Keep the previous location within 150 m. Defer alert evaluation while acquiring the actual fix. The provider harness replays both a stationary return and a newer location. |
 | Incomplete provider data could discard a valid temperature | Keep valid current data when optional measurements are missing. Withhold reading-specific guidance without a live UV value. |
 | Header localization, hydration and forecast selection disagreed | Restore preferences before showing localized screens, use the detail title key and start the hourly strip at the observation hour. |
@@ -24,7 +24,7 @@ The second reviewer compared `896b3c8..d4e9aa4` by inspection. The findings were
 
 | Reproduction | Expected behavior after the fix |
 | --- | --- |
-| Resume with an expired reading, delay the network and apply | No UV in the new reminder. The tap checks the clock even before the first foreground render |
+| Resume with an expired reading, delay the network and apply | Keep the existing reminder. The tap checks the clock even before the first foreground render |
 | Omit a daily low, then omit the entire local day | Retain independent current fields. Keep the first future day in the preview. Do not raise tomorrow's rain alert |
 | Reject either settings or timer reads on restart | Leave scheduled reminders alone until retry succeeds. Preserve the deadline and pause profile-based SPF if settings failed |
 | Restore flat coordinates with location denied | Show the saved position and offer system settings on native platforms |
