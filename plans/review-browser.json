@@ -1,0 +1,781 @@
+{
+  "source": "896fd03890f1057c8509f03ffc46f2c14a7f2c51",
+  "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572550",
+  "conditions": {
+    "delay": 150,
+    "download": 200000,
+    "upload": 93750,
+    "cache": false
+  },
+  "browser": "159.0.8154.58",
+  "scope": "Fresh Chrome contexts, cache disabled, synthetic provider responses. The retention profile is unthrottled. Incoming bytes are CDP encodedDataLength. Outgoing header bytes are estimates. Compare normal visits only against plans/layout-shifts.json settled rows by path and width. Baseline and hosted runners differ.",
+  "failures": [],
+  "visitColumns": [
+    "path",
+    "width",
+    "scenario",
+    "http",
+    "receivedBytes",
+    "estimatedRequestBytes",
+    "fcpMs",
+    "lcpMs",
+    "weatherCalls",
+    "cacheHits",
+    "shifts",
+    "firstVisibleHeading"
+  ],
+  "visits": [
+    ["/",390,"normal",200,454511,4985,2912,2912,1,0,[],"Today"],
+    ["/",1440,"normal",200,454511,4985,2976,2976,1,0,[],"Today"],
+    ["/(dev)/glass-gallery",390,"normal",200,459430,6816,3012,3012,1,0,[],"Today"],
+    ["/(home)",390,"normal",200,454511,5415,2844,2844,1,0,[],"Today"],
+    ["/(home)",1440,"normal",200,454511,5415,2876,2876,1,0,[],"Today"],
+    ["/(dev)/glass-gallery",1440,"normal",200,459430,6816,2984,2984,1,0,[],"Today"],
+    ["/(home)/forecast",1440,"normal",200,455613,5951,2888,2888,1,0,[],"10-day forecast"],
+    ["/(home)/uv",390,"normal",200,457764,5873,2824,2824,1,0,[],"UV Index"],
+    ["/(home)/forecast",390,"normal",200,455613,5951,2896,2896,1,0,[],"10-day forecast"],
+    ["/(home)/uv",1440,"normal",200,457764,5873,2876,2876,1,0,[],"UV Index"],
+    ["/(home)/weather",390,"normal",200,455789,5938,2832,2832,1,0,[],"Details"],
+    ["/(home)/weather",1440,"normal",200,455789,5938,2860,2860,1,0,[],"Details"],
+    ["/(messages)/detail",390,"normal",200,458257,6848,2888,2888,1,0,[],"Message"],
+    ["/(messages)/messages",390,"normal",200,457281,6436,2876,2876,1,0,[],"Messages"],
+    ["/(messages)/detail",1440,"normal",200,458257,6848,2928,2928,1,0,[],"Message"],
+    ["/(messages)/messages",1440,"normal",200,457281,6436,2868,2868,1,0,[],"Messages"],
+    ["/(styles)/settings",1440,"normal",200,456931,6412,2896,2896,1,0,[],"Settings"],
+    ["/(styles)/settings",390,"normal",200,456931,6412,2916,2916,1,0,[],"Settings"],
+    ["/(tabs)",390,"normal",200,454511,5415,2780,2780,1,0,[],"Today"],
+    ["/(tabs)",1440,"normal",200,454511,5415,2792,2792,1,0,[],"Today"],
+    ["/(tabs)/(home)",390,"normal",200,454511,5485,2792,2792,1,0,[],"Today"],
+    ["/(tabs)/(home)",1440,"normal",200,454511,5485,2736,2736,1,0,[],"Today"],
+    ["/(tabs)/(home)/forecast",390,"normal",200,455613,6028,2844,2844,1,0,[],"10-day forecast"],
+    ["/(tabs)/(home)/forecast",1440,"normal",200,455613,6028,2840,2840,1,0,[],"10-day forecast"],
+    ["/(tabs)/(home)/uv",390,"normal",200,457764,5950,2848,2848,1,0,[],"UV Index"],
+    ["/(tabs)/(home)/uv",1440,"normal",200,457764,5950,2812,2812,1,0,[],"UV Index"],
+    ["/(tabs)/(home)/weather",390,"normal",200,455789,6015,2820,2820,1,0,[],"Details"],
+    ["/(tabs)/(home)/weather",1440,"normal",200,455789,6015,2772,2772,1,0,[],"Details"],
+    ["/(tabs)/(messages)/detail",390,"normal",200,458257,6939,2872,2872,1,0,[],"Message"],
+    ["/(tabs)/(messages)/detail",1440,"normal",200,458257,6939,2848,2848,1,0,[],"Message"],
+    ["/(tabs)/(messages)/messages",390,"normal",200,457281,6520,2772,2772,1,0,[],"Messages"],
+    ["/(tabs)/(messages)/messages",1440,"normal",200,457281,6520,2808,2808,1,0,[],"Messages"],
+    ["/(tabs)/(styles)/settings",390,"normal",200,456931,6496,2804,2804,1,0,[],"Settings"],
+    ["/(tabs)/(styles)/settings",1440,"normal",200,456931,6496,2764,2764,1,0,[],"Settings"],
+    ["/(tabs)/detail",1440,"normal",200,458257,6796,2868,2868,1,0,[],"Message"],
+    ["/(tabs)/detail",390,"normal",200,458257,6796,2908,2908,1,0,[],"Message"],
+    ["/(tabs)/forecast",390,"normal",200,455613,5951,2744,2744,1,0,[],"10-day forecast"],
+    ["/(tabs)/forecast",1440,"normal",200,455613,5951,2840,2840,1,0,[],"10-day forecast"],
+    ["/(tabs)/messages",390,"normal",200,457281,6388,2840,2840,1,0,[],"Messages"],
+    ["/(tabs)/messages",1440,"normal",200,457281,6388,2764,2764,1,0,[],"Messages"],
+    ["/(tabs)/settings",390,"normal",200,456931,6388,2800,2800,1,0,[],"Settings"],
+    ["/(tabs)/settings",1440,"normal",200,456931,6388,2824,2824,1,0,[],"Settings"],
+    ["/(tabs)/uv",390,"normal",200,457764,5873,2744,2744,1,0,[],"UV Index"],
+    ["/(tabs)/uv",1440,"normal",200,457764,5873,2792,2792,1,0,[],"UV Index"],
+    ["/(tabs)/weather",390,"normal",200,455789,5938,2788,2788,1,0,[],"Details"],
+    ["/(tabs)/weather",1440,"normal",200,455789,5938,2740,2740,1,0,[],"Details"],
+    ["/+not-found",1440,"normal",200,454509,5520,2780,2780,1,0,[],"Page not found"],
+    ["/+not-found",390,"normal",200,454509,5520,2788,2788,1,0,[],"Page not found"],
+    ["/_sitemap",390,"normal",200,456843,5996,2656,2656,0,0,[],null],
+    ["/_sitemap",1440,"normal",200,456843,5996,2704,2704,0,0,[],null],
+    ["/detail",390,"normal",200,458257,6329,2808,2808,1,0,[],"Message"],
+    ["/detail",1440,"normal",200,458257,6329,2772,2772,1,0,[],"Message"],
+    ["/forecast",1440,"normal",200,455613,5496,2784,2784,1,0,[],"10-day forecast"],
+    ["/forecast",390,"normal",200,455613,5496,2800,2800,1,0,[],"10-day forecast"],
+    ["/glass-gallery",390,"normal",200,459430,6361,2784,2784,1,0,[],"Today"],
+    ["/messages",390,"normal",200,457281,5926,2824,2824,1,0,[],"Messages"],
+    ["/glass-gallery",1440,"normal",200,459430,6361,2848,2848,1,0,[],"Today"],
+    ["/messages",1440,"normal",200,457281,5926,2756,2756,1,0,[],"Messages"],
+    ["/modal",390,"normal",200,455364,5460,2776,2776,1,0,[],"About this forecast"],
+    ["/modal",1440,"normal",200,455364,5460,2760,2760,1,0,[],"About this forecast"],
+    ["/site/",390,"normal",200,47637,1142,220,220,0,0,[],null],
+    ["/settings",390,"normal",200,456931,5926,2756,2756,1,0,[],"Settings"],
+    ["/settings",1440,"normal",200,456931,5926,2788,2788,1,0,[],"Settings"],
+    ["/site/",1440,"normal",200,47637,1142,260,260,0,0,[],null],
+    ["/uv",390,"normal",200,457764,5424,2748,2748,1,0,[],"UV Index"],
+    ["/uv",1440,"normal",200,457764,5424,2740,2740,1,0,[],"UV Index"],
+    ["/weather",390,"normal",200,455789,5484,2740,2740,1,0,[],"Details"],
+    ["/weather",1440,"normal",200,455789,5484,2756,2756,1,0,[],"Details"],
+    ["/",390,"denied",200,446568,4120,2692,2708,0,0,[],"Today"],
+    ["/",390,"offline",200,446568,4985,2712,3972,1,0,[],"Today"],
+    ["/",390,"stress",200,455284,4985,2716,2716,1,0,[],"Today"],
+    ["/",390,"missing",200,455261,4985,2708,3972,1,0,[],"Today"],
+    ["/messages",390,"inbox",200,457281,5926,2744,2744,1,0,[],"Messages"],
+    ["/",390,"early",200,454511,4985,2700,2700,1,0,[],"Today"],
+    ["/",1440,"early",200,454511,4985,2704,2704,1,0,[],"Today"],
+    ["/",390,"retention",200,454511,4985,240,240,1,0,[],"Today"],
+    ["/",1440,"retention",200,454511,4985,252,252,1,0,[],"Today"],
+    ["/",390,"expiry",200,454435,4985,2728,2728,1,0,[],"Today"],
+    ["/",1440,"expiry",200,454435,4985,2744,2744,1,0,[],"Today"],
+    ["/",390,"timer-read",200,454511,4985,2724,2724,1,0,[],"Today"],
+    ["/",1440,"timer-read",200,454511,4985,2732,2732,1,0,[],"Today"],
+    ["/",390,"settings-read",200,454511,4985,2748,2748,1,0,[],"Today"],
+    ["/",1440,"settings-read",200,454511,4985,2732,2732,1,0,[],"Today"]
+  ],
+  "actionColumns": [
+    "name",
+    "width",
+    "path",
+    "dispatchToTwoFramesMs",
+    "pointerToTwoFramesMs",
+    "pressRect",
+    "shifts"
+  ],
+  "actions": [
+    ["Details",390,"/weather",90,27,[37,635,316,48],[]],
+    ["Back",390,"/",46,32,[18,16,48,48],[]],
+    ["UV & SPF",390,"/uv",46,32,[37,537,316,48],[]],
+    ["Back",390,"/",48,32,[18,16,48,48],[]],
+    ["10-day forecast",390,"/forecast",46,32,[37,695,316,48],[]],
+    ["Back",390,"/",48,32,[18,16,48,48],[]],
+    ["Apply",390,"/",46,32,[37,368,316,48],[]],
+    ["Reapply",390,"/",46,32,[37,368,316,48],[]],
+    ["Clear",390,"/",47,32,[283.5,160,69.5,48],[]],
+    ["Settings",390,"/settings",47,32,[260,785,130,59],[]],
+    ["Fahrenheit",390,"/settings",47,31,[199,493,154,48],[]],
+    ["Dark",390,"/settings",47,32,[253,171,100,48],[]],
+    ["Light",390,"/settings",58,31,[145,171,100,48],[]],
+    ["Home",390,"/",46,32,[0,785,130,59],[]],
+    ["Settings",390,"/settings",44,32,[260,785,130,59],[]],
+    ["Portuguese",390,"/settings",64,31,[199,323,154,48],[{"ms":23447,"score":0.00030951343762292534,"recentInput":true,"affected":[{"node":"#text","from":[143,818,104,14],"to":[143,818,104,14]},{"node":"#text","from":[273,818,104,14],"to":[273,818,104,14]},{"node":"#text","from":[261,186.5,84,17],"to":[261,186.5,84,17]}]}]],
+    ["Início",390,"/",47,32,[0,785,130,59],[]],
+    ["Messages",390,"/messages",45,32,[130,785,130,59],[]],
+    ["Details",1440,"/weather",76,32,[327,637,367,48],[]],
+    ["Back",1440,"/",50,32,[308,16,48,48],[]],
+    ["UV & SPF",1440,"/uv",43,32,[327,537,367,48],[]],
+    ["Back",1440,"/",48,32,[308,16,48,48],[]],
+    ["10-day forecast",1440,"/forecast",46,32,[327,697,367,48],[]],
+    ["Back",1440,"/",47,32,[308,16,48,48],[]],
+    ["Apply",1440,"/",47,32,[746,623,367,48],[]],
+    ["Reapply",1440,"/",46,32,[746,623,367,48],[]],
+    ["Clear",1440,"/",46,32,[1043.5,415,69.5,48],[]],
+    ["Settings",1440,"/settings",46,32,[960,841,480,59],[]],
+    ["Fahrenheit",1440,"/settings",48,32,[724,493,389,48],[]],
+    ["Dark",1440,"/settings",47,32,[856.3,171,256.7,48],[]],
+    ["Light",1440,"/settings",62,31,[591.7,171,256.7,48],[]],
+    ["Home",1440,"/",46,32,[0,841,480,59],[]],
+    ["Settings",1440,"/settings",45,32,[960,841,480,59],[]],
+    ["Portuguese",1440,"/settings",65,32,[724,323,389,48],[{"ms":23468,"score":0.00023629684552897804,"recentInput":true,"affected":[{"node":"#text","from":[864.3,186.5,240.7,17],"to":[864.3,186.5,240.7,17]},{"node":"#text","from":[335,784.5,240.7,17],"to":[335,784.5,240.7,17]},{"node":"#text","from":[599.7,784.5,240.7,17],"to":[599.7,784.5,240.7,17]},{"node":"#text","from":[864.3,784.5,240.7,17],"to":[864.3,784.5,240.7,17]},{"node":"#text","from":[949,98.5,175,17],"to":[949,98.5,175,17]}]}]],
+    ["Início",1440,"/",46,32,[0,841,480,59],[]],
+    ["Messages",1440,"/messages",45,32,[480,841,480,59],[]],
+    ["loop Settings",390,"/settings",53,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",62,28,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",64,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",64,31,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",63,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",64,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",64,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",65,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",64,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",63,31,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",63,31,[260,785,130,59],[]],
+    ["loop Home",390,"/",63,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",63,31,[260,785,130,59],[]],
+    ["loop Home",390,"/",63,31,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,31,[260,785,130,59],[]],
+    ["loop Home",390,"/",63,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",59,31,[260,785,130,59],[]],
+    ["loop Home",390,"/",64,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",64,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",64,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",64,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",63,31,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",61,31,[260,785,130,59],[]],
+    ["loop Home",390,"/",64,31,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,31,[260,785,130,59],[]],
+    ["loop Home",390,"/",63,31,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,32,[260,785,130,59],[]],
+    ["loop Home",390,"/",64,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",63,31,[260,785,130,59],[]],
+    ["loop Home",390,"/",63,32,[0,785,130,59],[]],
+    ["loop Settings",390,"/settings",64,31,[260,785,130,59],[]],
+    ["loop Home",390,"/",63,32,[0,785,130,59],[]],
+    ["loop Settings",1440,"/settings",61,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",60,29,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",59,31,[960,841,480,59],[]],
+    ["loop Home",1440,"/",63,31,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",62,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",62,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",63,31,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",62,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",63,31,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",58,31,[960,841,480,59],[]],
+    ["loop Home",1440,"/",63,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",63,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",64,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",63,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",64,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",63,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",63,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",63,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",63,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",63,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",64,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",65,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",64,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",63,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",63,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["loop Settings",1440,"/settings",63,32,[960,841,480,59],[]],
+    ["loop Home",1440,"/",64,32,[0,841,480,59],[]],
+    ["Apply while refreshing",390,"/",68,0,[37,368,316,48],[]],
+    ["Apply while refreshing",1440,"/",65,0,[746,623,367,48],[]],
+    ["Retry timer-read",390,"/",91,25,[37,368,316,48],[]],
+    ["Retry timer-read",1440,"/",59,31,[746,623,367,48],[]],
+    ["Retry settings-read",390,"/",88,30,[37,368,316,48],[]],
+    ["Retry settings-read",1440,"/",91,31,[746,623,367,48],[]]
+  ],
+  "retryComparisons": {
+    "0236728": [
+      {
+        "name": "Retry timer-read",
+        "width": 390,
+        "events": [
+          {
+            "ms": 6187,
+            "score": 0.06097783587002158,
+            "recentInput": true,
+            "affected": [
+              {
+                "node": "Next Days\n30 Wed\nMainly clear\n95%\n24°C\n16°C\n31 Thu\nMainly clea",
+                "from": [
+                  18,
+                  447,
+                  354,
+                  337
+                ],
+                "to": [
+                  18,
+                  589,
+                  354,
+                  195
+                ]
+              },
+              {
+                "node": "1 Fri\nMainly clear\n95%\n24°C\n16°C",
+                "from": [
+                  37,
+                  652,
+                  316,
+                  62
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "node": "10-day forecast",
+                "from": [
+                  37,
+                  726,
+                  316,
+                  48
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "node": "24°C",
+                "from": [
+                  317.3,
+                  663,
+                  37,
+                  22
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Retry timer-read",
+        "width": 1440,
+        "events": [
+          {
+            "ms": 6195,
+            "score": 0.007642361111111111,
+            "recentInput": true,
+            "affected": [
+              {
+                "node": "Next Days\n30 Wed\nMainly clear\n95%\n24°C\n16°C\n31 Thu\nMainly clea",
+                "from": [
+                  727,
+                  592,
+                  405,
+                  248
+                ],
+                "to": [
+                  727,
+                  734,
+                  405,
+                  106
+                ]
+              },
+              {
+                "node": "31 Thu\nMainly clear\n95%\n24°C\n16°C",
+                "from": [
+                  746,
+                  723,
+                  367,
+                  62
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "node": "1 Fri\nMainly clear\n95%\n24°C\n16°C",
+                "from": [
+                  746,
+                  797,
+                  367,
+                  43
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "node": "24°C",
+                "from": [
+                  1077.3,
+                  734,
+                  37,
+                  22
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "node": "24°C",
+                "from": [
+                  1077.3,
+                  808,
+                  37,
+                  22
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Retry settings-read",
+        "width": 390,
+        "events": [
+          {
+            "ms": 6272,
+            "score": 0.06097783587002158,
+            "recentInput": true,
+            "affected": [
+              {
+                "node": "Next Days\n30 Wed\nMainly clear\n95%\n24°C\n16°C\n31 Thu\nMainly clea",
+                "from": [
+                  18,
+                  447,
+                  354,
+                  337
+                ],
+                "to": [
+                  18,
+                  589,
+                  354,
+                  195
+                ]
+              },
+              {
+                "node": "1 Fri\nMainly clear\n95%\n24°C\n16°C",
+                "from": [
+                  37,
+                  652,
+                  316,
+                  62
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "node": "10-day forecast",
+                "from": [
+                  37,
+                  726,
+                  316,
+                  48
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "node": "24°C",
+                "from": [
+                  317.3,
+                  663,
+                  37,
+                  22
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Retry settings-read",
+        "width": 1440,
+        "events": [
+          {
+            "ms": 6256,
+            "score": 0.007642361111111111,
+            "recentInput": true,
+            "affected": [
+              {
+                "node": "Next Days\n30 Wed\nMainly clear\n95%\n24°C\n16°C\n31 Thu\nMainly clea",
+                "from": [
+                  727,
+                  592,
+                  405,
+                  248
+                ],
+                "to": [
+                  727,
+                  734,
+                  405,
+                  106
+                ]
+              },
+              {
+                "node": "31 Thu\nMainly clear\n95%\n24°C\n16°C",
+                "from": [
+                  746,
+                  723,
+                  367,
+                  62
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "node": "1 Fri\nMainly clear\n95%\n24°C\n16°C",
+                "from": [
+                  746,
+                  797,
+                  367,
+                  43
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "node": "24°C",
+                "from": [
+                  1077.3,
+                  734,
+                  37,
+                  22
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "node": "24°C",
+                "from": [
+                  1077.3,
+                  808,
+                  37,
+                  22
+                ],
+                "to": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "cf68f30": [
+      {
+        "name": "Retry timer-read",
+        "width": 390,
+        "events": [
+          {
+            "ms": 6209,
+            "score": 0.0010319226334561794,
+            "recentInput": true,
+            "affected": [
+              {
+                "node": "60 min",
+                "from": [
+                  37,
+                  232,
+                  316,
+                  40
+                ],
+                "to": [
+                  37,
+                  220,
+                  316,
+                  40
+                ]
+              },
+              {
+                "node": "Reapply Now",
+                "from": [
+                  123,
+                  381.5,
+                  144,
+                  21
+                ],
+                "to": [
+                  137.5,
+                  381.5,
+                  144,
+                  21
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Retry timer-read",
+        "width": 1440,
+        "events": [
+          {
+            "ms": 6216,
+            "score": 0.00017405531978738,
+            "recentInput": true,
+            "affected": [
+              {
+                "node": "60 min",
+                "from": [
+                  746,
+                  487,
+                  367,
+                  40
+                ],
+                "to": [
+                  746,
+                  475,
+                  367,
+                  40
+                ]
+              },
+              {
+                "node": "Reapply Now",
+                "from": [
+                  857.5,
+                  636.5,
+                  144,
+                  21
+                ],
+                "to": [
+                  872,
+                  636.5,
+                  144,
+                  21
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Retry settings-read",
+        "width": 390,
+        "events": [
+          {
+            "ms": 6210,
+            "score": 0.0010319226334561794,
+            "recentInput": true,
+            "affected": [
+              {
+                "node": "60 min",
+                "from": [
+                  37,
+                  232,
+                  316,
+                  40
+                ],
+                "to": [
+                  37,
+                  220,
+                  316,
+                  40
+                ]
+              },
+              {
+                "node": "Reapply Now",
+                "from": [
+                  123,
+                  381.5,
+                  144,
+                  21
+                ],
+                "to": [
+                  137.5,
+                  381.5,
+                  144,
+                  21
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Retry settings-read",
+        "width": 1440,
+        "events": [
+          {
+            "ms": 6196,
+            "score": 0.00017405531978738,
+            "recentInput": true,
+            "affected": [
+              {
+                "node": "60 min",
+                "from": [
+                  746,
+                  487,
+                  367,
+                  40
+                ],
+                "to": [
+                  746,
+                  475,
+                  367,
+                  40
+                ]
+              },
+              {
+                "node": "Reapply Now",
+                "from": [
+                  857.5,
+                  636.5,
+                  144,
+                  21
+                ],
+                "to": [
+                  872,
+                  636.5,
+                  144,
+                  21
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "896fd03": [
+      {
+        "name": "Retry timer-read",
+        "width": 390,
+        "events": []
+      },
+      {
+        "name": "Retry timer-read",
+        "width": 1440,
+        "events": []
+      },
+      {
+        "name": "Retry settings-read",
+        "width": 390,
+        "events": []
+      },
+      {
+        "name": "Retry settings-read",
+        "width": 1440,
+        "events": []
+      }
+    ]
+  },
+  "memory": [
+    {"width":390,"cycles":0,"bytes":8273212,"documents":1,"nodes":340,"jsEventListeners":208,"weatherCalls":1,"responses":10,"receivedBytes":454511,"requestHeaderEstimateBytes":4985,"navigationAttempts":{},"navigationRequests":{}},
+    {"width":390,"cycles":1,"bytes":10203328,"documents":1,"nodes":514,"jsEventListeners":288,"weatherCalls":1,"responses":12,"receivedBytes":456859,"requestHeaderEstimateBytes":6578,"navigationAttempts":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1,"/favicon.ico":2},"navigationRequests":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1}},
+    {"width":390,"cycles":5,"bytes":10796424,"documents":1,"nodes":514,"jsEventListeners":289,"weatherCalls":1,"responses":12,"receivedBytes":456859,"requestHeaderEstimateBytes":9570,"navigationAttempts":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1,"/favicon.ico":10},"navigationRequests":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1}},
+    {"width":390,"cycles":10,"bytes":11333184,"documents":1,"nodes":514,"jsEventListeners":289,"weatherCalls":1,"responses":12,"receivedBytes":456859,"requestHeaderEstimateBytes":13310,"navigationAttempts":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1,"/favicon.ico":20},"navigationRequests":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1}},
+    {"width":390,"cycles":15,"bytes":11252864,"documents":1,"nodes":514,"jsEventListeners":289,"weatherCalls":1,"responses":12,"receivedBytes":456859,"requestHeaderEstimateBytes":17050,"navigationAttempts":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1,"/favicon.ico":30},"navigationRequests":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1}},
+    {"width":390,"cycles":20,"bytes":11360552,"documents":1,"nodes":514,"jsEventListeners":289,"weatherCalls":1,"responses":12,"receivedBytes":456859,"requestHeaderEstimateBytes":20790,"navigationAttempts":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1,"/favicon.ico":40},"navigationRequests":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1}},
+    {"width":1440,"cycles":0,"bytes":8286748,"documents":1,"nodes":340,"jsEventListeners":208,"weatherCalls":1,"responses":10,"receivedBytes":454511,"requestHeaderEstimateBytes":4985,"navigationAttempts":{},"navigationRequests":{}},
+    {"width":1440,"cycles":1,"bytes":10208752,"documents":1,"nodes":514,"jsEventListeners":288,"weatherCalls":1,"responses":12,"receivedBytes":456859,"requestHeaderEstimateBytes":6578,"navigationAttempts":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1,"/favicon.ico":2},"navigationRequests":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1}},
+    {"width":1440,"cycles":5,"bytes":11112136,"documents":1,"nodes":514,"jsEventListeners":289,"weatherCalls":1,"responses":12,"receivedBytes":456859,"requestHeaderEstimateBytes":9570,"navigationAttempts":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1,"/favicon.ico":10},"navigationRequests":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1}},
+    {"width":1440,"cycles":10,"bytes":11014740,"documents":1,"nodes":514,"jsEventListeners":289,"weatherCalls":1,"responses":12,"receivedBytes":456859,"requestHeaderEstimateBytes":13310,"navigationAttempts":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1,"/favicon.ico":20},"navigationRequests":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1}},
+    {"width":1440,"cycles":15,"bytes":11219072,"documents":1,"nodes":514,"jsEventListeners":289,"weatherCalls":1,"responses":12,"receivedBytes":456859,"requestHeaderEstimateBytes":17050,"navigationAttempts":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1,"/favicon.ico":30},"navigationRequests":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1}},
+    {"width":1440,"cycles":20,"bytes":11654284,"documents":1,"nodes":514,"jsEventListeners":289,"weatherCalls":1,"responses":12,"receivedBytes":456859,"requestHeaderEstimateBytes":20790,"navigationAttempts":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1,"/favicon.ico":40},"navigationRequests":{"/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js":1,"/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js":1}}
+  ]
+}

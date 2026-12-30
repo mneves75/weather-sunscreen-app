@@ -21,7 +21,8 @@ The browser asks for location when you select the location action. Without a fix
 ## What the numbers mean
 
 - The [Open-Meteo forecast](https://open-meteo.com/en/docs) supplies a modelled UV value for the location's current hour. A blank value means unavailable. Zero is a valid reading. The daily maximum is a separate forecast.
-- The app shares one forecast request across screens, uses the response for five minutes and can show a labelled last result for up to an hour after a failed refresh. The cache stays in memory. A cold offline open restores the local timer and inbox.
+- The app shares one forecast request across screens. UV guidance stops five minutes after the last successful response, including while the next request is pending. Other conditions can remain visible for up to an hour. The cache stays in memory. The local date at the forecast location determines which day counts as today.
+- If saved preferences or the timer cannot be read, tap **Retry**. The app leaves existing reminders alone until both reads succeed. If settings are unavailable, the app also pauses personalized SPF recommendations.
 - A reminder is a prompt. It cannot determine safe exposure. Follow your product label and [sun protection guidance](https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen). Reapply after swimming, sweating or towel drying. Native notifications require opt-in and device permission. Web reminders stay in the open page.
 - The app stores preferences, the last location, alerts and the timer locally. It sends approximate coordinates to Open-Meteo. See the [privacy notice](assets/app_store/common/privacy-policy.md) and [provider terms](https://open-meteo.com/en/terms).
 

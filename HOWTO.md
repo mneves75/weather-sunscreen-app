@@ -21,6 +21,8 @@ The browser replay requires local Chrome. Use TLA-ts 0.0.36 and everystate 0.4.1
 
 ## CI profiles
 
+To isolate recovery after a production web export, run `node scripts/browser-replay.mjs dist .scratch/browser recovery`. Both widths exercise a delayed foreground refresh, a missing local day, a flat saved location and independent failures when reading the timer and preferences. The replay holds a response until a reminder has been saved, checks the interval and waits for the refreshed reading. The `all` profile includes these cases.
+
 For a longer local retention check after exporting the web app, run `node scripts/browser-replay.mjs dist .scratch/retention retention`. It verifies 200 Settings and Home round trips at each width. Compare the JavaScript heap after forced collection, document nodes and event listeners at cycles 20 and 200. The harness rejects a tap that fails to reach its destination.
 
 For each width, `navigationAttempts` counts local requests announced by Chrome after the initial page settled. `navigationRequests` counts requests actually received by the loopback server during the same interval. Both maps are cumulative. Compare the first trip, when the Settings code loads, with subsequent trips. The weather fixture is intercepted separately. Request-header estimates can include canceled requests.
@@ -36,6 +38,9 @@ Add `[measure-native]` before a push to enable clean iOS and Android jobs. The A
 3. Enable reminders on the device. Apply, reapply, background and return, then clear. Inspect scheduled alerts and exercise an expired timer. Verify permission denial and unrelated notifications.
 4. Turn off connectivity, restart, inspect the remaining time and reconnect. Check that language, readings and alert counts update without stale data replacing a newer request.
 5. Compare App Store privacy declarations, policy and support links with the actual shipped service. Verify localized copy, screenshots, signing, the next build number and release notes. Check the final revision and independent review before merging, tagging or submitting.
+6. Upgrade a device that already has a place and a running reminder. Deny access and check the saved-place label and **Open Settings**. Suspend for at least five minutes. Return with a slow connection and tap Apply before the forecast completes. Check that the new timer has no UV value and that unrelated scheduled notifications remain intact.
+
+The hosted [upgrade flow](.maestro/upgrade.yaml) exercises legacy storage on a disposable simulator. The [runner](scripts/ios-simulator-check.sh) seeds a flat location and a one-hour timer after the clean-install test. It compares the stored reminder before and after two launches. A real update from the App Store also exercises signing, data migration on installation and background delivery on hardware.
 
 For a GPS-only emulator, check the OS provider's last location before interpreting a failed forecast. The console can accept a synthetic fix that never reaches a provider. For screenshot automation, parse accessibility JSON before comparing text, including units containing a slash. Require the expected foreground app and heading.
 

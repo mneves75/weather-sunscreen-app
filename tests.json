@@ -2664,7 +2664,7 @@
     "memory100x": "unmet in the measured JS heap. Native baseline unavailable",
     "tests100x": "unmet",
     "appBytes50Percent": "met on the matched browser sample and three public forecast probes. Full mobile sessions not measured",
-    "productionSourceReduction50Percent": "met on measured app source only, 23952 to 7204 physical lines, excluding tests",
+    "productionSourceReduction50Percent": "met on measured app source only, 23952 to 7271 physical lines at 896fd03, excluding tests",
     "weatherApiBytes50Percent": "met for three matched live samples"
   },
   "implementation": {
@@ -5258,7 +5258,447 @@
         },
         "receivedOn60Matched": 26541152
       }
-    ]
+    ],
+    "reviewFollowUp": {
+      "reviewBase": "d4e9aa4",
+      "reproducedAt": "0600628",
+      "app": "0a2def5",
+      "checks": "0236728",
+      "date": "2026-12-29",
+      "reproduced": [
+        "UV still actionable at five minutes during a slow request",
+        "UV 9 and 45 minutes after expiry instead of no UV and 120 minutes",
+        "partial day removed",
+        "next day selected as today",
+        "rain alert for tomorrow",
+        "settings read error cancelled owned reminder",
+        "timer read error cancelled owned reminder",
+        "flat coordinates lost after denial",
+        "default profile used during a settings read failure"
+      ],
+      "strictTypecheckExit": 0,
+      "pending": [
+        "hosted iOS job",
+        "store privacy and public notice",
+        "TestFlight and physical-device acceptance",
+        "independent release approval"
+      ],
+      "complexity": {
+        "revision": "896fd03",
+        "file_count": 72,
+        "function_count": 433,
+        "parse_error_count": 0,
+        "parse_error_file_count": 0,
+        "cognitive": {
+          "sum": 801,
+          "max": 27,
+          "median": 0,
+          "p90": 5,
+          "p95": 10
+        },
+        "cyclomatic": {
+          "sum": 1287,
+          "max": 28,
+          "median": 1,
+          "p90": 7,
+          "p95": 11
+        },
+        "functionsAboveFive": 43,
+        "productionPhysicalLines": 7271
+      },
+      "release": {
+        "live": "1.0",
+        "storeWebsiteDNS": "NXDOMAIN",
+        "appPrivacyPage": "requires sign-in",
+        "physicalUpgrade": "unverified",
+        "submitted": false,
+        "proposedSupportAndCandidateNoticeHTTP": [
+          200,
+          200
+        ],
+        "defaultBranchNoticeDate": "2025-10-08",
+        "releaseContractCheck": {
+          "status": 1,
+          "missing": [
+            "scripts/release.sh",
+            "scripts/verify-live.sh",
+            "local pre-commit hook"
+          ],
+          "method": "EAS and App Store Connect. GitHub Pages disabled. Only Verify runs for PRs and main.",
+          "readiness": "No verified TestFlight build for this revision",
+          "rollback": "Stop phased release if available. Ship a higher build preserving saved preferences, location and timers. No forced downgrade."
+        },
+        "independentAcceptance": "Blocked. The second reviewer used the implementation model on d4e9aa4. No review of the current fixes by a distinct model within two rounds.",
+        "securityGate": "Held for App Privacy and public links. No security clearance for the revised tree."
+      },
+      "hostedBeforeLayoutFix": {
+        "revision": "0236728",
+        "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52647548690/job/162924502912",
+        "tests": 62,
+        "suites": 7,
+        "workflowConclusion": "success",
+        "observedIssue": "In each of four retries the next forecast moved down by 142 CSS px. The previous smoke gate did not check this.",
+        "browser": "159.0.8154.58",
+        "visits": 83,
+        "standard": 68,
+        "actions": 122,
+        "failures": [],
+        "matched": 60,
+        "received": {
+          "before": 104462694,
+          "after": 26573834,
+          "reductionPercent": 74.56
+        },
+        "includingEstimatedRequest": {
+          "before": 104736236,
+          "after": 26923134,
+          "reductionPercent": 74.29
+        },
+        "coldShifts": 0,
+        "actionShifts": 6,
+        "shiftedVisits": [],
+        "shiftedActions": [
+          [
+            390,
+            "Portuguese",
+            1
+          ],
+          [
+            1440,
+            "Portuguese",
+            1
+          ],
+          [
+            390,
+            "Retry timer-read",
+            1
+          ],
+          [
+            1440,
+            "Retry timer-read",
+            1
+          ],
+          [
+            390,
+            "Retry settings-read",
+            1
+          ],
+          [
+            1440,
+            "Retry settings-read",
+            1
+          ]
+        ],
+        "profile": [
+          {
+            "width": 390,
+            "homeBytes": 454450,
+            "lcpMs": 3016,
+            "tabClicks": 40,
+            "wallMedianMs": 63,
+            "twoFrameMedianMs": 31,
+            "heap": 11617120,
+            "documents": 1,
+            "weatherCalls": 1,
+            "serverRequests": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js": 1
+            }
+          },
+          {
+            "width": 1440,
+            "homeBytes": 454450,
+            "lcpMs": 3060,
+            "tabClicks": 40,
+            "wallMedianMs": 63,
+            "twoFrameMedianMs": 31,
+            "heap": 11584832,
+            "documents": 1,
+            "weatherCalls": 1,
+            "serverRequests": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js": 1
+            }
+          }
+        ]
+      },
+      "layoutFix": {
+        "firstAttempt": {
+          "revision": "cf68f30",
+          "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52648842788/job/162928798443",
+          "result": "failed",
+          "beforeForecastShiftPx": 142,
+          "remainingForecastShiftPx": 0,
+          "countdownMovedUpPx": 12,
+          "actionLabelMovedRightPx": 14.5,
+          "retriesWithShift": 4
+        },
+        "secondAttempt": {
+          "revision": "896fd03",
+          "change": "Reserve both timer text lines and the 21 px icon plus its 8 px gap.",
+          "retriesWithShift": 0,
+          "verifiedRetries": 4
+        }
+      },
+      "auxiliaryChecks": {
+        "shellcheck": 0,
+        "actionlint": 0,
+        "upgradeFlowSteps": 10,
+        "iosStorageFixtureRoundTrip": 0,
+        "changedTimerNegativeControl": 1
+      },
+      "mutationCorrection": {
+        "revision": "a597fcf",
+        "before": "The LocalDay control matched the predicate and the selector. The runner rejected an ambiguous edit.",
+        "after": "The independent membership predicate passes six states and rejects a future date for today.",
+        "tlaTsMutationExit": 12
+      },
+      "models": {
+        "revision": "a597fcf",
+        "tools": {
+          "tla": "0.0.36",
+          "everystate": "0.4.14"
+        },
+        "states": {
+          "Expiry": 10,
+          "LocalDay": 6,
+          "Restoration": 13
+        },
+        "normalExit": [
+          0,
+          0
+        ],
+        "mutationExit": [
+          12,
+          12
+        ],
+        "controls": [
+          {
+            "property": "FreshWhenApplied",
+            "actions": [
+              "Suspend",
+              "Tap"
+            ],
+            "violation": {
+              "pending": "FALSE",
+              "age": "5",
+              "rendered": "\"live\"",
+              "decision": "\"personal\""
+            }
+          },
+          {
+            "property": "SameCalendarDay",
+            "actions": [
+              "Join"
+            ],
+            "violation": {
+              "row": "\"absent\"",
+              "preview": "\"tomorrow\"",
+              "selected": "\"tomorrow\""
+            }
+          },
+          {
+            "property": "PreserveUnknown",
+            "actions": [
+              "Reconcile"
+            ],
+            "violation": {
+              "reconciled": "TRUE",
+              "settings": "\"failed\"",
+              "timer": "\"failed\"",
+              "alarm": "FALSE"
+            }
+          }
+        ],
+        "combined": {
+          "revision": "896fd03",
+          "command": "npm run check:models",
+          "exit": 0,
+          "expected": "Match states in both tools per model. Each mutation must exit 12 with its named violation.",
+          "specifications": 16,
+          "predicates": 27,
+          "normalChecks": 34,
+          "pairedStates": {
+            "Alerts": 5,
+            "AutoLocate": 4,
+            "Expiry": 10,
+            "Fetch": 3,
+            "FixOrder": 8,
+            "LocalDay": 6,
+            "Preferences": 4,
+            "Presentation": 8,
+            "Refresh": 9,
+            "Reminder": 53,
+            "Restoration": 13,
+            "Sources": 5,
+            "Startup": 22,
+            "Timer": 5,
+            "Units": 2,
+            "Watch": 23
+          },
+          "extractedTypeScript": [
+            {
+              "name": "UV",
+              "checker": "tla",
+              "status": 0,
+              "states": 121
+            },
+            {
+              "name": "Deadline",
+              "checker": "tla",
+              "status": 0,
+              "states": 9
+            }
+          ],
+          "controls": 14,
+          "expectedExit": 12,
+          "observedExits": [
+            12
+          ],
+          "bothRejected": [
+            "Watch.NoOverlap",
+            "Startup.CoreBeforeData",
+            "Presentation.VisibleAfterEntrance",
+            "Reminder.CompletionSchedules",
+            "Expiry.FreshWhenApplied",
+            "LocalDay.SameCalendarDay",
+            "Restoration.PreserveUnknown"
+          ]
+        }
+      },
+      "browser": {
+        "revision": "896fd03890f1057c8509f03ffc46f2c14a7f2c51",
+        "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572550",
+        "log": "plans/review-browser.json",
+        "runSeconds": 297,
+        "ciTests": 62,
+        "ciSuites": 7,
+        "minimumObservedTarget": 48,
+        "browser": "159.0.8154.58",
+        "visits": 83,
+        "standard": 68,
+        "actions": 122,
+        "failures": [],
+        "matched": 60,
+        "received": {
+          "before": 104462694,
+          "after": 26577346,
+          "reductionPercent": 74.56
+        },
+        "includingEstimatedRequest": {
+          "before": 104736236,
+          "after": 26926646,
+          "reductionPercent": 74.29
+        },
+        "coldShifts": 0,
+        "actionShifts": 2,
+        "shiftedVisits": [],
+        "shiftedActions": [
+          [
+            390,
+            "Portuguese",
+            1
+          ],
+          [
+            1440,
+            "Portuguese",
+            1
+          ]
+        ],
+        "profile": [
+          {
+            "width": 390,
+            "homeBytes": 454511,
+            "lcpMs": 2912,
+            "tabClicks": 40,
+            "wallMedianMs": 64,
+            "twoFrameMedianMs": 32,
+            "heap": 11360552,
+            "documents": 1,
+            "weatherCalls": 1,
+            "serverRequests": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js": 1
+            },
+            "p95DispatchMs": 64,
+            "p95PointerMs": 32,
+            "baselineDispatchMedianMs": 51,
+            "baselineHomeLcpMs": 7136,
+            "baselineHeap": 18846512,
+            "postGcReductionPercent": 39.72
+          },
+          {
+            "width": 1440,
+            "homeBytes": 454511,
+            "lcpMs": 2976,
+            "tabClicks": 40,
+            "wallMedianMs": 63,
+            "twoFrameMedianMs": 32,
+            "heap": 11654284,
+            "documents": 1,
+            "weatherCalls": 1,
+            "serverRequests": {
+              "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+              "/_expo/static/js/web/settings-e1fbfc1ed1d5bba61db6388231f8c734.js": 1
+            },
+            "p95DispatchMs": 64,
+            "p95PointerMs": 32,
+            "baselineDispatchMedianMs": 51,
+            "baselineHomeLcpMs": 7144,
+            "baselineHeap": 18811112,
+            "postGcReductionPercent": 38.05
+          }
+        ],
+        "sensitivity": {
+          "explanation": "Restrict to the seven common app URLs. Exclude aliases, the sitemap, the missing page, the internal gallery and the marketing site. No new inbox route in the baseline.",
+          "paths": [
+            "/",
+            "/weather",
+            "/uv",
+            "/forecast",
+            "/detail",
+            "/settings",
+            "/modal"
+          ],
+          "pairs": 14,
+          "receivedBefore": 25212084,
+          "receivedAfter": 6388458,
+          "reductionPercent": 74.66,
+          "minimumReductionPctAcrossAll60Pairs": 65.28
+        },
+        "matchedCounts": {
+          "beforeWeatherCalls": 152,
+          "afterWeatherCalls": 56,
+          "beforeShifts": 66,
+          "afterShifts": 0
+        },
+        "limits": "Two of 83 visits are unthrottled retention runs. Dispatch includes browser automation. Pointer timings start later. Cross-host latencies do not establish causality."
+      },
+      "native": {
+        "android": {
+          "revision": "896fd03",
+          "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572032",
+          "command": "./gradlew :app:assembleRelease --max-workers=2 --no-daemon -PreactNativeArchitectures=arm64-v8a",
+          "expected": "assemble release and verify nonempty APK",
+          "result": "pass",
+          "gradleSeconds": 623,
+          "executedTasks": 825,
+          "hardware": false
+        }
+      },
+      "localChecks": {
+        "testAndExport": "Local duplicates stopped before execution after clean hosted run succeeded.",
+        "hostedCommand": "npm ci --ignore-scripts --no-audit --no-fund && npm run typecheck && npm run test:ci && npm run export:web && node scripts/browser-replay.mjs dist .scratch/browser all",
+        "expected": "Strict TypeScript, non-empty passing suite, production export, no cold or Retry shifts, valid visible headings and >=48px app controls",
+        "actual": "passed on GitHub. See browser.job and browser.log.",
+        "hostedJestSeconds": 3.193,
+        "hostedCleanInstall": {
+          "packages": 1256,
+          "seconds": 15
+        },
+        "hostedSuiteSkips": 0
+      }
+    }
   },
   "baselineScope": "source and checks describe the original app. See implementation.latest for candidate results and remaining checks."
 }

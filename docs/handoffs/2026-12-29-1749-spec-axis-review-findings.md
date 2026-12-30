@@ -18,6 +18,19 @@ The independent requirements review used the range `896b3c8..de269af`. It preced
 | Development gallery and native feedback | Production gallery links return to Home. Native feedback follows a successful timer save. The new Messages tab exposes the inbox, severity filters and unread count. |
 | Changed Android identity | The build uses `com.mneves.weather_sunscreen_app`. Existing Play listing ownership has not been established. Do not submit this package as an update without that evidence. |
 
+## Second review
+
+The second reviewer compared `896b3c8..d4e9aa4` by inspection. The findings were reproduced on the later application at `0600628`, then addressed in `0a2def5`. The reviewer did not examine those fixes. The second run used the implementation model, so it adds no independent cross-model approval of the new revision.
+
+| Reproduction | Expected behavior after the fix |
+| --- | --- |
+| Resume with an expired reading, delay the network and apply | No UV in the new reminder. The tap checks the clock even before the first foreground render |
+| Omit a daily low, then omit the entire local day | Retain independent current fields. Keep the first future day in the preview. Do not raise tomorrow's rain alert |
+| Reject either settings or timer reads on restart | Leave scheduled reminders alone until retry succeeds. Preserve the deadline and pause profile-based SPF if settings failed |
+| Restore flat coordinates with location denied | Show the saved position and offer system settings on native platforms |
+
+The [acceptance guide](../../plans/acceptance.md) describes how to reproduce these cases. The public website, App Privacy answers and physical-device checks remain separate release gates.
+
 ## Boundaries
 
 The new teal visual system and direct Messages tab are product changes. Weather alerts and reapplication notifications use separate opt-ins. This changes the experience of users whose prior profile contains disabled reminders. The app can run without the network or an AI service for its local functions.

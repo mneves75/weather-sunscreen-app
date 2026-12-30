@@ -2,9 +2,28 @@
 
 ## 1.4.0 candidate · 29 December 2026
 
-Marcus approved implementation after reviewing the traces. Production depends on verification. The earlier measurements below remain the control. The most recent app source is `ae8908a`. [PR 4](https://github.com/mneves75/weather-sunscreen-app/pull/4) remains a draft.
+Marcus approved implementation after reviewing the traces. [PR 4](https://github.com/mneves75/weather-sunscreen-app/pull/4) remains a draft. Production depends on verification.
 
-### Final local measurements
+### Follow-up to the second release review
+
+The reviewer inspected `d4e9aa4`. The same faults were present at `0600628`. Seven new cases failed there, and the existing alert test reproduced an extra rain alert. A separate check exposed an SPF recommendation based on default preferences during a read error.
+
+- `0a2def5` checks age when rendering, applying and evaluating queued alerts. Reusing a four-minute-old snapshot leaves one minute of live guidance. A five-minute-old snapshot no longer affects a new timer. Conditions expire at one hour.
+- The local observation date selects today. Missing fields no longer discard a whole row or shift tomorrow into today. Flat saved coordinates work again. Denied native location permission exposes **Open Settings** alongside the saved place.
+- The timer waits for confirmed reads of both saved records before replacing the owned notification. A transient failure shows **Retry** and keeps the old deadline intact. Missing preferences pause personalized SPF.
+- `0236728` adds browser recovery checks and three bounded models. The [acceptance guide](plans/acceptance.md) identifies the failure that each check is meant to catch.
+- The [first browser run](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52647548690/job/162924502912) reached every target but missed a 142 px movement on all four retries. The next run at `cf68f30` kept the forecast still. The stricter gate [rejected that build](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52648842788/job/162928798443) because the time still moved up 12 px and the button text moved right 14.5 px. At `896fd03` the two text rows and icon slot stay aligned through recovery.
+- [Final web job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572550) on `896fd03` passed strict types, 62 tests in seven suites, 83 visits and 122 actions. Chrome recorded zero cold shifts and zero Retry shifts. Two text events remained after the switch to Portuguese. Their recorded rectangles were unchanged. The smallest measured control was 48 CSS pixels. [Every visit, action, memory sample and retry comparison](plans/review-browser.json) is retained.
+- Received bytes on the 60 matched visits fell from 104,462,694 to 26,577,346 (74.56%). Including estimated request headers, the reduction was 74.29%. The mobile heap after collection at 20 round trips was 11,360,552 bytes and the desktop heap was 11,654,284. Each width made one weather call. The median mobile tab change took 64 ms from automation dispatch and 32 ms from pointer down. The baseline and current hosted runners differ.
+- The current app has 7,271 physical JS and TS lines excluding tests, down 69.64% from 23,952. The follow-up adds 67 lines over `ae8908a`. The complexity scan counted 43 functions above five, up from 42. All new provider tests cover paths above five. The two independent failure cases protect different stored records.
+- The combined `npm run check:models` exited 0. TLA-ts and Everystate agreed on 27 predicates across 16 models. Each visited ten expiry states, six calendar states and thirteen restoration states. The two extracted calculations passed. Both checkers rejected all seven seeded mistakes with the intended predicate. The calendar mutation previously matched both selector and predicate. `a597fcf` checks membership independently so the mutation changes only the selector.
+- The [Android Release build](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572032) executed 825 Gradle tasks in 10 min 23 s and verified a nonempty ARM64 APK. That job did not install the APK on hardware.
+
+The public listing still reported 1.0 on 29 December in Brazil. Its listed website returned NXDOMAIN. App Store Connect redirected the privacy page to login. Physical upgrade and suspension behavior remain unverified. The second review used the implementation model on an earlier revision. The two-round limit was reached without independent acceptance of the fixes.
+
+The release contract checker exited 1. It found no `scripts/release.sh`, `scripts/verify-live.sh` or local pre-commit hook. The repository uses EAS profiles and a verification workflow. GitHub Pages is disabled. No verified TestFlight build or security clearance exists for this candidate. Release and recovery checks remain in [HOWTO](HOWTO.md).
+
+### Earlier local measurements at `ae8908a`
 
 | Measure | Control | Candidate | Limits |
 | --- | ---: | ---: | --- |

@@ -10,6 +10,9 @@ The [before-state](verification.md) has 19 counterexamples. Marcus approved the 
 | Request weather from three consumers for the same place | One in-flight request and one immutable shared tree | Multiple calls, mutation through a reader or a result for the wrong coordinates |
 | Return a valid zero UV, then a null reading | Zero has a category. Null has no personalized recommendation | Null becomes a numerical reading or combines with the next full hour |
 | Return adjacent dates with conflicting observations at noon | Group observations by the provider's day and hour | Yesterday's sample changes today's humidity or temperature |
+| Omit the current day's low or the entire row while tomorrow is rainy | Preserve valid fields and the next day in the preview | Tomorrow's low, daylight or rain appears in today's guidance |
+| Pause at a cache age of five minutes, hold the next request and tap Apply | General timer without UV, then restore live guidance on success | A cache hit renews the old reading or a late tap uses the earlier UV |
+| Fail either settings or timer storage, then retry | Leave the alarm intact. Recover its deadline and saved skin profile | A default profile supplies a recommendation or either error causes cancellation |
 | Lose connectivity before restart | Persisted timer remains accessible and clearable | Expiry is reset, hidden or presented as a safe exposure duration |
 | Reapply while a save is pending | A successful save precedes the scheduled alert | Duplicate scheduled IDs, unrelated cancellation or a failed write made visible |
 | Reopen a page without cached scripts | Visible, interactive content and a measured first paint | An HTTP 200 response with no bootstrap asset, invisible links or missing text |
@@ -28,6 +31,9 @@ The 720-case reminder grid crosses UV 0, 2, 3, 5, 6, 7, 8, 10, 11 and 12 with si
 | [FixOrder](../verification/FixOrder.tla) | Receive fixes A and B. Resolve their place names in either order | A revision in the position hook prevents a late label from overwriting B |
 | [Refresh](../verification/Refresh.tla) | Begin A, change place, begin B, ignore obsolete completion | [Weather provider](../src/context/WeatherContext.tsx) also checks request identity |
 | [Fetch](../verification/Fetch.tla) | Cold request → join → shared immutable result | [Weather service](../src/services/WeatherService.ts) tests check cancellation and stale age with actual promises |
+| [Expiry](../verification/Expiry.tla) | Suspend with a live snapshot → tap before or during refresh | [Provider tests](../src/services/__tests__/WeatherService.test.ts) hold the request at five and sixty minutes of age |
+| [LocalDay](../verification/LocalDay.tla) | Select a complete, partial or absent daily row while tomorrow is present | The provider test crosses UTC midnight at offset +14. Chrome checks the preview and persisted alert rules |
+| [Restoration](../verification/Restoration.tla) | Either read fails → retry one or both records → reconcile | [Integration tests](../src/context/__tests__/state.test.tsx) check cancellation calls, restored deadline and the SPF shown after retry |
 | [Timer](../verification/Timer.tla) | HTTP start → headers → body or failure. Both phases can time out | [HTTP client](../src/services/OpenMeteoClient.ts) must clean up the timer and abort listener on each attempt |
 | [Sources](../verification/Sources.tla) | Observed, stale or missing → personalized advice only for an observation | [UV hook](../src/hooks/useUVIndex.ts) and missing-data browser run distinguish zero from an absent value |
 | [Startup](../verification/Startup.tla) | Settings, inbox and weather can arrive independently. Consent and live weather queue evaluation. A failed inbox read must recover before evaluation | [Inbox](../src/context/MessagesContext.tsx) serializes edits. This check concerns alert evaluation. It imposes no startup delay on weather requests |
@@ -38,6 +44,22 @@ The 720-case reminder grid crosses UV 0, 2, 3, 5, 6, 7, 8, 10, 11 and 12 with si
 | [Reminder](../verification/Reminder.tla) | Apply → persist → cancel owned alarm → schedule, replace or clear → expire | [Timer](../src/context/SunscreenContext.tsx) and [native notifications](../src/services/NotificationService.ts) also handle permission changes, failures and upgrades |
 
 These are finite safety checks. A queued operation may still take arbitrarily long. Real OS scheduling, persistence across crashes, every navigation path and every interleaving of independent models remain outside the proof. The extracted calculations check the displayed UV category for tenths from 0 to 12, and interval bounds for 120 input combinations. Cloud cover expands the separate timer replay to 720 cases.
+
+## Browser evidence after the second review
+
+The [production web replay](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572550) used revision `896fd03`. In [the event log](review-browser.json), each visit includes the first visible heading and every observed layout shift. Match normal visits to the [baseline](layout-shifts.json) by both path and width. Use the settled sweep for bytes and shifts and the cold sweep for largest contentful paint. The runners differed. Both used synthetic weather and disabled caching. The two retention visits ran without network throttling.
+
+| Check | Baseline | Revised | Interpretation |
+| --- | ---: | ---: | --- |
+| Received bytes on 60 matched visits | 104,462,694 | 26,577,346 | Down 74.56%. The smallest reduction in any matched pair was 65.28% |
+| Received bytes on 14 visits without route aliases or ancillary pages | 25,212,084 | 6,388,458 | Down 74.66% on Home, Weather, UV, Forecast, message detail, Settings and About at both widths |
+| Weather requests on 60 matched visits | 152 | 56 | A cold visit can require data even if the earlier screen failed to load its forecast |
+| Layout shifts on those visits | 66 | 0 | All 83 current visits recorded zero shifts. The remaining two events came after explicit language changes |
+| Home largest contentful paint at 390 / 1,440 px | 7,136 / 7,144 ms | 2,912 / 2,976 ms | One observation per width. Inspect the actual content as an earlier card could remain invisible |
+| Median tab change from automation dispatch | 51 / 51 ms | 64 / 63 ms | Higher at both widths. Elapsed time from pointer down to the second frame was 32 ms at both widths on the new runner |
+| JavaScript heap after collection at 20 round trips | 18.85 / 18.81 MB | 11.36 / 11.65 MB | Down 39.72% and 38.05%. This excludes native allocations |
+
+To check the recovery fix, compare the four rows for each revision in `retryComparisons`. The forecast moved down 142 px at `0236728`. At `cf68f30` the time moved up 12 px and the action label moved right 14.5 px. Chrome rejected that build. Reusing the text rows and icon space at `896fd03` removed all four events. Each Portuguese language change still produced one text event with identical recorded rectangles. The log preserves both events and their scores.
 
 ## Layout changes and their causes
 
@@ -57,7 +79,7 @@ Classifications, unit conversions, retries, eligibility, opt-in, expiry and save
 
 ## How to check that the models catch failures
 
-The runner changes disposable copies of four specifications, then requires both checkers to exit 12 on the intended predicate. These traces describe the injected mistakes. The [original 19 violations](verification.md) are separate. The normal specifications must pass without the mutations.
+The runner changes disposable copies of seven specifications, then requires both checkers to exit 12 on the intended predicate. These traces describe the injected mistakes. The [original 19 violations](verification.md) are separate. The normal specifications must pass without the mutations.
 
 | Failed predicate | Shortest observed sequence from the initial state | Effect of the mutation |
 | --- | --- | --- |
@@ -65,6 +87,9 @@ The runner changes disposable copies of four specifications, then requires both 
 | `Startup.CoreBeforeData` | Restore settings with consent → receive weather → queue evaluation → evaluate | Evaluation occurs while the inbox is still being restored |
 | `Presentation.VisibleAfterEntrance` | Restore settings → receive weather → update just the forecast | The observation remains loaded but the card becomes invisible |
 | `Reminder.CompletionSchedules` | Apply → persist → apply → persist → cancel own → finish → cancel own → finish → expire | Neither a pending alert nor a delivery remains |
+| `Expiry.FreshWhenApplied` | Suspend → tap before the foreground render | The tap trusts the last render and uses an expired reading |
+| `LocalDay.SameCalendarDay` | Start without today's row → join | Tomorrow's rain becomes today's |
+| `Restoration.PreserveUnknown` | Start with a failed read → reconcile | A valid alarm can be cancelled while its saved state is unknown |
 
 ### Expiry negative control
 

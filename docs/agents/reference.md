@@ -7,12 +7,12 @@ Start with [AGENTS.md](../../AGENTS.md). The local Expo SDK 54 material is histo
 | Owner | Responsibilities | Key invariant |
 | --- | --- | --- |
 | `src/hooks/useLocation.ts` | Restore a place, check foreground permission, acquire once, observe movement and pause on background | Reject obsolete fixes. Remove late subscriptions. A 150 m threshold suppresses duplicate stationary requests. |
-| `src/context/WeatherContext.tsx` | Refresh on entry, foreground, manual request or five-minute interval | Old responses cannot replace the selected location. Geocoding only changes the label. |
-| `src/services/WeatherService.ts` | Coalesce requests by key, cancel a displaced flight, retain one successful snapshot | A failed refresh can reuse that location for one hour. Stale results cannot power live UV advice. |
-| `src/services/OpenMeteoMapper.ts` | Group local calendar dates and match the current hour before classification | Missing UV differs from measured zero. Yesterday's hour cannot stand in for today's. |
-| `src/context/SettingsContext.tsx` | Restore, validate, queue edits, persist and publish | A failed write cannot silently replace a saved preference. |
+| `src/context/WeatherContext.tsx` | Refresh on entry, resume, manual request or expiry | Reusing a response preserves its original timestamp. A pending request cannot extend the five-minute UV or one-hour conditions window. |
+| `src/services/WeatherService.ts` | Coalesce requests by key, cancel a displaced flight, retain one immutable snapshot | A failed refresh invalidates live UV. Timer taps and queued alerts check age against the current clock. |
+| `src/services/OpenMeteoMapper.ts` | Match the observation's local date and hour before classification | Join today by date, preserve independently available fields and select future dates separately. Missing UV differs from measured zero. |
+| `src/context/SettingsContext.tsx` | Restore, validate, queue edits, persist and publish | A failed read blocks writes and personalized SPF until retry. A failed write preserves the saved preference. |
 | `src/context/MessagesContext.tsx` | Restore, evaluate enabled rules, reconcile badges and serialize edits | Preserve rule identity, language, cooldown and unread counts. Bound the inbox to 500 messages. |
-| `src/context/SunscreenContext.tsx` | Restore the absolute deadline, start an idle timer, reconcile armed and due states | Clear or reapply only the app's reminder. The countdown works independently of notification permission. |
+| `src/context/SunscreenContext.tsx` | Restore the absolute deadline, retry failed reads, reconcile armed and due states | While either saved record is unread, leave scheduled reminders untouched. Reconcile only the owned ID and recognized legacy notifications. |
 
 The [model inventory](../../plans/verification.md) explains the original violations. Revised models live in [verification](../../verification). The checker extracts numeric classification and scheduling logic from TypeScript. Other transition systems are executable specifications. Verify their correspondence to real providers and devices when changing behavior.
 

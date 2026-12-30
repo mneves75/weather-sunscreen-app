@@ -40,6 +40,7 @@ A tela inicial e os detalhes agora usam a mesma previsão. O temporizador funcio
 
 ## Publication checks
 
+- The Brazilian lookup on 29 December 2026 still returned version 1.0, iOS 15.1 and a website on `conhecendotudo.online` that returned NXDOMAIN. The issue tracker and the [candidate notice](https://github.com/mneves75/weather-sunscreen-app/blob/0236728e5a3877fd3af1f28c1e3454192b3eadba/assets/app_store/common/privacy-policy.md) both returned HTTP 200. The default branch still served the October 2025 notice. Verify the actual text and dates before setting the store URLs.
 - [Privacy policy](https://github.com/mneves75/weather-sunscreen-app/blob/main/assets/app_store/common/privacy-policy.md) must resolve to the revised version on the default branch. The old listing URL failed DNS checks.
 - [Support](https://github.com/mneves75/weather-sunscreen-app/issues) must be accessible. Never ask users to post coordinates or health information in public.
 - Reconcile the App Privacy answers with the [actual service retention policy](https://open-meteo.com/en/terms) before publication. Check geocoding, IP logging and approximate location. Confirm the use satisfies the provider's terms.

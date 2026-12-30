@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Fixed
 
+- Expired UV guidance now disappears during a slow refresh. A tap after five minutes uses the general interval even if the phone has just woken up.
+- Matched the current forecast to the observation's local date. Missing temperatures stay blank and tomorrow's rain no longer triggers today's alert.
+- Kept scheduled reminders intact when saved settings or a timer cannot be read. Retry restores the original deadline. Personalized SPF waits for the saved skin profile.
+- Reserved the same space for the timer text and action icon during recovery so the forecast and button stay in place on Retry.
+- Restored flat coordinates saved by older versions. On phones with denied permission, the saved location now includes a direct link to system settings.
 - Aligned displayed UV numbers and categories, kept missing readings unknown and grouped hourly samples by the forecast's local calendar date.
 - Prevented late requests and geocoding from overwriting a newer fix. Reused nearby saved locations and released late watcher subscriptions.
 - Preserved an offline timer and earlier reminders. Stopped clearing unrelated notifications and cancelling the scheduled alert at expiry.
