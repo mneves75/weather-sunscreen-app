@@ -161,7 +161,7 @@ done
 2. **Display Location**: Show accurate location services integration
 3. **UV Index Focus**: Highlight the unique UV protection features
 4. **Alert Examples**: Include notification screenshots if available
-5. **Data Sources**: WeatherKit integration or service attribution
+5. **Data Sources**: Verify attribution for Open-Meteo
 
 ### Visual Consistency
 - Use consistent time of day across screenshots (afternoon recommended)

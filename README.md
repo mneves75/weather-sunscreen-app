@@ -30,7 +30,7 @@ Check the local UV forecast and record sunscreen applications. Missing readings 
 
 ### 🌟 Key Highlights
 
-- ⚡ **Real-Time UV Monitoring** - Location-specific UV index tracking
+- ⚡ **Hourly UV Forecast** - Location-specific UV index tracking
 - **SPF suggestions** based on a current UV value and your skin type
 - 🔔 **Smart Alerts** - Reapplication reminders based on activity and sun exposure
 - 📍 **Location-Based** - Automatic weather updates as you move
@@ -45,7 +45,7 @@ Check the local UV forecast and record sunscreen applications. Missing readings 
 ### 🛡️ Sun Protection
 
 - **Personalized SPF Recommendations** - Customized by Fitzpatrick skin type (I-VI)
-- **UV Index Monitoring** - Real-time data with color-coded risk levels
+- **UV Index Monitoring** - Hourly forecasts with color-coded risk levels
 - **Reapplication Tracking** - Smart timers with haptic feedback
 - **Water Resistance Tracking** - Specific alerts for swimmers
 - **Activity-Based Alerts** - Adjust protection based on outdoor duration
@@ -509,7 +509,7 @@ See [MODERNIZATION_PLAN.md](docs/DESIGN_MODERNIZATION_PLAN.md) for the complete 
 - [x] iOS 26 Liquid Glass UI implementation
 - [x] Material Design 3 components
 - [x] On-device SPF suggestions
-- [x] Real-time UV monitoring
+- [x] Hourly UV forecasts
 - [x] Comprehensive testing infrastructure
 - [x] Parallax scrolling & animations
 - [x] Haptic feedback system

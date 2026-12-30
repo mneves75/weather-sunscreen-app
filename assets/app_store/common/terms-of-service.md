@@ -1,7 +1,6 @@
 # Terms of Service - Weather Sunscreen App
 
-**Effective Date:** October 8, 2025  
-**Last Updated:** October 8, 2025
+Draft for review. The provider and support references were updated on December 29, 2026.
 
 ## Agreement Overview
 
@@ -56,9 +55,7 @@ You may NOT:
 ## Weather Data and Accuracy
 
 ### Data Sources
-- **iOS**: WeatherKit service from Apple Inc.
-- **Android/Web**: OpenWeatherMap and similar providers
-- **UV Data**: WHO standard UV index calculations
+- Weather and UV forecasts come from [Open-Meteo](https://open-meteo.com/).
 
 ### Accuracy Disclaimer
 Weather predictions are based on scientific models and historical data. We cannot guarantee:
@@ -104,7 +101,7 @@ We are not liable for:
 
 ## Privacy and Data Protection
 
-Your privacy is important. See our Privacy Policy at weathersunscreen.app/privacy for complete information about:
+Your privacy is important. See our Privacy Policy at [Privacy Policy](privacy-policy.md) for complete information about:
 - What data we collect (location, usage, preferences)
 - How we protect and use your data
 - Your rights and choices
@@ -128,7 +125,7 @@ Weather Sunscreen and all content, features, and functionality are owned by Weat
 
 ### Licensed Content
 We use third-party services under license:
-- Weather data from Apple/OpenWeatherMap
+- Weather data from Open-Meteo
 - Map data from mapping providers
 - Weather icons and imagery from licensed sources
 
@@ -266,19 +263,7 @@ User notification for material changes:
 
 ## Contact Information
 
-### General Support
-- **Email**: support@weathersunscreen.app
-- **Website**: weathersunscreen.app/contact
-- **Response Time**: Within 48 hours for support requests
-
-### Legal Matters
-- **Email**: legal@weathersunscreen.app
-- **Address**: [Your Legal Address]
-- **Business Hours**: 9 AM - 5 PM, Monday-Friday
-
-### Privacy Questions
-- **Email**: privacy@weathersunscreen.app
-- **Website**: weathersunscreen.app/privacy
+See the [support guide](../../../SUPPORT.md) and [privacy policy](privacy-policy.md). GitHub issues are public. Do not post personal information.
 
 ## Severability
 
@@ -313,7 +298,7 @@ Original Terms in English control over translations. If disputes arise, English 
 ## Accessibility
 
 We strive to make Weather Sunscreen accessible to all users, including those with disabilities. If you encounter accessibility issues:
-- Report them to accessibility@weathersunscreen.app
+- Report them to [project support](../../../SUPPORT.md)
 - We will work to address reasonable accommodation requests
 - We follow platform accessibility guidelines
 - Regular accessibility reviews conducted
