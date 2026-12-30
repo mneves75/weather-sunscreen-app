@@ -37,3 +37,27 @@ cd "$GITHUB_WORKSPACE"
 export MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_DRIVER_STARTUP_TIMEOUT=300000
 "$RUNNER_TEMP/maestro/bin/maestro" --device "$device" test -e "APP_ID=$app_id" .maestro/reminder.yaml
 xcrun simctl io "$device" screenshot "$out/reminder.png"
+
+# Exercise the persisted 1.x formats on this disposable runner after the clean-install flow.
+xcrun simctl terminate "$device" "$app_id"
+data=$(xcrun simctl get_app_container "$device" "$app_id" data)
+manifest="$data/Library/Application Support/$app_id/RCTAsyncLocalStorage_V1/manifest.json"
+node - "$manifest" "$out/timer.json" <<'NODE'
+const fs = require('node:fs');
+const [manifest, fixture] = process.argv.slice(2);
+const stored = JSON.parse(fs.readFileSync(manifest));
+const appliedAt = Date.now();
+stored['@WeatherSunscreen:lastLocation'] = JSON.stringify({ latitude: -23.55, longitude: -46.63 });
+stored['@sunscreen_application'] = JSON.stringify({
+  isSwimming: false, currentApplication: { appliedAt, reapplyAt: appliedAt + 3600000, reapplicationMinutes: 60, uvIndex: 9 },
+});
+fs.writeFileSync(fixture, stored['@sunscreen_application']);
+fs.writeFileSync(manifest, JSON.stringify(stored));
+NODE
+"$RUNNER_TEMP/maestro/bin/maestro" --device "$device" test -e "APP_ID=$app_id" .maestro/upgrade.yaml
+node - "$manifest" "$out/timer.json" <<'NODE'
+const fs = require('node:fs');
+const stored = JSON.parse(fs.readFileSync(process.argv[2]));
+require('node:assert/strict').equal(stored['@sunscreen_application'], fs.readFileSync(process.argv[3], 'utf8'));
+console.log('Original reminder record preserved across both launches');
+NODE

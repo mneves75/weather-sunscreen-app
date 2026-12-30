@@ -235,6 +235,7 @@ async function act(page, name, click, after = 1100) {
   if (!info.press || !Number.isFinite(info.press.twoFrameMs))
     report.failures.push([info.width, name, 'missing hit target or frame sample']);
   report.interactions.push({ name, latency, ...info });
+  return info;
 }
 
 function tab(page, name) {
@@ -269,7 +270,8 @@ async function recover(profile, scenario) {
     } else {
       if (!stats.body.includes('Existing reminders') || stats.body.includes('Apply Sunscreen')) throw Error('Read failure hidden');
       if (scenario === 'settings-read' && stats.body.includes('SPF 50+')) throw Error('Used default skin profile');
-      await act(page, 'Retry ' + scenario, () => press('Retry'));
+      const recovery = await act(page, 'Retry ' + scenario, () => press('Retry'));
+      if (recovery.events.length) throw Error('Layout shifted while restoring the reminder');
       await page.getByText('60 min', { exact: true }).waitFor();
       await page.getByText('SPF 50+', { exact: true }).waitFor();
       if ((await saved()).reapplyAt !== stats.deadline) throw Error('Saved reminder changed');

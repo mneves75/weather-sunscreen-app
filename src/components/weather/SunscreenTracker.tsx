@@ -19,12 +19,8 @@ export function SunscreenTracker() {
   const { uvIndex, loading } = useWeather();
   const { preferences } = useSettings();
   const colors = useColors();
-  if (timer.phase === 'unavailable') return <Card>
-    <Copy tone="title">{t('ui.reminder')}</Copy>
-    <Copy>{t('ui.restoreFailed')}</Copy>
-    <Action primary label={t('common.retry')} onPress={timer.retryRestore} />
-  </Card>;
-  const current = timer.currentApplication;
+  const unavailable = timer.phase === 'unavailable';
+  const current = unavailable ? null : timer.currentApplication;
   const label = timer.phase === 'due' ? t('sunscreen.reapplyNeeded') : t('ui.reminder');
   return <Card>
     <View style={s.row}>
@@ -33,7 +29,7 @@ export function SunscreenTracker() {
       {current && <Action label={t('sunscreen.clear')} disabled={timer.busy} onPress={timer.clear} />}
     </View>
     <View style={styles.state}>
-      {current ? <>
+      {unavailable ? <Copy tone="label">{t('ui.restoreFailed')}</Copy> : current ? <>
         <Copy tone="value">{timer.phase === 'due' ? t('sunscreen.expired') : timer.remaining + ' min'}</Copy>
         <Copy tone="label">{t('sunscreen.appliedAt')} {new Date(current.appliedAt).toLocaleTimeString(preferences.locale, {
           hour: '2-digit', minute: '2-digit', hour12: preferences.timeFormat === 'system' ? undefined : preferences.timeFormat === '12h',
@@ -46,13 +42,14 @@ export function SunscreenTracker() {
     </View>
     {timer.failed && <Copy>{t('ui.saveFailed')}</Copy>}
     {timer.notificationFailed && <Copy>{t('ui.noNotification')}</Copy>}
-    <Action primary label={t(current ? 'sunscreen.reapply' : 'sunscreen.apply')}
-      disabled={timer.busy} onPress={async () => {
-        if (await timer.apply()) confirmTimer();
-      }} icon={current ? TimerReset : Check} />
+    {unavailable ? <Action primary label={t('common.retry')} onPress={timer.retryRestore} /> :
+      <Action primary label={t(current ? 'sunscreen.reapply' : 'sunscreen.apply')}
+        disabled={timer.busy} onPress={async () => {
+          if (await timer.apply()) confirmTimer();
+        }} icon={current ? TimerReset : Check} />}
     {!loading && !uvIndex && <Copy>{t('ui.genericTimer')}</Copy>}
     {!supportsNotifications ? <Copy tone="small">{t('ui.webTimer')}</Copy> :
-      !preferences.notificationsEnabled && <Action label={t('ui.enableReminder')} onPress={() => router.push('/settings')} />}
+      !unavailable && !preferences.notificationsEnabled && <Action label={t('ui.enableReminder')} onPress={() => router.push('/settings')} />}
   </Card>;
 }
 

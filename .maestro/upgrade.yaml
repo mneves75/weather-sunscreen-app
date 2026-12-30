@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: Read the old location and deadline after permission denial
+---
+- launchApp:
+    permissions:
+      all: deny
+- assertVisible: "Saved location"
+- assertVisible: "Open Settings"
+- scrollUntilVisible:
+    element: "Reapply Now"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "(5[0-9]|60) min"
+- stopApp
+- launchApp:
+    permissions:
+      all: deny
+- assertVisible: "Saved location"
+- scrollUntilVisible:
+    element: "Reapply Now"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "(5[0-9]|60) min"
