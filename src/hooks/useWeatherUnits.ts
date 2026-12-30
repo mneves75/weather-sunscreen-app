@@ -7,7 +7,8 @@ export function useWeatherUnits() {
   const { preferences: { temperatureUnit, speedUnit, pressureUnit } } = useSettings();
   return useMemo(() => ({
     speedUnit,
-    getTemperatureWithUnit(celsius: number) {
+    getTemperatureWithUnit(celsius?: number) {
+      if (celsius == null) return '—';
       const value = convertTemperature(celsius, 'celsius', temperatureUnit);
       return Math.round(value) + (temperatureUnit === 'celsius' ? '°C' : '°F');
     },

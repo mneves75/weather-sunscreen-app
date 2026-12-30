@@ -154,9 +154,12 @@ export function usePosition() {
     const initial = operation;
     void AsyncStorage.getItem(LAST_LOCATION).then(raw => {
       if (!raw || disposed || operation !== initial) return;
-      const { coords, details } = JSON.parse(raw);
+      const record = JSON.parse(raw);
+      const coords = record?.coords ?? record;
+      const details = record?.details;
       if (valid(coords)) {
-        place = { coordinates: coords, city: typeof details?.city === 'string' ? details.city : undefined,
+        place = { coordinates: { latitude: coords.latitude, longitude: coords.longitude },
+          city: typeof details?.city === 'string' ? details.city : undefined,
           country: typeof details?.country === 'string' ? details.country : undefined,
           timezone: typeof details?.timezone === 'string' ? details.timezone : undefined };
         saved = true;

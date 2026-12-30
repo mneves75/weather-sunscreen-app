@@ -19,6 +19,11 @@ export function SunscreenTracker() {
   const { uvIndex, loading } = useWeather();
   const { preferences } = useSettings();
   const colors = useColors();
+  if (timer.phase === 'unavailable') return <Card>
+    <Copy tone="title">{t('ui.reminder')}</Copy>
+    <Copy>{t('ui.restoreFailed')}</Copy>
+    <Action primary label={t('common.retry')} onPress={timer.retryRestore} />
+  </Card>;
   const current = timer.currentApplication;
   const label = timer.phase === 'due' ? t('sunscreen.reapplyNeeded') : t('ui.reminder');
   return <Card>

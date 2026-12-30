@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { usePosition } from '@/src/hooks/useLocation';
-import { locationKey, weatherService, type Snapshot } from '@/src/services/WeatherService';
+import { FRESH, MAX_STALE, locationKey, snapshotAt, weatherService, type Snapshot } from '@/src/services/WeatherService';
 
 type Reading = { key: string; busy: boolean; snapshot?: Snapshot };
 
@@ -26,19 +26,27 @@ function useConditions() {
     const listener = AppState.addEventListener('change', state => {
       if (state === 'active') void refresh(false);
     });
-    const timer = setInterval(() => {
-      if (AppState.currentState === 'active') void refresh(false);
-    }, 5 * 60_000);
     return () => {
       ++request.current;
       listener.remove();
-      clearInterval(timer);
     };
   }, [key, refresh]);
   useEffect(() => () => weatherService.cancel(), []);
 
   const current = key === reading?.key ? reading : undefined;
-  const snapshot = current?.snapshot;
+  const snapshot = current?.snapshot && snapshotAt(current.snapshot, Date.now());
+  const liveAt = snapshot?.source === 'live' ? snapshot.at : undefined;
+  const expiresAt = snapshot?.data ? snapshot.at + MAX_STALE : undefined;
+  useEffect(() => {
+    if (!current?.snapshot) return;
+    const now = Date.now();
+    // A cache hit inherits the original deadline. A slow request must not postpone it.
+    const next = liveAt !== undefined ? liveAt + FRESH : Math.min(now + FRESH, expiresAt ?? Infinity);
+    const timer = setTimeout(() => {
+      if (AppState.currentState === 'active') void refresh(false);
+    }, Math.max(0, next - now));
+    return () => clearTimeout(timer);
+  }, [current, liveAt, expiresAt, refresh]);
   const data = snapshot?.data;
   const loading = position.phase === 'restoring' || (!place && position.phase === 'requesting')
     || (!!place && (!current || current.busy));
@@ -46,13 +54,20 @@ function useConditions() {
     ...place, timezone: data?.weather.location.timezone ?? place.timezone,
   }, [place, data]);
   const weatherData = useMemo(() => data && location ? {
-    ...data.weather, location, uvIndex: snapshot?.source === 'live' ? data.weather.uvIndex : undefined,
-  } : null, [data, location, snapshot]);
-  const forecast = useMemo(() => data?.days.length && location ?
-    { days: data.days, location, updatedAt: data.weather.current.timestamp } : null, [data, location]);
+    ...data.weather, location, uvIndex: liveAt !== undefined ? data.weather.uvIndex : undefined,
+  } : null, [data, location, liveAt]);
+  const forecast = useMemo(() => {
+    if (!data?.days.length || !location) return null;
+    const days = liveAt === undefined ? data.days.map(day => ({ ...day, uvIndex: undefined })) : data.days;
+    return {
+      days, location, updatedAt: data.weather.current.timestamp,
+      today: days.find(day => day.date === data.localDate),
+      upcoming: days.filter(day => day.date > data.localDate),
+    };
+  }, [data, location, liveAt]);
   return {
     position, weatherData, forecast, uvIndex: weatherData?.uvIndex ?? null,
-    source: snapshot?.source, currentLocation: place?.coordinates, loading, refresh,
+    source: snapshot?.source, liveAt, currentLocation: place?.coordinates, loading, refresh,
   };
 }
 

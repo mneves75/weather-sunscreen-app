@@ -29,29 +29,30 @@ async function restore() {
 }
 
 function useStoredSettings() {
-  const [preferences, setPreferences] = useState(defaults);
-  const [isLoading, setLoading] = useState(true);
+  // Undefined is loading. Null keeps a failed read distinct from a successful first launch.
+  const [stored, setStored] = useState<UserPreferences | null>();
+  const [attempt, setAttempt] = useState(0);
   const [saveFailed, setFailed] = useState(false);
-  const pending = useRef(Promise.resolve(defaults));
+  const pending = useRef<Promise<UserPreferences | null>>(Promise.resolve(null));
   useEffect(() => {
     let mounted = true;
-    pending.current = restore().catch(() => defaults).then(next => {
+    pending.current = restore().catch(() => null).then(next => {
       if (mounted) {
-        setPreferences(next);
-        void i18n.changeLanguage(next.locale);
-        setLoading(false);
+        setStored(next);
+        if (next) void i18n.changeLanguage(next.locale);
       }
       return next;
     });
     return () => { mounted = false; };
-  }, []);
+  }, [attempt]);
   const save = useCallback(async (patch: Partial<UserPreferences>) => {
     pending.current = pending.current.then(async previous => {
+      if (!previous) return null;
       const next = { ...previous, ...patch };
       try {
         await AsyncStorage.setItem(KEY, JSON.stringify(next));
         if (i18n.language !== next.locale) await i18n.changeLanguage(next.locale);
-        setPreferences(next);
+        setStored(next);
         setFailed(false);
         return next;
       } catch {
@@ -63,7 +64,10 @@ function useStoredSettings() {
   }, []);
   const updatePreference = useCallback(<K extends keyof UserPreferences,>(key: K, value: UserPreferences[K]) =>
     save({ [key]: value }), [save]);
-  return { preferences, updatePreference, resetPreferences: () => save(defaults), isLoading, saveFailed };
+  return {
+    preferences: stored ?? defaults, updatePreference, resetPreferences: () => save(defaults), saveFailed,
+    isLoading: stored === undefined, restoreFailed: stored === null, retryRestore: () => setAttempt(n => n + 1),
+  };
 }
 
 const SettingsContext = createContext<ReturnType<typeof useStoredSettings> | null>(null);

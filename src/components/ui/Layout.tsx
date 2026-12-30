@@ -115,38 +115,46 @@ export function Screen(props: ScreenProps) {
   return props.weather ? <WeatherPage {...props} /> : <Page {...props} />;
 }
 
+function LocationStatus({ openSettings }: { openSettings?: () => void }) {
+  const { t } = useTranslation();
+  const { position } = useWeather();
+  const { width, fontScale } = useWindowDimensions();
+  const stackLocation = fontScale > 1.35 || width < 360;
+  return <View style={stackLocation ? s.column : s.status}>
+    <View style={!stackLocation && s.flex}>
+      <Copy tone="small">{t(position.saved ? 'ui.saved' : 'ui.current')}</Copy>
+      {!!position.place?.city && <Copy tone="accent">{position.place.city}</Copy>}
+    </View>
+    <Action label={t(openSettings ? 'location.openSettings' : 'ui.useLocation')}
+      onPress={openSettings ?? position.locate}
+      icon={LocateFixed} style={stackLocation ? undefined : s.locate}
+      disabled={position.phase === 'requesting'} />
+  </View>;
+}
+
 function WeatherPage({ extra, children, list, fallback, title, back }: ScreenProps) {
   const { t } = useTranslation();
   const colors = useColors();
-  const { width, fontScale } = useWindowDimensions();
-  const stackLocation = fontScale > 1.35 || width < 360;
   const { position, loading, source, refresh, weatherData } = useWeather();
   const available = !!position.place;
   const refreshNow = () => void refresh();
   const retry = available ? refreshNow : position.locate;
   const blocked = !weatherData && !loading;
   const stale = source === 'stale';
-  const permission = position.phase === 'denied' && Platform.OS !== 'web';
+  const openSettings = position.phase === 'denied' && Platform.OS !== 'web' ? () => void Linking.openSettings() : undefined;
   const controls = <>{extra}<Action label={t('home.refreshWeather')} icon={RefreshCw}
     compact disabled={loading} onPress={retry} /></>;
   return <Page title={title} back={back} extra={controls} list={list && !blocked}
     refreshControl={available ? <RefreshControl refreshing={loading && !!weatherData} onRefresh={refreshNow} /> : undefined}>
-    {stale && <Copy>{t('ui.stale')}</Copy>}
-    {available && <View style={stackLocation ? s.column : s.status}>
-      <View style={!stackLocation && s.flex}>
-        <Copy tone="small">{t(position.saved ? 'ui.saved' : 'ui.current')}</Copy>
-        {!!position.place?.city && <Copy tone="accent">{position.place.city}</Copy>}
-      </View>
-      <Action label={t('ui.useLocation')} onPress={position.locate} icon={LocateFixed} style={stackLocation ? undefined : s.locate}
-        disabled={position.phase === 'requesting'} />
-    </View>}
+    {stale && !loading && <Copy>{t('ui.stale')}</Copy>}
+    {available && <LocationStatus openSettings={openSettings} />}
     {blocked ? <>
       <Card style={s.welcome}>
         <Sun size={48} color={colors.primary} />
         <Copy tone="title">{t(available ? 'ui.offline' : position.phase === 'unavailable' ? 'location.errorMessage' : 'ui.locate')}</Copy>
         {!available && <Copy>{t('ui.privacy')}</Copy>}
         <Action primary label={t(available ? 'common.retry' : 'location.allowLocation')} onPress={retry} icon={available ? RefreshCw : LocateFixed} />
-        {permission && <Action label={t('location.openSettings')} onPress={() => void Linking.openSettings()} />}
+        {openSettings && !available && <Action label={t('location.openSettings')} onPress={openSettings} />}
       </Card>
       {fallback}
     </> : children}

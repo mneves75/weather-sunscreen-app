@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
 
 export default function Settings() {
   const { t } = useTranslation();
-  const { preferences: p, updatePreference: set, resetPreferences, saveFailed } = useSettings();
+  const { preferences: p, updatePreference: set, resetPreferences, saveFailed, restoreFailed, retryRestore } = useSettings();
   const { themeMode, setThemeMode, highContrast, setHighContrast } = useTheme();
   const [confirm, setConfirm] = useState(false);
   const [denied, setDenied] = useState(false);
@@ -39,6 +39,12 @@ export default function Settings() {
     setDenied(on && !allowed);
     await set('notificationsEnabled', allowed);
   }
+  if (restoreFailed) return <Screen title={t('settings.title')}>
+    <Card>
+      <Copy>{t('ui.restoreFailed')}</Copy>
+      <Action primary label={t('common.retry')} onPress={retryRestore} />
+    </Card>
+  </Screen>;
   return <Screen title={t('settings.title')}>
     {saveFailed && <Copy>{t('ui.saveFailed')}</Copy>}
     <Card>

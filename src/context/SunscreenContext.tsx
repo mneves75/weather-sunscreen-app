@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { emptyTimer, restoreTimer, startTimer } from '../services/SunscreenTrackerService';
 import { replaceReminder } from '../services/NotificationService';
+import { isFresh } from '../services/WeatherService';
 import type { SunscreenState } from '../types/sunscreen';
 import { useSettings } from './SettingsContext';
 import { useWeather } from './WeatherContext';
@@ -11,10 +12,12 @@ import { useWeather } from './WeatherContext';
 const KEY = '@sunscreen_application';
 
 function useTimer() {
-  const { weatherData } = useWeather();
-  const { preferences, isLoading } = useSettings();
+  const { weatherData, liveAt } = useWeather();
+  const settings = useSettings();
+  const { preferences, isLoading } = settings;
   const { t } = useTranslation();
-  const [timer, setTimer] = useState<SunscreenState>();
+  const [timer, setTimer] = useState<SunscreenState | null>();
+  const [attempt, setAttempt] = useState(0);
   const [now, setNow] = useState(Date.now);
   const [failed, setFailed] = useState(false);
   const [notificationFailed, setNotificationFailed] = useState(false);
@@ -25,12 +28,10 @@ function useTimer() {
 
   useEffect(() => {
     let live = true;
-    void AsyncStorage.getItem(KEY).then(raw => restoreTimer(raw)).catch(() => {
-      if (live) setFailed(true);
-      return emptyTimer;
-    }).then(value => { if (live) { setTimer(value); setNow(Date.now()); } });
+    void AsyncStorage.getItem(KEY).then(raw => restoreTimer(raw)).catch(() => null)
+      .then(value => { if (live) { setTimer(value); setNow(Date.now()); } });
     return () => { live = false; };
-  }, []);
+  }, [attempt]);
   useEffect(() => {
     if (!deadline || !armed) return;
     const update = () => setNow(Date.now());
@@ -39,7 +40,12 @@ function useTimer() {
     return () => { clearTimeout(timeout); subscription.remove(); };
   }, [deadline, armed, now]);
 
-  const ready = !!timer && !isLoading;
+  const unavailable = timer === null || settings.restoreFailed;
+  const ready = !!timer && !isLoading && !unavailable;
+  function retryRestore() {
+    if (settings.restoreFailed) settings.retryRestore();
+    if (timer === null) setAttempt(n => n + 1);
+  }
   const title = t('sunscreen.reapplyNotification.title');
   const body = t('sunscreen.reapplyNotification.body');
   useEffect(() => {
@@ -75,8 +81,12 @@ function useTimer() {
   const remaining = deadline ? Math.max(0, Math.ceil((deadline - now) / 60000)) : 0;
   return {
     ...timer, busy: busy || !ready, failed, notificationFailed, remaining,
-    phase: !ready ? 'restoring' : !deadline ? 'idle' : armed ? 'armed' : 'due',
-    apply: () => commit(startTimer(weatherData, !!timer?.isSwimming)),
+    phase: unavailable ? 'unavailable' : !ready ? 'restoring' : !deadline ? 'idle' : armed ? 'armed' : 'due',
+    retryRestore,
+    apply: () => {
+      const at = Date.now();
+      return commit(startTimer(isFresh(liveAt, at) ? weatherData : null, !!timer?.isSwimming, at));
+    },
     clear: () => commit(emptyTimer),
     toggleSwimming: () => { if (!deadline) return commit({ ...emptyTimer, isSwimming: !timer?.isSwimming }); },
   };

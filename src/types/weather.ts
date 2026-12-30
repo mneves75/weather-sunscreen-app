@@ -68,14 +68,14 @@ export interface ForecastDay {
   sunset: string;
   daylight: DaylightData;
   temperature: {
-    min: number;
-    max: number;
-    morning: number;
-    afternoon: number;
-    evening: number;
-    night: number;
+    min?: number;
+    max?: number;
+    morning?: number;
+    afternoon?: number;
+    evening?: number;
+    night?: number;
   };
-  condition: WeatherCondition;
+  condition?: WeatherCondition;
   precipitation: {
     probability?: number;
     amount?: number;
@@ -95,6 +95,8 @@ export interface ForecastDay {
 export interface Forecast {
   location: Location;
   days: ForecastDay[];
+  today?: ForecastDay;
+  upcoming: ForecastDay[];
   updatedAt: number;
 }
 
@@ -132,9 +134,9 @@ export interface OpenMeteoHourlyData {
 
 export interface OpenMeteoDailyData {
   time: string[];
-  weather_code: number[];
-  temperature_2m_max: number[];
-  temperature_2m_min: number[];
+  weather_code: (number | null)[];
+  temperature_2m_max: (number | null)[];
+  temperature_2m_min: (number | null)[];
   uv_index_max: (number | null)[];
   precipitation_probability_max: number[];
   wind_speed_10m_max: (number | null)[];

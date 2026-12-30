@@ -387,6 +387,7 @@
     "webTimer": "On the web, check the timer here.",
     "noNotification": "Notifications unavailable. Check device settings.",
     "saveFailed": "Couldn’t save. Try again.",
+    "restoreFailed": "Couldn’t load saved data. Existing reminders haven’t been changed.",
     "stale": "Offline · Last known conditions. UV guidance is paused.",
     "saved": "Saved location",
     "useLocation": "Update location",

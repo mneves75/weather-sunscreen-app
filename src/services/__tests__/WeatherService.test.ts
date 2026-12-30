@@ -1,4 +1,5 @@
 import * as fc from 'fast-check';
+import { AppState } from 'react-native';
 import { act, renderHook } from '@testing-library/react-native';
 import { usePosition } from '@/src/hooks/useLocation';
 import { useWeather, WeatherProvider } from '@/src/context/WeatherContext';
@@ -163,6 +164,50 @@ it('keeps place B visible when A completes last and avoids reloading after rever
   expect(fetchMock).toHaveBeenCalledTimes(2);
   expect(result.current.weatherData).toMatchObject({ location: { city: 'Updated label' }, current: { temperature: 20 } });
   expect(result.current.forecast?.location.coordinates).toEqual(b.coordinates);
+});
+
+it('withdraws live UV before a slow foreground refresh, including after a cache hit', async () => {
+  jest.mocked(usePosition).mockReturnValue({ place: a, saved: false, phase: 'ready', locate: async () => {} });
+  jest.useFakeTimers({ now: 0 });
+  const subscription = jest.mocked(AppState.addEventListener).mockClear();
+  await weatherService.load(a);
+  jest.setSystemTime(299_999);
+  const { result } = await renderHook(useWeather, { wrapper: WeatherProvider });
+  expect(result.current.uvIndex?.value).toBe(2);
+  const resume = subscription.mock.calls.find(([event]) => event === 'change')![1];
+  let finish!: (response: Response) => void;
+  fetchMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+  jest.setSystemTime(300_000);
+  await act(async () => { resume('active'); });
+  expect(result.current).toMatchObject({ loading: true, source: 'stale', uvIndex: null });
+  expect(result.current.forecast?.today?.uvIndex).toBeUndefined();
+  jest.setSystemTime(3_600_000);
+  await act(async () => { resume('active'); });
+  expect(result.current.weatherData).toBeNull();
+  expect(result.current.forecast).toBeNull();
+  await act(async () => { finish(response()); });
+  expect(result.current.source).toBe('live');
+  expect(result.current.uvIndex?.value).toBe(2);
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+});
+
+it.each([true, false])('keeps tomorrow separate when the local row is incomplete or absent (present=%s)', async present => {
+  jest.mocked(usePosition).mockReturnValue({ place: a, saved: false, phase: 'ready', locate: async () => {} });
+  const rows = <T,>(first: T, second: T) => present ? [first, second] : [second];
+  fetchMock.mockResolvedValueOnce(response({ ...payload, utc_offset_seconds: 50400,
+    current: { ...payload.current, time: day + 'T00:15' },
+    daily: { ...payload.daily!, time: rows(day, next), weather_code: rows(0, 61),
+      temperature_2m_min: rows(null, 15), temperature_2m_max: rows(29, 40),
+      sunrise: rows(day + 'T05:30', next + 'T05:31'), sunset: rows(day + 'T18:00', next + 'T18:01'),
+      precipitation_probability_max: rows(0, 97) },
+  }));
+  const { result } = await renderHook(useWeather, { wrapper: WeatherProvider });
+  const forecast = result.current.forecast!;
+  expect(forecast.upcoming[0]).toMatchObject({ date: next, precipitation: { probability: 97 } });
+  if (present) {
+    expect(forecast.today).toMatchObject({ date: day, precipitation: { probability: 0 },
+      sunrise: day + 'T05:30', temperature: { min: undefined, max: 29 } });
+  } else expect(forecast.today).toBeUndefined();
 });
 
 it('joins only the selected local day across year, month, leap and DST boundaries', async () => {

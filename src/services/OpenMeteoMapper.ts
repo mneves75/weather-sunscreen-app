@@ -42,7 +42,7 @@ function condition(id: number, isDay = true): WeatherCondition {
 }
 
 type Hours = {
-  temperatures: Partial<ForecastDay['temperature']>;
+  temperatures: ForecastDay['temperature'];
   humidity: number;
   count: number;
 };
@@ -100,10 +100,8 @@ function forecastDays(daily: OpenMeteoDailyData | undefined, days: Map<string, H
   if (!Array.isArray(daily?.time)) return [];
   const result: ForecastDay[] = [];
   daily.time.forEach((date, i) => {
-    const min = daily.temperature_2m_min?.[i];
-    const max = daily.temperature_2m_max?.[i];
+    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
     const code = daily.weather_code?.[i];
-    if (typeof date !== 'string' || ![min, max, code].every(Number.isFinite)) return;
     const sunrise = daily.sunrise?.[i] ?? '';
     const sunset = daily.sunset?.[i] ?? '';
     const duration = daily.daylight_duration?.[i];
@@ -118,11 +116,10 @@ function forecastDays(daily: OpenMeteoDailyData | undefined, days: Map<string, H
         solarNoon: sunrise && sunset ? calculateSolarNoon(sunrise, sunset) : '',
       },
       temperature: {
-        min: Math.round(min), max: Math.round(max),
-        morning: Math.round((min + max) / 2), afternoon: Math.round(max),
-        evening: Math.round((min + max) / 2), night: Math.round(min), ...hours?.temperatures,
+        min: rounded(daily.temperature_2m_min?.[i]), max: rounded(daily.temperature_2m_max?.[i]),
+        ...hours?.temperatures,
       },
-      condition: condition(code),
+      condition: code != null && Number.isFinite(code) ? condition(code) : undefined,
       precipitation: { probability: Number.isFinite(probability) ? Math.round(probability) : undefined },
       uvIndex: validUV(uv) ? { max: Math.round(uv), level: calculateUVLevel(uv) } : undefined,
       wind: {
@@ -162,5 +159,5 @@ export function mapWeather(data: WeatherResponse, location: Location) {
       condition: condition(c.weather_code, c.is_day === 1),
     },
   };
-  return { weather, days: forecastDays(data.daily, days) };
+  return { weather, localDate: c.time.slice(0, 10), days: forecastDays(data.daily, days) };
 }

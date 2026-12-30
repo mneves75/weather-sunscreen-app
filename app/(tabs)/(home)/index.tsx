@@ -48,7 +48,7 @@ export default function HomeScreen() {
         <SunscreenTracker />
         <Card>
           <Copy tone="title">{t('home.nextDays')}</Copy>
-          {[1, 2, 3].map(i => <ForecastRow key={i} day={forecast?.days[i]} />)}
+          {[0, 1, 2].map(i => <ForecastRow key={i} day={forecast?.upcoming[i]} />)}
           <Row title={t('ui.forecast')} to="/forecast" />
         </Card>
       </View>

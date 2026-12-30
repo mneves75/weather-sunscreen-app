@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { defaultRules, evaluateAlerts } from '@/src/services/AlertRuleEngine';
 import { updateBadge } from '@/src/services/NotificationService';
+import { isFresh } from '@/src/services/WeatherService';
 import type { AlertRule, Message } from '@/src/types';
 import { useSettings } from './SettingsContext';
 import { useWeather } from './WeatherContext';
@@ -35,8 +36,8 @@ async function readInbox(): Promise<Inbox> {
 }
 
 function useInbox() {
-  const { preferences, isLoading } = useSettings();
-  const { source, weatherData, forecast, position } = useWeather();
+  const { preferences, isLoading, restoreFailed } = useSettings();
+  const { source, weatherData, liveAt, forecast, position } = useWeather();
   const [inbox, setInbox] = useState<Inbox>();
   const [failed, setFailed] = useState(false);
   const pending = useRef<Promise<Inbox | undefined>>(Promise.resolve(undefined));
@@ -68,20 +69,21 @@ function useInbox() {
   useEffect(() => { void mutate(); }, [mutate]);
   useEffect(() => {
     if (isLoading || (position.saved && position.phase === 'requesting') || source !== 'live' || !weatherData || !(preferences.weatherAlerts || preferences.uvAlerts)) return;
-    const rain = forecast?.days[0]?.precipitation.probability;
+    const rain = forecast?.today?.precipitation.probability;
     void mutate(current => {
+      if (!isFresh(liveAt, Date.now())) return current;
       const alerts = evaluateAlerts(current.rules, weatherData, rain, preferences, current.messages);
       return alerts.messages.length ? {
         rules: alerts.rules, messages: [...alerts.messages, ...current.messages].slice(0, 500),
       } : current;
     });
-  }, [source, weatherData, forecast, position.saved, position.phase, preferences, isLoading, mutate]);
+  }, [source, weatherData, liveAt, forecast, position.saved, position.phase, preferences, isLoading, mutate]);
 
   const messages = inbox?.messages ?? [];
   const unreadCount = messages.filter(m => !m.isRead).length;
   useEffect(() => {
-    if (inbox && !isLoading) void updateBadge(preferences.notificationsEnabled ? unreadCount : 0).catch(() => {});
-  }, [!!inbox, isLoading, preferences.notificationsEnabled, unreadCount]);
+    if (inbox && !isLoading && !restoreFailed) void updateBadge(preferences.notificationsEnabled ? unreadCount : 0).catch(() => {});
+  }, [!!inbox, isLoading, restoreFailed, preferences.notificationsEnabled, unreadCount]);
 
   const markAsRead = useCallback((ids: string[]) => mutate(before => {
     const selected = new Set(ids);

@@ -4,10 +4,10 @@ import { getSPFRecommendation, getUVLevelLabel } from '@/src/utils/uv';
 
 export function useUVIndex() {
   const { uvIndex } = useWeather();
-  const { preferences: { locale, skinType } } = useSettings();
+  const { preferences: { locale, skinType }, isLoading, restoreFailed } = useSettings();
   return {
     uvIndex, locale,
-    spfRecommendation: uvIndex ? getSPFRecommendation(uvIndex.value, skinType) : null,
+    spfRecommendation: uvIndex && !isLoading && !restoreFailed ? getSPFRecommendation(uvIndex.value, skinType) : null,
     uvLevelLabel: uvIndex ? getUVLevelLabel(uvIndex.level, locale) : '',
   };
 }

@@ -17,8 +17,8 @@ export default function UVScreen() {
   const { forecast, weatherData, loading } = useWeather();
   const { uvIndex, spfRecommendation, locale } = useUVIndex();
   const hourly = useMemo(() => uvIndex?.hourly.filter(point => point.timestamp > uvIndex.timestamp - 3600000) ?? [], [uvIndex]);
-  const { preferences } = useSettings();
-  const today = forecast?.days[0];
+  const { preferences, restoreFailed } = useSettings();
+  const today = forecast?.today;
   const daylight = today?.daylight;
   const timeZone = weatherData?.location.timezone;
   const pending = loading && !weatherData;
@@ -37,10 +37,11 @@ export default function UVScreen() {
             {pending && <View style={placeholder} />}
           </View>}
       </View>
-      <Row title={t('settings.skinType')} value={t('skinTypes.' + (preferences.skinType === 'very-fair' ? 'veryFair' : preferences.skinType))} to="/settings" />
+      <Row title={t('settings.skinType')} value={restoreFailed ? '—' :
+        t('skinTypes.' + (preferences.skinType === 'very-fair' ? 'veryFair' : preferences.skinType))} to="/settings" />
       <Copy>{t('ui.advice')}</Copy>
       <View style={styles.spf}>
-        {uvIndex ? <Copy tone="accent">{t('uv.spfBanner', { value: spfRecommendation })}</Copy> :
+        {spfRecommendation ? <Copy tone="accent">{t('uv.spfBanner', { value: spfRecommendation })}</Copy> :
           pending && <View style={[placeholder, styles.short]} />}
       </View>
     </Card>

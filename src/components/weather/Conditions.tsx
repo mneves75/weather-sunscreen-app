@@ -55,7 +55,7 @@ export function Conditions() {
   const { weatherData: data, forecast } = useWeather();
   const { preferences } = useSettings();
   const c = data?.current;
-  const today = forecast?.days[0];
+  const today = forecast?.today;
   const time = c && new Date(c.timestamp).toLocaleTimeString(preferences.locale, {
     hour: '2-digit', minute: '2-digit', timeZone: data?.location.timezone,
     hour12: preferences.timeFormat === 'system' ? undefined : preferences.timeFormat === '12h',
@@ -86,10 +86,10 @@ export const ForecastRow = memo(function ForecastRow({ day }: { day?: ForecastDa
   const date = new Date(day.date + 'T12:00:00').toLocaleDateString(i18n.language, { day: 'numeric', weekday: 'short' });
   const probability = day.precipitation.probability;
   return <View style={styles.forecast}>
-    <ConditionIcon condition={day.condition} />
+    {day.condition ? <ConditionIcon condition={day.condition} /> : <Copy>—</Copy>}
     <View style={s.flex}>
       <Copy>{date}</Copy>
-      <Copy tone="small">{t(day.condition.description)}</Copy>
+      <Copy tone="small">{day.condition ? t(day.condition.description) : '—'}</Copy>
     </View>
     <View style={styles.rain}><Droplets size={15} color={colors.primary} />
       <Copy tone="small">{probability == null ? '—' : probability + '%'}</Copy>
