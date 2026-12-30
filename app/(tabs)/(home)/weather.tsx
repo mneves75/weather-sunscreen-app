@@ -281,6 +281,7 @@ export default function WeatherDetailScreen() {
                 />
               </View>
             )}
+            {weatherData.isSample && <Text>{t('errors.sampleWeather')}</Text>}
             <TemperatureDisplay
               temperature={weatherData.current?.temperature ?? 0}
               unit={preferences.temperatureUnit === 'celsius' ? 'C' : 'F'}

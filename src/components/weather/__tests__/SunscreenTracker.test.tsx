@@ -5,8 +5,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SunscreenProvider } from '../../../context/SunscreenContext';
 import { SunscreenTracker } from '../SunscreenTracker';
 
+let mockUV: { value: number } | null = null;
 jest.mock('../../../context/WeatherContext', () => ({
-  useWeather: () => ({ weatherData: { current: { temperature: 24, humidity: 50 }, uvIndex: { value: 4 } } }),
+  useWeather: () => ({ weatherData: { current: { temperature: 24, humidity: 50 } }, uvIndex: mockUV }),
 }));
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }) }));
 jest.mock('expo-notifications', () => ({
@@ -40,11 +41,20 @@ const mount = async () => {
 };
 const press = (name: string) => fireEvent.press(screen.getByLabelText('sunscreen.' + name));
 beforeEach(async () => {
+  mockUV = { value: 4 };
   jest.useFakeTimers();
   await AsyncStorage.clear();
   jest.clearAllMocks();
 });
 afterEach(() => jest.useRealTimers());
+
+it('prevents a new interval when the UV reading is unavailable', async () => {
+  mockUV = null;
+  await mount();
+  expect(screen.getByLabelText('sunscreen.apply').props.accessibilityState.disabled).toBe(true);
+  await act(async () => press('apply'));
+  expect(await AsyncStorage.getItem('@sunscreen_application')).toBeNull();
+});
 
 it('locks immediately, delays the spinner and undoes only after storage confirms', async () => {
   await mount();

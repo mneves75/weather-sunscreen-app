@@ -22,16 +22,16 @@
 
 ## 📱 Overview
 
-Weather Sunscreen is a React Native mobile application that provides **real-time UV index monitoring** and **AI-powered sunscreen recommendations**. Built with Expo SDK 54, it features iOS 26 Liquid Glass UI and Material Design 3, delivering premium aesthetics with professional functionality.
+Weather Sunscreen is a React Native mobile application that provides **Open-Meteo weather and UV forecasts** and **sunscreen reminders**. Built with Expo SDK 54, it features iOS 26 Liquid Glass UI and Material Design 3, delivering premium aesthetics with professional functionality.
 
 ### 🎯 Core Value Proposition
 
-Stop guessing your UV exposure. Get personalized sun safety guidance based on your location, weather conditions, and skin type—preventing burns, premature aging, and long-term skin damage.
+Check the local UV forecast and record sunscreen applications. Missing readings are marked unavailable. Sample weather cannot start a new timer.
 
 ### 🌟 Key Highlights
 
 - ⚡ **Real-Time UV Monitoring** - Location-specific UV index tracking
-- 🤖 **AI-Powered Recommendations** - Personalized SPF suggestions via Vercel AI SDK
+- **SPF suggestions** based on a current UV value and your skin type
 - 🔔 **Smart Alerts** - Reapplication reminders based on activity and sun exposure
 - 📍 **Location-Based** - Automatic weather updates as you move
 - 📅 **7-Day Forecasts** - Plan outdoor activities with confidence
@@ -125,7 +125,7 @@ See [docs/APP_STORE_SCREENSHOTS.md](docs/APP_STORE_SCREENSHOTS.md) for screensho
 ┌─────────────────────────────────────────────────────────┐
 │                    External Services                     │
 │  OpenMeteo API (Weather Data)                            │
-│  Anthropic Claude (AI Recommendations via Vercel SDK)   │
+│  Open-Meteo (weather, forecasts and UV)                 │
 │  Expo Location (GPS)                                     │
 └─────────────────────────────────────────────────────────┘
 ```
@@ -214,7 +214,7 @@ bun run web          # Web development server
 
 ### Development Builds
 
-Expo Go does **not** support custom native modules (WeatherKit, Liquid Glass). Use Development Builds:
+Expo Go does **not** support custom native modules (Liquid Glass and Expo development tools). Use Development Builds:
 
 ```bash
 # iOS Development Build
@@ -229,12 +229,7 @@ bun run ios:release      # iOS release
 
 ### Environment Variables
 
-Create `.env` file (optional for AI features):
-
-```bash
-# Vercel AI SDK (Optional - for AI recommendations)
-EXPO_PUBLIC_ANTHROPIC_API_KEY=your_key_here
-```
+Weather and UV requests use [Open-Meteo](https://open-meteo.com/). The SPF calculation runs locally. Leave provider credentials unset in mobile builds. Expo bundles public environment variables into the app.
 
 ---
 
@@ -490,7 +485,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 - **Expo Team** - Outstanding SDK 54 and React Native 0.81.4 support
 - **Apple** - iOS 26 Liquid Glass design language
 - **Google** - Material Design 3 guidelines
-- **Vercel** - AI SDK for intelligent recommendations
+- **Vercel** - AI SDK
 - **OpenMeteo** - Free weather API with comprehensive data
 - **React Native Community** - Exceptional libraries and tools
 
@@ -500,8 +495,8 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 - **Issues** - [GitHub Issues](https://github.com/mneves75/weather-sunscreen-app/issues)
 - **Discussions** - [GitHub Discussions](https://github.com/mneves75/weather-sunscreen-app/discussions)
-- **Email** - support@weathersunscreen.app
-- **Website** - [weathersunscreen.app](https://weathersunscreen.app)
+- [Support](SUPPORT.md)
+- [Privacy policy](assets/app_store/common/privacy-policy.md)
 
 ---
 
@@ -513,7 +508,7 @@ See [MODERNIZATION_PLAN.md](docs/DESIGN_MODERNIZATION_PLAN.md) for the complete 
 
 - [x] iOS 26 Liquid Glass UI implementation
 - [x] Material Design 3 components
-- [x] AI-powered sunscreen recommendations
+- [x] On-device SPF suggestions
 - [x] Real-time UV monitoring
 - [x] Comprehensive testing infrastructure
 - [x] Parallax scrolling & animations

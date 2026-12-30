@@ -4,6 +4,7 @@
  * Allows user to track when they applied sunscreen and get alerts
  */
 
+import { useWeather } from '../../context/WeatherContext';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +16,8 @@ import { useHaptics } from '../../hooks/useHaptics';
 
 export const SunscreenTracker: React.FC = () => {
   const { t } = useTranslation();
+  const { weatherData, uvIndex } = useWeather();
+  const unavailable = !weatherData || weatherData.isSample || !uvIndex;
   const colors = useColors();
   const { typography, borderRadius, spacing } = useThemeTokens();
   const {
@@ -68,9 +71,9 @@ export const SunscreenTracker: React.FC = () => {
 
   const actionProps = (action: Action, write: () => Promise<void>) => ({
     onPress: () => run(action, write),
-    disabled: !!pending,
+    disabled: !!pending || (action === 'apply' && unavailable),
     activeOpacity: 0.72,
-    accessibilityState: { busy: pending === action, disabled: !!pending },
+    accessibilityState: { busy: pending === action, disabled: !!pending || (action === 'apply' && unavailable) },
   });
   const apply = actionProps('apply', () => applySunscreen(isSwimming));
   const swimming = actionProps('swimming', toggleSwimmingMode);
@@ -155,11 +158,13 @@ export const SunscreenTracker: React.FC = () => {
         <TouchableOpacity
           style={[
             styles.button,
+            unavailable && styles.disabled,
             {
               backgroundColor: colors.primary,
             },
           ]}
           {...apply}
+          accessibilityHint={unavailable ? t(uvIndex ? 'errors.weatherData' : 'errors.uvData') : undefined}
           accessibilityRole="button"
           accessibilityLabel={t('sunscreen.apply')}
         >
@@ -278,6 +283,7 @@ export const SunscreenTracker: React.FC = () => {
         <TouchableOpacity
           style={[
             styles.button,
+            unavailable && styles.disabled,
             styles.reapplyButton,
             {
               backgroundColor: isExpired
@@ -286,6 +292,7 @@ export const SunscreenTracker: React.FC = () => {
             },
           ]}
           {...apply}
+          accessibilityHint={unavailable ? t(uvIndex ? 'errors.weatherData' : 'errors.uvData') : undefined}
           accessibilityRole="button"
           accessibilityLabel={t('sunscreen.reapply')}
         >
@@ -309,6 +316,7 @@ const createStyles = (typography: any, borderRadius: any, spacing: any) => Style
   face: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   hidden: { opacity: 0 },
   status: { textAlign: 'center', marginTop: spacing.xs },
+  disabled: { opacity: 0.55 },
   undo: { minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   container: {
     padding: spacing.md,

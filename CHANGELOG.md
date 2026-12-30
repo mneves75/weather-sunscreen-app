@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Undo the last sunscreen application, reapplication or clear after it saves on the device.
 
 ### Fixed
+- Withhold UV recommendations and new timers when readings are missing. Keep valid zero readings and provide a retry.
+- Document Open-Meteo data use and link the privacy policy from Settings.
 - Start the iOS app in a connected window scene, route cold links to their destination and translate the weather accessibility label.
 - Preserve unrelated reminders, show failed sunscreen writes and keep rapid preference changes in order.
 - Restore the saved settings language after a reset even when the language cache is stale.

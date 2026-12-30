@@ -132,6 +132,7 @@
     "accessibilityArc": "Arco de luz do dia mostrando {{hours}} horas e {{minutes}} minutos de luz solar"
   },
   "forecast": {
+    "noUV": "Indisponível",
     "title": "Previsão",
     "sevenDay": "Previsão de 7 Dias",
     "today": "Hoje",
@@ -243,6 +244,8 @@
     "resetConfirm": "Redefinir",
     "resetCancel": "Cancelar",
     "appName": "Aplicativo Weather Sunscreen",
+    "privacy": "Política de privacidade",
+    "linkError": "Não foi possível abrir o link. Tente novamente.",
     "versionLabel": "Versão {{version}}"
   },
   "location": {
@@ -262,6 +265,7 @@
     "location": "Não foi possível obter localização",
     "locationPermission": "Permissão de localização negada",
     "weatherData": "Falha ao carregar dados do clima",
+    "sampleWeather": "Dados meteorológicos de exemplo. Puxe para atualizar.",
     "uvData": "Falha ao carregar o índice UV",
     "forecastData": "Falha ao carregar a previsão",
     "unknown": "Ocorreu um erro desconhecido",

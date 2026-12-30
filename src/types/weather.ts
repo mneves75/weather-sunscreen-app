@@ -23,6 +23,7 @@ export interface WeatherCondition {
 }
 
 export interface WeatherData {
+  isSample?: boolean;
   location: Location;
   current: {
     temperature: number;
@@ -87,7 +88,7 @@ export interface ForecastDay {
     probability: number;
     amount?: number;
   };
-  uvIndex: {
+  uvIndex?: {
     max: number;
     level: UVLevel;
   };
@@ -100,6 +101,7 @@ export interface ForecastDay {
 }
 
 export interface Forecast {
+  isSample?: boolean;
   location: Location;
   days: ForecastDay[];
   updatedAt: number;

@@ -89,11 +89,6 @@ export function WeatherProvider({ children }: WeatherProviderProps) {
         : data;
 
       setWeatherData(enrichedData);
-      if (enrichedData.uvIndex) {
-        // Mirror UV data from the weather payload so UI renders even if the dedicated UV fetch fails.
-        setUVIndex(enrichedData.uvIndex);
-        setUVError(null);
-      }
     } catch (error) {
       logger.error('Failed to refresh weather', error as Error, 'WEATHER');
       setWeatherError(error as Error);
@@ -130,10 +125,6 @@ export function WeatherProvider({ children }: WeatherProviderProps) {
     }
   }, [currentLocation, currentLocationDetails]);
 
-  // Refresh UV index
-  // CRITICAL: This function fetches UV index data and updates the state.
-  // The WeatherService always returns data (real, cached, or mock), never throws.
-  // This ensures the context always has valid UV data to display.
   const refreshUV = useCallback(async () => {
     if (!currentLocation) {
       logger.warn('Cannot refresh UV: no location set', 'WEATHER');
@@ -147,8 +138,6 @@ export function WeatherProvider({ children }: WeatherProviderProps) {
       logger.info('Refreshing UV index', 'WEATHER', { location: currentLocation });
       const data = await weatherService.getUVIndex(currentLocation);
 
-      // WeatherService always returns valid data (real, cached, or mock fallback)
-      // Never returns null/undefined
       logger.info('UV index fetched successfully', 'WEATHER', {
         location: currentLocation,
         uvValue: data.value,
@@ -158,10 +147,8 @@ export function WeatherProvider({ children }: WeatherProviderProps) {
       // Update state with UV data (ensures UI has data to display)
       setUVIndex(data);
     } catch (error) {
-      // If the network request fails, fall back to a deterministic mock so the UI still renders.
       logger.error('Failed to refresh UV', error as Error, 'WEATHER');
-      const fallbackUV = weatherService.getFallbackUVIndex();
-      setUVIndex(fallbackUV);
+      setUVIndex(null);
       setUVError(error as Error);
     } finally {
       setIsLoadingUV(false);
@@ -245,7 +232,7 @@ export function WeatherProvider({ children }: WeatherProviderProps) {
 
   // Trigger alert evaluation when weather data updates
   useEffect(() => {
-    if (weatherData) {
+    if (weatherData && !weatherData.isSample) {
       // Evaluate alert rules when weather data is available
       // This is non-blocking and will generate messages if conditions are met
       alertRuleEngine.evaluateRules({

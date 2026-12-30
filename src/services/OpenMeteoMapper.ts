@@ -142,7 +142,7 @@ export class OpenMeteoMapper {
       const currentHour = now.getHours();
 
       // Find current UV index from hourly data
-      let currentUVIndex = 0;
+      let currentUVIndex: number | undefined;
       let peakTime = '12:00 PM';
       let maxUV = 0;
       const hourly: UVIndex['hourly'] = [];
@@ -151,11 +151,12 @@ export class OpenMeteoMapper {
         for (let i = 0; i < data.hourly.time.length; i++) {
           const time = new Date(data.hourly.time[i]);
           const uvValue = data.hourly.uv_index[i];
-          const roundedValue = Number.isFinite(uvValue) ? Math.max(0, uvValue) : 0;
+          if (!Number.isFinite(uvValue) || uvValue < 0 || !Number.isFinite(time.getTime())) continue;
+          const roundedValue = uvValue;
           const levelForHour = this.calculateUVLevel(Math.round(roundedValue));
 
           // Find current hour UV
-          if (time.getHours() === currentHour && time.getDate() === now.getDate()) {
+          if (time.getHours() === currentHour && time.toDateString() === now.toDateString()) {
             currentUVIndex = roundedValue;
           }
 
@@ -170,7 +171,7 @@ export class OpenMeteoMapper {
           }
 
           // Only collect data for the current day (matching date) to avoid mixing following days
-          if (time.getDate() === now.getDate()) {
+          if (time.toDateString() === now.toDateString()) {
             hourly.push({
               timestamp: time.getTime(),
               value: parseFloat(roundedValue.toFixed(2)),
@@ -180,6 +181,7 @@ export class OpenMeteoMapper {
         }
       }
 
+      if (currentUVIndex === undefined) throw new Error('Current UV reading unavailable');
       const value = Math.round(currentUVIndex);
       const level = this.calculateUVLevel(value);
 
@@ -334,6 +336,7 @@ export class OpenMeteoMapper {
 
         const sunrise = daily.sunrise?.[i] ?? '';
         const sunset = daily.sunset?.[i] ?? '';
+        const maxUV = daily.uv_index_max?.[i];
         const daylightDurationFromApi = daily.daylight_duration?.[i];
 
         const daylightDurationMinutes = typeof daylightDurationFromApi === 'number'
@@ -360,10 +363,10 @@ export class OpenMeteoMapper {
             probability: Math.round(daily.precipitation_probability_max?.[i] || 0),
             amount: precipAmount,
           },
-          uvIndex: {
-            max: Math.round(daily.uv_index_max?.[i] || 0),
-            level: this.calculateUVLevel(daily.uv_index_max?.[i] || 0),
-          },
+          uvIndex: typeof maxUV === 'number' && Number.isFinite(maxUV) && maxUV >= 0 ? {
+            max: Math.round(maxUV),
+            level: this.calculateUVLevel(maxUV),
+          } : undefined,
           wind: {
             speed: Math.round(daily.wind_speed_10m_max?.[i] || 0),
             direction: Math.round(daily.wind_direction_10m_dominant?.[i] || 0),

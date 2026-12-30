@@ -132,6 +132,7 @@
     "accessibilityArc": "Daylight arc showing {{hours}} hours and {{minutes}} minutes of sunlight"
   },
   "forecast": {
+    "noUV": "Unavailable",
     "title": "Forecast",
     "sevenDay": "7-Day Forecast",
     "today": "Today",
@@ -243,6 +244,8 @@
     "resetConfirm": "Reset",
     "resetCancel": "Cancel",
     "appName": "Weather Sunscreen App",
+    "privacy": "Privacy policy",
+    "linkError": "Could not open the link. Try again.",
     "versionLabel": "Version {{version}}"
   },
   "location": {
@@ -262,6 +265,7 @@
     "location": "Unable to get location",
     "locationPermission": "Location permission denied",
     "weatherData": "Failed to load weather data",
+    "sampleWeather": "Sample weather only. Pull to refresh.",
     "uvData": "Failed to load UV index",
     "forecastData": "Failed to load forecast",
     "unknown": "An unknown error occurred",

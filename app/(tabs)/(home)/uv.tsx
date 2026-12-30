@@ -68,7 +68,7 @@ const { weatherData: weatherSnapshot } = useWeatherData();
   const sunset = daylight?.sunset ?? '';
   const solarNoon = daylight?.solarNoon ?? '';
   const daylightDurationMinutes = daylight?.daylightDuration ?? 0;
-  const peakUVValue = peakDayUV ?? daylightDay?.uvIndex.max;
+  const peakUVValue = peakDayUV ?? daylightDay?.uvIndex?.max;
   const hasDaylightData = Boolean(sunrise && sunset);
 
   // Check for reduce motion accessibility preference
@@ -153,7 +153,7 @@ const { weatherData: weatherSnapshot } = useWeatherData();
         return;
       }
 
-      if (uvIndex || isLoading) {
+      if (uvIndex || isLoading || error) {
         focusFetchGuard.current = false;
         return;
       }
@@ -171,7 +171,7 @@ const { weatherData: weatherSnapshot } = useWeatherData();
       return () => {
         focusFetchGuard.current = false;
       };
-    }, [isLocationAvailable, isLoading, refresh, uvIndex])
+    }, [isLocationAvailable, isLoading, refresh, uvIndex, error])
   );
 
   const handleRefresh = useCallback(() => {

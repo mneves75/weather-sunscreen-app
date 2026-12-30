@@ -344,6 +344,7 @@ export default function HomeScreen() {
         </View>
       )}
       
+      {weatherData?.isSample && <Text>{t('errors.sampleWeather')}</Text>}
       {/* Hero Temperature Display with Weather Gradient */}
       {weatherData ? (
         <Animated.View
@@ -455,6 +456,8 @@ export default function HomeScreen() {
             )}
           </TouchableOpacity>
         </Animated.View>
+      ) : uvError ? (
+        <ErrorView message={t('errors.uvData')} onRetry={refreshUV} />
       ) : (
         <UVCardSkeleton />
       )}

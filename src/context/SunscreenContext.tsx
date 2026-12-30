@@ -39,7 +39,7 @@ Notifications.setNotificationHandler({
 });
 
 export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { weatherData } = useWeather();
+  const { weatherData, uvIndex } = useWeather();
   const { t, i18n } = useTranslation();
   const [state, setState] = useState<SunscreenState>({
     currentApplication: null,
@@ -214,7 +214,7 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const applySunscreen = useCallback(
     async (isSwimming = false) => {
-      if (!weatherData) {
+      if (!weatherData || weatherData.isSample || !uvIndex) {
         logger.warn('Cannot apply sunscreen without weather data', 'SUNSCREEN');
         throw new Error('Weather unavailable');
       }
@@ -224,7 +224,7 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
         // Calculate reapplication time
         const calculation = SunscreenTrackerService.calculateReapplicationTime({
-          uvIndex: weatherData.uvIndex?.value || 0,
+          uvIndex: uvIndex.value,
           temperature: weatherData.current.temperature,
           humidity: weatherData.current.humidity,
           cloudCover: weatherData.current.cloudCover || 0,
@@ -235,7 +235,7 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
         const application: SunscreenApplication = {
           appliedAt: now,
-          uvIndex: weatherData.uvIndex?.value || 0,
+          uvIndex: uvIndex.value,
           temperature: weatherData.current.temperature,
           humidity: weatherData.current.humidity,
           cloudCover: weatherData.current.cloudCover || 0,
@@ -257,7 +257,7 @@ export const SunscreenProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         throw error;
       }
     },
-    [weatherData, commit, state]
+    [weatherData, uvIndex, commit, state]
   );
 
   const clearApplication = () => commit({

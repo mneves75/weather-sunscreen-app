@@ -1,6 +1,6 @@
 # Weather Sunscreen 1.2.3 on iOS
 
-Home records an application after local storage confirms the write. Undo restores the previous timer and swimming mode. It remains available until the next tracker change or the end of the session. Restarting preserves the last saved result. A failed save leaves the previous record visible and allows another attempt. The app does not queue a failed change for later.
+With a current UV reading, Home records an application after local storage confirms the write. Undo restores the previous timer and swimming mode. It remains available until the next tracker change or the end of the session. Restarting preserves the last saved result. A failed save leaves the previous record visible and allows another attempt. The app does not queue a failed change for later.
 
 ## Build the current checkout
 
@@ -26,7 +26,8 @@ The Xcode 27.3 command applies the app minimum to older resource pods too. Run h
 2. Turn on Reduce Motion, tap Undo and restart the app. The tracker should still offer Apply Sunscreen.
 3. In Settings, select Fahrenheit and confirm Reset Settings. Verify Celsius returns and the alert disappears.
 4. Terminate the app and open `weathersunscreenapp:///uv`. Verify UV Index opens directly. With the app running, open `weathersunscreenapp:///weather` and check the temperature accessibility label includes the translated condition.
-5. Run the tracker and settings tests for delayed writes, failed rollback, notification isolation and rapid edits. Use synthetic fixtures for failure checks.
+5. Simulate a failed UV request without a cache. Check that retry replaces the reading and new timer actions are unavailable. Return a current zero reading and verify the tracker is enabled again.
+6. Run the tracker and settings tests for delayed writes, failed rollback, notification isolation and rapid edits. Use synthetic fixtures for failure checks.
 
 ## Distribution
 

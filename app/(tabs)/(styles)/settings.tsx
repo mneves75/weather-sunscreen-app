@@ -21,7 +21,7 @@ import Constants from 'expo-constants';
 import { GlassView } from 'expo-glass-effect';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, ActivityIndicator, Alert, Animated, Easing, ScrollView, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Alert, Animated, Easing, Linking, ScrollView, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
 
 const { spacing, borderRadius } = tokens;
 
@@ -404,8 +404,17 @@ export default function SettingsScreen() {
           {t('settings.appName')}
         </Text>
         <Text variant="caption" style={{ color: colors.onSurfaceVariant, textAlign: 'center' }}>
-          {t('settings.versionLabel', { version: Constants.expoConfig?.version || '1.1.0' })}
+          {t('settings.versionLabel', { version: Constants.expoConfig?.version })}
         </Text>
+        <TouchableOpacity
+          accessibilityRole="link"
+          accessibilityLabel={t('settings.privacy')}
+          style={styles.privacy}
+          onPress={() => Linking.openURL('https://github.com/mneves75/weather-sunscreen-app/blob/main/assets/app_store/common/privacy-policy.md')
+            .catch(() => Alert.alert(t('settings.privacy'), t('settings.linkError')))}
+        >
+          <Text color="primary">{t('settings.privacy')}</Text>
+        </TouchableOpacity>
       </View>
     </ScrollView>
   );
@@ -466,6 +475,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: spacing.xs,
   },
+  privacy: { alignItems: 'center', justifyContent: 'center', minHeight: 48 },
   aboutSection: {
     marginTop: spacing.lg,
     gap: spacing.xxs,
