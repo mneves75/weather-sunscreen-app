@@ -31,7 +31,9 @@ The default [workflow](.github/workflows/verify.yml) checks the frozen npm insta
 
 Run `node scripts/browser-replay.mjs dist .scratch/browser flows` for the interactions at both widths. The replay fails on a shift during load or a change to a reported rectangle after a press, even for events marked as recent input. It keeps the raw text events with unchanged rectangles in `report.json`. After Clear and Undo, `timerGeometry` records the visible title, Clear and Reapply on Home in both languages. Each English rectangle must match its Portuguese counterpart.
 
-Add `[measure-native]` before a push to enable clean iOS and Android jobs. The Android job assembles an ARM64 release APK. The iOS job makes an unsigned Release simulator build and launches [Maestro](.maestro/reminder.yaml) on a disposable runner. These jobs require neither store credentials nor a live deployment. Remove both markers after the measurement run.
+Add `[measure-native]` before a push to enable the native jobs. Android assembles an ARM64 release APK. The [iOS build](scripts/build-ios-simulator.sh) packages the unsigned Release simulator app as a tar file to preserve executable permissions. The [acceptance job](scripts/ios-simulator-check.sh) downloads that artifact from the same run, checks the bundle identity and runs both Maestro flows on a fresh simulator. These jobs need no store credentials. Remove both markers after the measurement run.
+
+If only `ios-acceptance` fails, rerun that job while the one-day build artifact is available. A new build is necessary if the app changed or the artifact expired. A successful compilation alone leaves the two flows and the comparison of the saved record unverified.
 
 ## Device acceptance
 

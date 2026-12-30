@@ -1,5 +1,13 @@
 # Weather Sunscreen performance work
 
+## Timer verification and iOS build · 30 December 2026
+
+- [Chrome on `6fa1ffd`](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52666950113/job/162989044876) passed 83 visits and 124 actions at 390 and 1,440 px. No cold page moved. Chrome recorded two events during translation. All reported rectangles were unchanged. The [direct measurements](plans/timer-browser.json) also show the title, Clear and Reapply in identical positions and sizes before and after. The mobile count of moving rectangles fell from five to two to zero across the three runs.
+- For 60 matched visits, incoming bytes fell 74.50% and the total including estimated request headers fell 74.23%. Browser heap after collection fell 37.80% and 37.89%. Median automated tab changes took 64 ms at each width, up from 51 ms on another runner. See [comparison and limits](plans/acceptance.md#timer-verification-on-6fa1ffd). The app and source directories now contain 7,369 physical JS and TS lines excluding tests, down 69.23%.
+- Strict types, all 69 tests in ten suites, the production web export and the [Android ARM64 release build](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52666950113/job/162989044967) passed. The [iOS job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52666950113/job/162989044595) produced its bundle after 31 min 33 s and passed the clean-install flow. GitHub stopped it at 35 min before the upgrade test finished.
+- CI now builds and archives once, then runs both simulator flows on a separate runner. Local script and workflow checks passed. A synthetic macOS archive preserved executable permissions. Six malformed variants failed the local checks. The hosted run must still demonstrate the archive transfer and byte-for-byte timer comparison.
+- App Store Connect showed 1.0 live and 1.2.3 in preparation. The 1.4.0 record was absent. The signed device upgrade, reminder delivery, web sign-in for App Privacy, public listing links and independent review remain open. No submission, tag or production change.
+
 ## 1.4.0 candidate · 29 December 2026
 
 Marcus approved implementation after reviewing the traces. [PR 4](https://github.com/mneves75/weather-sunscreen-app/pull/4) remains a draft. Production depends on verification.

@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated Expo's static HTML template. Added cold-load browser checks, interaction measurements and bounded state model checks.
 - Kept zero wind readings distinct from missing wind data. Avoided requesting a system-wide accuracy change on Android.
 - Stacked location and settings controls for large text. Verified the selected simulator, foreground app and visible localized heading before saving a store screenshot.
+- Separated the iOS Release build from the simulator checks so a retry of the clean-install and upgrade flows can reuse the same binary.
 
 ## [1.2.3] - 2026-12-29
 

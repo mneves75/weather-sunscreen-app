@@ -5987,7 +5987,165 @@
           "combinedModels": "Lock exit 75 before command startup. See targeted Expiry and Undo results above."
         }
       },
+      "timerVerification": {
+        "revision": "6fa1ffd9d4709db9e5a0100ba86c0e4650cead74",
+        "app": {
+          "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52666950113/job/162989044876",
+          "command": "npm ci --ignore-scripts --no-audit --no-fund && npm run typecheck && npm run test:ci && npm run export:web && node scripts/browser-replay.mjs dist .scratch/browser all",
+          "expected": "Strict types, nonempty passing suite, no cold shifts, unchanged rectangles and both complete language comparisons.",
+          "packages": 1256,
+          "suites": 10,
+          "tests": 69,
+          "jestSeconds": 4.941,
+          "exit": 0
+        },
+        "web": {
+          "browser": "159.0.8154.58",
+          "visits": 83,
+          "standard": 68,
+          "actions": 124,
+          "failures": [],
+          "matched": 60,
+          "received": {
+            "before": 104462694,
+            "after": 26637814,
+            "reductionPercent": 74.5
+          },
+          "includingEstimatedRequest": {
+            "before": 104736236,
+            "after": 26987114,
+            "reductionPercent": 74.23
+          },
+          "coldShifts": 0,
+          "actionShifts": 2,
+          "shiftedVisits": [],
+          "shiftedActions": [
+            [
+              390,
+              "Portuguese",
+              1
+            ],
+            [
+              1440,
+              "Portuguese",
+              1
+            ]
+          ],
+          "profile": [
+            {
+              "width": 390,
+              "homeBytes": 455523,
+              "lcpMs": 3144,
+              "tabClicks": 40,
+              "wallMedianMs": 64,
+              "twoFrameMedianMs": 32,
+              "heap": 11722588,
+              "documents": 1,
+              "weatherCalls": 1,
+              "serverRequests": {
+                "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+                "/_expo/static/js/web/settings-95f04a1995aef949a5862f564d2e464c.js": 1
+              }
+            },
+            {
+              "width": 1440,
+              "homeBytes": 455523,
+              "lcpMs": 3188,
+              "tabClicks": 40,
+              "wallMedianMs": 64,
+              "twoFrameMedianMs": 32,
+              "heap": 11684152,
+              "documents": 1,
+              "weatherCalls": 1,
+              "serverRequests": {
+                "/_expo/static/js/web/_layout-954cbb33b49f405ed0201128cf259a01.js": 1,
+                "/_expo/static/js/web/settings-95f04a1995aef949a5862f564d2e464c.js": 1
+              }
+            }
+          ],
+          "trace": "plans/timer-browser.json",
+          "matchedWeatherCalls": [
+            152,
+            56
+          ],
+          "aliasFreeReceivedBytes": [
+            25212084,
+            6402968
+          ],
+          "minimumTapPx": 48,
+          "changedSourceRectangles": 0,
+          "languagePairs": [
+            390,
+            1440
+          ],
+          "directMatches": 6,
+          "scope": "Fixtures in Chrome. Different runners. Dispatch includes automation and native memory was not measured."
+        },
+        "android": {
+          "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52666950113/job/162989044967",
+          "result": "Nonempty ARM64 release APK",
+          "seconds": 509,
+          "executedTasks": 825,
+          "exit": 0
+        },
+        "ios": {
+          "job": "https://github.com/mneves75/weather-sunscreen-app/actions/runs/52666950113/job/162989044595",
+          "result": "cancelled",
+          "reason": "GitHub stopped the 35-minute job before the upgrade flow completed.",
+          "bundleBytes": 3381712,
+          "cleanInstall": "passed",
+          "upgrade": "unverified",
+          "secondsFromStartToBundle": 1893
+        },
+        "localModels": {
+          "command": "npm run check:models",
+          "result": "Lock exit 75 ahead of command startup. Separate executions verified by input comparison.",
+          "previous": "896fd03",
+          "unchangedModels": 15,
+          "unchangedExtracted": [
+            "calculateUVLevel",
+            "reminderMinutes"
+          ],
+          "integratedModels": [
+            "Expiry",
+            "Undo"
+          ],
+          "predicatesAcrossRuns": 31,
+          "integratedControlLogsChecked": 4
+        },
+        "workflowChange": {
+          "commands": [
+            "actionlint .github/workflows/verify.yml",
+            "shellcheck scripts/build-ios-simulator.sh scripts/ios-simulator-check.sh",
+            "bash -n scripts/build-ios-simulator.sh && bash -n scripts/ios-simulator-check.sh"
+          ],
+          "exit": 0,
+          "expected": "Local syntax and workflow checks pass. Off-runner scripts must exit before invoking any Xcode tools.",
+          "offRunner": {
+            "command": "env -u GITHUB_ACTIONS -u RUNNER_OS bash <script>",
+            "buildExit": 1,
+            "acceptanceExit": 1
+          },
+          "comparison": "Compilation arguments, both Maestro flows and the final byte-for-byte assertion match 6fa1ffd. No test files changed. cccc reported zero supported functions for both shell scripts.",
+          "hosted": "Pending transfer and acceptance on separate macOS runners",
+          "manualArchiveControl": "macOS tar and plutil with a synthetic app, outside the simulator. One matching archive passed, wrong identifier, version, build, platform, missing executable permission and empty JavaScript bundle rejected."
+        },
+        "store": {
+          "checked": "2026-12-30",
+          "live": "1.0",
+          "existingDraft": "1.2.3",
+          "expiredBuilds": [
+            "1",
+            "2"
+          ],
+          "candidate": "1.4.0",
+          "command": "asc --read-only validate --app 6753883444 --version 1.4.0 --platform IOS --output json",
+          "result": "No 1.4.0 version record. App Privacy requires web sign-in.",
+          "submitted": false
+        }
+      },
       "pending": [
+        "iOS simulator acceptance of the archived Release app",
         "App Privacy and public links for 1.4.0",
         "physical-device upgrade and delivery",
         "independent acceptance and security gate"

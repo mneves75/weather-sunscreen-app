@@ -4,7 +4,7 @@ Check the weather and UV index, compare the next ten days and set a sunscreen re
 
 [App Store](https://apps.apple.com/br/app/weather-sunscreen/id6753883444) · [Privacy](assets/app_store/common/privacy-policy.md) · [Support](SUPPORT.md) · [Release history](CHANGELOG.md) · [Measurements](progress.md)
 
-This branch contains the 1.4.0 candidate. The published store version and the candidate have different minimum iOS versions. Check the [release criteria and device evidence](plans/acceptance.md) before submission.
+This branch contains the 1.4.0 candidate for iOS 16.4 or later. The [release criteria and device evidence](plans/acceptance.md) distinguish the [iOS simulator checks](docs/ios-release.md) from verification of a signed upgrade on a physical phone.
 
 ## Run locally
 

@@ -44,6 +44,8 @@ No account is required. Allow foreground location and refresh Home. With a curre
 
 ## Publication checks
 
+- On 30 December 2026 the App Store Connect API showed 1.0 ready for distribution and 1.2.3 in preparation. Builds 1 and 2 were expired. Validation found no 1.4.0 version record. Preserve the existing draft until the release owner reconciles it with 1.4.0. Confirm the assigned build number after signing.
+
 - The Brazilian lookup on 29 December 2026 still returned version 1.0, iOS 15.1 and a website on `conhecendotudo.online` that returned NXDOMAIN. The issue tracker and the [candidate notice](https://github.com/mneves75/weather-sunscreen-app/blob/0236728e5a3877fd3af1f28c1e3454192b3eadba/assets/app_store/common/privacy-policy.md) both returned HTTP 200. After the v1.2.3 merge, the default branch served the 29 December 2026 notice for that version. Verify the actual text and dates before setting the store URLs.
 - [Privacy policy](https://github.com/mneves75/weather-sunscreen-app/blob/main/assets/app_store/common/privacy-policy.md) must resolve to the revised version on the default branch. The old listing URL failed DNS checks.
 - [Support](https://github.com/mneves75/weather-sunscreen-app/blob/main/SUPPORT.md) must be accessible. Never ask users to post coordinates or health information in public.

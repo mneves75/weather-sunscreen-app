@@ -73,6 +73,31 @@ The action now has a 96 px minimum width. Both titles are shorter and still scal
 
 The [Android job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236/job/162953588007) verified the ARM64 release APK was nonempty. The [iOS Release simulator](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52656337236/job/162953587725) blocked applying with no current reading. After permission denial, it restored a legacy location, exposed Open Settings, cleared and undid a saved reminder, and relaunched. The persisted reminder matched the original byte for byte. A cold link opened Settings and a warm link opened Weather. A physical upgrade, notification delivery and OS suspension still need [device acceptance](../docs/ios-release.md).
 
+### Timer verification on 6fa1ffd
+
+The [production replay](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52666950113/job/162989044876) covered 34 normal paths at both widths plus 15 edge cases. All 83 visits and 124 actions passed. Chrome recorded zero shifts during load and one event per width during the language switch. All source rectangles matched before and after. The [raw observations](timer-browser.json) include six direct comparisons independent of Chrome's event attribution.
+
+| Viewport | Title in both languages | Clear or Limpar | Reapply |
+| --- | --- | --- | --- |
+| 390 px | (71, 169) 176 × 26 | (257, 158) 96 × 48 | (37, 368) 316 × 48 |
+| 1,440 px | (780, 428) 227 × 26 | (1017, 417) 96 × 48 | (746, 627) 367 × 48 |
+
+Coordinates are the top left in CSS pixels, followed by width and height. The regression at 390 px went from five moving rectangles to two to zero. Neither the event count alone nor the score excluding recent input would have established this.
+
+| Measurement | Original | `6fa1ffd` |
+| --- | ---: | ---: |
+| Received bytes on 60 matched visits | 104,462,694 | 26,637,814 (−74.50%) |
+| Received bytes plus estimated request headers | 104,736,236 | 26,987,114 (−74.23%) |
+| Received bytes on 14 visits without aliases | 25,212,084 | 6,402,968 (−74.60%) |
+| Forecast requests on 60 visits | 152 | 56 |
+| Home largest contentful paint, mobile and desktop | 7,136 and 7,144 ms | 3,144 and 3,188 ms |
+| Median automated tab change through two frames | 51 and 51 ms | 64 and 64 ms |
+| Collected JavaScript heap at 20 round trips | 18,846,512 and 18,811,112 B | 11,722,588 and 11,684,152 B |
+
+The smallest individual reduction in received bytes was 65.20%. The median from pointer down through two frames was 32 ms at both widths. The 13 ms increase from automation dispatch includes the runner and the browser. This comparison uses fixed weather responses on different runners. It does not establish device memory consumption, live API transfer totals or a 100× speedup.
+
+The [iOS job](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52666950113/job/162989044595) reached the clean-install assertion but exceeded its 35-minute limit before proving restoration. The earlier `ded4582` pass covers its own binary only. Require the [split workflow](../.github/workflows/verify.yml) to pass both flows on the same downloaded archive before accepting the candidate.
+
 ## Browser evidence after the second review, before integration
 
 The [production web replay](https://github.com/mneves75/weather-sunscreen-app/actions/runs/52649889119/job/162932572550) used revision `896fd03`. In [the event log](review-browser.json), each visit includes the first visible heading and every observed layout shift. Match normal visits to the [baseline](layout-shifts.json) by both path and width. Use the settled sweep for bytes and shifts and the cold sweep for largest contentful paint. The runners differed. Both used synthetic weather and disabled caching. The two retention visits ran without network throttling.

@@ -17,7 +17,13 @@ xcodebuild -workspace ios/WeatherSunscreen.xcworkspace \
   -sdk iphonesimulator ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
 ```
 
-Run heavy jobs under the host test lock. The deployment minimum is 16.4. The [CI runner](../scripts/ios-simulator-check.sh) installs an unsigned simulator build on a disposable device. For a physical build select the paired device, enable automatic signing and omit the simulator signing override. Verify the installed version and running process. A returned launch PID alone does not demonstrate a successful startup.
+Run heavy jobs under the host test lock. The deployment minimum is 16.4. For a physical build select the paired device, enable automatic signing and omit the simulator signing override. Verify the installed version and running process. A returned launch PID alone does not demonstrate a successful startup.
+
+## Hosted iOS verification
+
+The [build job](../scripts/build-ios-simulator.sh) compiles an unsigned arm64 simulator app. The [acceptance job](../scripts/ios-simulator-check.sh) checks the downloaded artifact's digest through the workflow, then verifies its platform, executable, embedded JavaScript bundle, app identifier, version and build number before installation. The two jobs use separate runners. Only the second boots a simulator. The archived app is a simulator binary and cannot go to TestFlight.
+
+Require both Maestro flows and the final comparison of the stored timer. A missing UV reading must disable Apply. The second flow seeds the old save format, denies permission, clears and undoes the timer, restarts and opens two deep links. Rerunning acceptance within one day reuses the identical archived build.
 
 ## Verify on an isolated simulator
 
