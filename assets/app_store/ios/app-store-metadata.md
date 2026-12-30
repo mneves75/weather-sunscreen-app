@@ -53,6 +53,10 @@ Weather, UV, Sunscreen, Forecast, Protection, Sun, Skin cancer, SPF, UV index, W
 
 ## What's New (Update Description Templates)
 
+### Version 1.2.3
+
+Undo your most recent sunscreen entry or restore a timer you cleared. The tracker now confirms when an entry is saved and shows when to try again. This update also improves touch feedback, the weather screen reader label, and how settings are saved.
+
 ### Version 1.0.0 - Launch
 Welcome to Weather Sunscreen! Your complete weather and UV protection assistant.
 

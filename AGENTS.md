@@ -1,6 +1,8 @@
 # AGENTS.md
 
-Single source of truth for agents working in **Weather Sunscreen App** (v1.2.1). `CLAUDE.md` imports this file (`@AGENTS.md`). Detailed SDK 54 feature breakdowns, full directory tree, code patterns, UI/UX guidelines, common pitfalls, and external links live in [`docs/agents/reference.md`](docs/agents/reference.md).
+[Version 1.2.3 tracker behavior, iOS build and verification](docs/ios-release.md)
+
+Single source of truth for agents working in **Weather Sunscreen App** (v1.2.3). `CLAUDE.md` imports this file (`@AGENTS.md`). Detailed SDK 54 feature breakdowns, full directory tree, code patterns, UI/UX guidelines, common pitfalls, and external links live in [`docs/agents/reference.md`](docs/agents/reference.md).
 
 ## Overview & Stack
 

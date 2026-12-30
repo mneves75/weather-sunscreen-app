@@ -1,5 +1,7 @@
 # Agent Reference — Weather Sunscreen App
 
+[Version 1.2.3 tracker behavior, iOS build and verification](../ios-release.md)
+
 Comprehensive reference documentation, architecture tree, SDK 54 details, UI/UX patterns, pitfalls, and external links consolidated from `CLAUDE.md` and `AGENTS.md` (zero knowledge loss).
 
 ## Local & External Documentation Map

@@ -1,5 +1,7 @@
 # ☀️ Weather Sunscreen App
 
+[Version 1.2.3 tracker behavior, iOS build and verification](docs/ios-release.md)
+
 <div align="center">
 
 <img src="assets/icon-liquid-glass-source.png" alt="Weather Sunscreen App Icon" width="120">
@@ -85,7 +87,7 @@ Stop guessing your UV exposure. Get personalized sun safety guidance based on yo
 
 *iOS 26 Liquid Glass UI with dramatic hero components and smooth animations*
 
-**App Store Ready:** 8 screenshots generated (4 iPhone + 4 iPad) at exact dimensions required by App Store Connect
+**Screenshot assets:** 8 screenshots generated (4 iPhone + 4 iPad) at exact dimensions required by App Store Connect
 📱 iPhone: 1284×2778 (6.7" display) | 📱 iPad: 2064×2752 (13" display)
 
 See [docs/APP_STORE_SCREENSHOTS.md](docs/APP_STORE_SCREENSHOTS.md) for screenshot generation guide.
@@ -191,13 +193,14 @@ weather-sunscreen-app/
 
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/weather-sunscreen-app.git
+git clone https://github.com/mneves75/weather-sunscreen-app.git
 cd weather-sunscreen-app
 
 # Install dependencies
-bun install
+npm ci --legacy-peer-deps
 
 # iOS setup
+npx expo prebuild --platform ios --no-install
 cd ios && pod install && cd ..
 
 # Start development server
@@ -222,8 +225,6 @@ bun run android
 
 # Release builds
 bun run ios:release      # iOS release
-bun run android:release  # Android APK
-bun run android:aab      # Android App Bundle
 ```
 
 ### Environment Variables
@@ -272,7 +273,7 @@ npx maestro test maestro/flows/liquid-glass-and-theme.yaml
 
 - ✅ **WeatherService** - 12 tests (cache immutability, API fallbacks, error handling)
 - ✅ **All tests passing** - 100% success rate
-- 🎯 **Target** - 80%+ coverage (see `docs/MODERNIZATION_PLAN.md`)
+- 🎯 **Target** - 80%+ coverage (see `docs/DESIGN_MODERNIZATION_PLAN.md`)
 
 ---
 
@@ -283,7 +284,7 @@ npx maestro test maestro/flows/liquid-glass-and-theme.yaml
 - **[CLAUDE.md](CLAUDE.md)** - Project overview, development guidelines, SDK 54 features
 - **[CHANGELOG.md](CHANGELOG.md)** - Version history and release notes
 - **[AGENTS.md](AGENTS.md)** - Repository guidelines and PR review expectations
-- **[MODERNIZATION_PLAN.md](docs/MODERNIZATION_PLAN.md)** - 9-phase roadmap to excellence
+- **[MODERNIZATION_PLAN.md](docs/DESIGN_MODERNIZATION_PLAN.md)** - 9-phase roadmap to excellence
 
 ### Reference Documentation (1096+ Files)
 
@@ -315,23 +316,11 @@ bun run web              # Run on web browser
 
 ```bash
 bun run ios:release      # iOS release build
-bun run android:release  # Android APK
-bun run android:aab      # Android App Bundle (Play Store)
 ```
 
-### Troubleshooting
+### Troubleshooting and version management
 
-```bash
-bun run fix-pods         # Fix CocoaPods issues
-bun run clean-ios        # Clean iOS build artifacts
-```
-
-### Version Management
-
-```bash
-bun run sync-versions        # Sync versions from CHANGELOG.md
-bun run sync-versions:dry    # Preview version changes
-```
+Use the [iOS build guide](docs/ios-release.md) for Expo prebuild, CocoaPods and Xcode. Update the version manually in the changelog, Expo configuration, package manifest and lockfile root entries.
 
 ### Testing
 
@@ -408,7 +397,7 @@ export const motion = {
 2. **Create** feature branch (`git checkout -b feature/amazing-feature`)
 3. **Commit** changes following [Conventional Commits](https://www.conventionalcommits.org/)
 4. **Update** `CHANGELOG.md` (Keep a Changelog format)
-5. **Run** `bun run sync-versions` to propagate version updates
+5. **Align** the Expo and npm versions with the changelog
 6. **Test** thoroughly (`npm test` + manual testing)
 7. **Push** to branch (`git push origin feature/amazing-feature`)
 8. **Open** Pull Request
@@ -509,8 +498,8 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## 📞 Support
 
-- **Issues** - [GitHub Issues](https://github.com/yourusername/weather-sunscreen-app/issues)
-- **Discussions** - [GitHub Discussions](https://github.com/yourusername/weather-sunscreen-app/discussions)
+- **Issues** - [GitHub Issues](https://github.com/mneves75/weather-sunscreen-app/issues)
+- **Discussions** - [GitHub Discussions](https://github.com/mneves75/weather-sunscreen-app/discussions)
 - **Email** - support@weathersunscreen.app
 - **Website** - [weathersunscreen.app](https://weathersunscreen.app)
 
@@ -518,7 +507,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## 🗺️ Roadmap
 
-See [MODERNIZATION_PLAN.md](docs/MODERNIZATION_PLAN.md) for the complete 9-phase roadmap.
+See [MODERNIZATION_PLAN.md](docs/DESIGN_MODERNIZATION_PLAN.md) for the complete 9-phase roadmap.
 
 ### ✅ Completed (v1.1.0)
 
@@ -549,6 +538,6 @@ See [MODERNIZATION_PLAN.md](docs/MODERNIZATION_PLAN.md) for the complete 9-phase
 
 ⭐ Star this repo if you find it helpful!
 
-[Report Bug](https://github.com/yourusername/weather-sunscreen-app/issues) · [Request Feature](https://github.com/yourusername/weather-sunscreen-app/issues) · [Documentation](docs/)
+[Report Bug](https://github.com/mneves75/weather-sunscreen-app/issues) · [Request Feature](https://github.com/mneves75/weather-sunscreen-app/issues) · [Documentation](docs/)
 
 </div>
